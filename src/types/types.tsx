@@ -1,33 +1,37 @@
 // USER
-type user = {
+type User = {
     username:string, name:string, password:string, email:string, theme:string,
     inventories:Array<string>,
-    profile:user_profile, settings: user_settings
+    profile:UserProfile, settings: UserSettings
 }
 
-type user_profile = {
+type UserProfile = {
 
 }
 
-type user_settings = {
+type UserSettings = {
 
 }
 
 
 // INVENTORY
-type inventory = Array<inventory_slot>
+type Inventory = {
+    id: string,
+    name: string,
+    slots: Array<InventorySlot>
+}
 
-type inventory_slot = {
+type InventorySlot = {
     index:number, row:number, column:number, tag:string, 
     item:string
 } // the item property is a pointer that points to an item stored in the items Table in the database
 
 
-type inventory_item = {
-    id:string, name:string, rarity:string
+type Item = {
+    id:string, name:string, rarity:string, icon:string
 }
 
 export type { 
-    user, user_profile, user_settings,
-    inventory, inventory_slot, inventory_item 
+    User, UserProfile, UserSettings,
+    Inventory, InventorySlot, Item 
 }

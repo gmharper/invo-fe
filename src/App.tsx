@@ -1,74 +1,127 @@
 // IMPORTS
-import { createContext, useCallback, useLayoutEffect, useReducer, useState, type Dispatch, type Reducer, type SetStateAction } from 'react'
-import "./App.css"
-import "./index.css"
+import "./App.css";
+import "./index.css";
+import { createContext, useEffect, useState, type Dispatch, type SetStateAction, useMemo } from 'react';
+
+import { StateProvider, ThemeProvider } from './providers';
+import { 
+  useDomStore, 
+  useUIStore, 
+  useUserStore, 
+  useMenusStore, 
+  useInventoriesStore,
+  useItemsStore,
+  useWorkflowsStore,
+  useNodesStore,
+  useLinksStore,
+} from './state';
 
 // COMPONENTS
-import { TopNavbar, BotNavbar, LeftPanel } from './components'
-import { Main } from './components/pages/index'
-
-// TYPE DECLARATION
-import { type user } from './types/types'
+import Backdrop from './components/backdrop';
+import { TopNavbar, BotNavbar } from './components';
+import { Main } from './components/pages/index';
+import { Refresh } from "@mui/icons-material";
 
 interface AppContext {
   isLoggedIn:boolean, setIsLoggedIn:Dispatch<SetStateAction<boolean>>,
-  loggedInUsername:string, setLoggedInUsername:Dispatch<SetStateAction<string>>,
-  loggedInUser:user, setLoggedInUser:Dispatch<Reducer<user, any>>,
-  getWindowSize:Function
-}
+  loggedInUsername:string|null, setLoggedInUsername:Dispatch<SetStateAction<string|null>>,
+};
 
-const defaultUser = {
-  username: 'default_user', name: 'Default_User', password:'', email:'', theme:'',
-  inventories: []
-}
+export const AppContext = createContext<AppContext>({} as AppContext);
 
-export const AppContext = createContext<AppContext>({} as AppContext)
+
+// STATE
+import '@/state/actions';
+
+// THESE NEED TO BE INVOKED IN ORDER TO WRITE TO INDEXED DB & MAKE CALLS TO SERVER EVERY 5s
+import { persistInventories, persistItems, persistCanvas, persistWorkflows, persistNodes, persistSockets, persistLinks } from "./db";
+import { startServerSync } from "./sync/serverSync";
+
+import { checkPreloaded, setPreloaded, hydrateStores, hydrateOnStartup } from "./state/hydrate";
+import { firstLoadBootstrap } from "./firstLoadBootstrap";
+
+persistInventories();
+persistItems();
+persistCanvas();
+persistWorkflows();
+persistNodes();
+persistSockets();
+persistLinks();
+
+const { closeAll } = useMenusStore.getState();
+
+async function hydrateApp() {
+    const alreadyPreloaded:boolean = await checkPreloaded();
+
+    if (!alreadyPreloaded) {
+        hydrateOnStartup();
+        firstLoadBootstrap();
+        setPreloaded(true);
+        console.log('first load')
+    } else {
+        hydrateStores();
+    };
+};
+
+async function resetAll() {
+  useDomStore.getState().reset();
+  useUIStore.getState().reset();
+  useUserStore.getState().reset();
+  useInventoriesStore.getState().reset();
+  useItemsStore.getState().reset();
+  useNodesStore.getState().reset();
+  useLinksStore.getState().reset();
+  localStorage.clear();
+
+  indexedDB.deleteDatabase("invo");
+
+  window.location.reload()
+};
+
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(true)
-  const [loggedInUsername, setLoggedInUsername] = useState('default_user')
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(true)
+  const [loggedInUsername, setLoggedInUsername] = useState<string|null>('gmharper')
 
-  const userReducer = (state:any, action:any) => {
-    const userCopy = {...state}
+  useEffect(() => {
+    hydrateApp();
+  }, []);
 
-    for (const key in action) {
-      if (userCopy.hasOwnProperty(key)) userCopy[key] = action[key]
-    }
+  // UNHANDLED INPUTS
+  useEffect(() => {
+    const onEscKey = (e:KeyboardEvent) => {
+      if (e.key === 'Escape') closeAll()
+    };
 
-    return userCopy
-  }
-
-  const [loggedInUser, setLoggedInUser] = useReducer(userReducer, defaultUser)
-
-  const getWindowSize = useCallback(() => {
-    const [size, setSize] = useState([0, 0]);
-    useLayoutEffect(() => {
-      function updateSize() {
-        setSize([window.innerWidth, window.innerHeight]);
-      }
-
-      window.addEventListener('resize', updateSize);
-      updateSize();
-
-      return () => window.removeEventListener('resize', updateSize);
-    }, []);
-
-    return size;
-  }, [] )
+    window.addEventListener('keydown', onEscKey, { capture: true })
+  }, [])
+  
+  const appContext = useMemo(() => ({
+    isLoggedIn, setIsLoggedIn, 
+    loggedInUsername, setLoggedInUsername,
+  }), [loggedInUsername, isLoggedIn])
 
   return (
-    <AppContext.Provider value={{ 
-      isLoggedIn, setIsLoggedIn, 
-      loggedInUsername, setLoggedInUsername,
-      loggedInUser, setLoggedInUser, 
-      getWindowSize 
-    }}>
-      <TopNavbar />
-      <div className='flex flex-row w-screen'>
-        <LeftPanel />
-        <Main />
-      </div>
-      <BotNavbar />
+    <AppContext.Provider value={appContext}>
+      <ThemeProvider>
+        <StateProvider>
+          <div className='flex-1 flex-col max-w-screen w-screen max-h-screen h-screen items-start justify-start overflow-hidden'>
+            <TopNavbar />
+            <Main />
+
+            <div className='absolute top-2 left-4 w-8 h-8 bg-white rounded-sm ring-1 ring-zinc-400 cursor-pointer'
+              onClick={() => {
+                resetAll()
+              }}
+            >
+              <Refresh className='flex w-full min-h-full text-black items-center' />
+            </div>
+
+            <Backdrop />
+            {/* <BotNavbar /> */}
+          </div>
+        </StateProvider>
+      </ThemeProvider>
     </AppContext.Provider>
   )
 }

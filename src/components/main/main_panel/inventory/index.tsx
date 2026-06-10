@@ -1,4 +1,13 @@
-import Inventory from "./Inventory";
-import InventorySlot from "./InventorySlot";
+import InventoryPanel from './inventoryPanel';
+import Slot from './inventorySlot'
+import GridSlot from './gridSlot';
+import RowSlot from './rowSlot';
 
-export { Inventory, InventorySlot }
+import AddSlotMenu from './menus/addSlotMenu';
+import InventoryOptionsMenu from './menus/inventoryOptionsMenu';
+import SlotOptionsMenu from './menus/slotOptionsMenu';
+
+export { 
+    InventoryPanel, Slot, GridSlot, RowSlot,
+    AddSlotMenu, InventoryOptionsMenu, SlotOptionsMenu 
+}

@@ -7,8 +7,14 @@ import App from './App.tsx'
 import "./App.css"
 import "./index.css"
 
+// if (import.meta.hot) {
+//    import.meta.hot.on('vite:beforeFullReload', () => {
+//       throw '(skipping full reload)';
+//    });
+// }
+
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
+  <>
     <App />
-  </StrictMode>,
+  </>,
 )

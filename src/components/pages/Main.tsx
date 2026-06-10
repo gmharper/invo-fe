@@ -1,8 +1,10 @@
 import MainPanel from "../main/MainPanel"
 
-function Main () {
+function Main ({ }:{
+
+}):React.JSX.Element {
     return (
-        <div className='w-screen min-h-200 h-200'>
+        <div className='w-screen h-screen justify-start overflow-hidden'>
             <MainPanel />
         </div>
     )
