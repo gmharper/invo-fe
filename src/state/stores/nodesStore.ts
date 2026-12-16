@@ -630,7 +630,7 @@ export const useNodesStore = create<NodesState>() (
                 }),
 
             hydrateFromData: (data:any) => 
-                set(s=> {
+                {
                     return {
                         initialLoad: true,
                         hydrated: true,
@@ -642,7 +642,7 @@ export const useNodesStore = create<NodesState>() (
                         socketIds: new Set(data.socketIds ?? []),
                         outputs: new Set(data.outputs ?? []),
                     };
-                }),
+                },
     
             reset: () => { 
                 set(initialState);

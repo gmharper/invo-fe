@@ -195,7 +195,7 @@ export const useTablesStore = create<TablesState>() (
                     // const cells = table.cells.sort((cells:Array<Cell>) => {
                     //     return cells
                     // });
-                    const entries = table.entries
+                    //const entries = table.entries
 
                     return { tables:next };
                 }),

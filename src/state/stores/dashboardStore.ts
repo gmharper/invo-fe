@@ -53,6 +53,10 @@ export const useDashboardStore = create<DashboardState>() (
                 return { [key]: value };
             }),
 
+        getDashboard: () => {
+            return { ...get() };
+        },
+
         hydrateFromData: (data) =>
             set(s => {
                 if (!data) return s;

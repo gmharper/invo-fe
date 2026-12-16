@@ -2,8 +2,8 @@ import z from "zod";
 import { ObjectIdSchema } from "../z";
 
 export const TablePropsSchema = z.object({
-    view: z.enum(['table', 'entries', 'json']),
-    format: z.enum(['plain', 'formatted']),
+    view: z.string().default("table"),
+    format: z.string().default("formatted"),
     sort: z.number().nullable(),
     sort_direction: z.string().nullable(),
     focused_cell: z.string().nullable(),
@@ -16,7 +16,7 @@ export const defaultTableProps = {
     sort: null,
     sort_direction: null,
     focused_cell: null,
-    selected: new Set()
+    selected: new Set([])
 };
 
 export const CellSchema = z.object({
@@ -28,7 +28,7 @@ export const CellSchema = z.object({
     underline: z.boolean().optional(),
     linethrough: z.boolean().optional(),
     text_size: z.number().optional(),
-    horizontal_align: z.enum(["left", "center", "right"]).optional(),
+    horizontal_align: z.string().default("left").optional(),
     value: z.any().nullable().optional(),
     comment: z.string().nullable().optional()
 });
@@ -86,6 +86,7 @@ const defaultTable:StoredTable = {
 
 export function formatTable(table:any):StoredTable {
     const formattedTable = { ...defaultTable };
+    formattedTable["props"] = { ...defaultTableProps };
 
     if (table.hasOwnProperty("entries") && !table.hasOwnProperty("cells")) {
         const newCells = table.entries.map((row:Array<any>) => {
@@ -96,7 +97,7 @@ export function formatTable(table:any):StoredTable {
     };
 
     if (!table.hasOwnProperty("rows")) {
-        const newRows = table.entries.map((row:Array<any>) => {
+        const newRows = table.entries.map((_row:Array<any>) => {
             return { ...defaultRow }
         })
 
@@ -105,14 +106,20 @@ export function formatTable(table:any):StoredTable {
 
     for (const key in table) {
         if (key in defaultTable) {
-            switch (key) {
+            const typedKey = key as keyof StoredTable;
+
+            switch (typedKey) {
                 case "props":
+                    if (!formattedTable.hasOwnProperty("props") || !formattedTable.props) break;
+
                     for (const propKey in table.props) {
-                        if (propKey in defaultTable) formattedTable.props[propKey] = table.props[propKey]
+                        const typedPropKey = propKey as keyof TableProps;
+
+                        formattedTable["props"][typedPropKey] = table.props[typedPropKey]
                     }
                     break;
                 default:
-                    formattedTable[key] = structuredClone(table[key])
+                    formattedTable[typedKey] = structuredClone(table[typedKey])
             }
         }
     }

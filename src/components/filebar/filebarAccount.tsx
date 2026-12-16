@@ -3,7 +3,7 @@ import { memo } from "react";
 import { useNavigate } from "react-router";
 
 // COMPONENTS
-import { FilebarSearch, FilebarEntry } from "./index";
+import { FilebarSearch } from "./index";
 import { BellIcon, EnvelopeIcon, LockClosedIcon, PaintBrushIcon, UserCircleIcon } from "@heroicons/react/24/outline";
 import { Keyboard } from "@mui/icons-material";
 
@@ -35,7 +35,7 @@ const FilebarAccount = memo(function FilebarAccount({ destination }:{ destinatio
 
     return (
         <div className='bar flex flex-col w-full h-full border-r-1 border-zinc-900'>
-            <FilebarSearch placeholder={"Search account..."} value={""} onChange={(value) => {}}/>
+            <FilebarSearch placeholder={"Search account..."} value={""} onChange={(_value) => {}}/>
 
             <div className='divider flex w-full h-[1px]' />
 

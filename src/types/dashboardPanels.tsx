@@ -11,7 +11,7 @@ const DashboardPanels:Array<any> = [
     { id:'item', name:'Item' },
     { id:'machine', name:'Machine' },
     { id:'workflow', name:'Workflow' },
-    { id:'tools', name:'Tools', hoverable:true, onHover:(e:any) => {} },
+    { id:'tools', name:'Tools', hoverable:true, onHover:() => {} },
 
     { name:'Divider' },
     { id:'profile', name:'Profile' },

@@ -4,11 +4,11 @@ import { getRelativeMousePosition, usePanAndZoom } from "@/scripts/canvas";
 
 // COMPONENTS
 import { FilebarDashboard } from "../filebar/index";
-import { DashboardCanvas, DashboardPanels, DashboardPropertiesPanel, DashboardOptionsBar, DashboardMenus } from ".";
+import { DashboardCanvas, DashboardPanels, DashboardOptionsBar, DashboardMenus } from ".";
 import { Group, Panel } from "react-resizable-panels";
 
 // STATE
-import { useDashboardStore, useDashboardPanelsStore, useDashboardTabsStore, useUserStore, type DashboardPanel as dashboardPanel, type StoredDashboardTab } from "@/state";
+import { useDashboardStore, useDashboardPanelsStore, useDashboardTabsStore } from "@/state";
 import { generateId } from "@/schema/generateId";
 const { setProperty } = useDashboardStore.getState();
 const { setTab, onPanelCreated } = useDashboardTabsStore.getState();
@@ -68,8 +68,6 @@ function CanvasProvider({ children }:{ children:Array<React.JSX.Element> }) {
 
     const addPanelToCanvas = (e:PointerEvent, type:string, name?:string|null) => {
         if (!e || !type || !selectedTab) return;
-
-        const { zoom } = useDashboardStore.getState();
 
         const position:pos|null = getRelativeMousePosition(e, canvasRef.current, zoomRef.current);
         if (selectedTab===null || selectedTab===undefined || !position) return;

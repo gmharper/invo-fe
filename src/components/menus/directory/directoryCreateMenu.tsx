@@ -25,7 +25,7 @@ const DirectoryCreateMenu = memo(function DirectoryCreateMenu({ menu }:{ menu:an
                 <MenuEntry 
                     icon={<PlusIcon className='icon flex max-w-4 w-4 h-4 select-none' />}
                     text={`Create empty ${directoryCreateMenu?.props?.type}`}
-                    onClick={(props:any) => { 
+                    onClick={(_props:any) => { 
                         if (!type) return;
                         const id = crypto.randomUUID();
 
@@ -52,7 +52,7 @@ const DirectoryCreateMenu = memo(function DirectoryCreateMenu({ menu }:{ menu:an
                     text={`Create new ${directoryCreateMenu?.props?.type}`} 
                     onClick={(props:any) => { 
                         if (!type) return;
-                        
+
                         switch (type) {
                             case 'inventory':
                                 openMenu('createInventory', { open:true, el:null });

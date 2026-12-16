@@ -1,5 +1,4 @@
 import { defaultUser, type StoredUser } from "@/schema/user/userSchema";
-import { type StoredDashboard } from "@/state";
 import { type StoredDashboardTab } from "@/schema/dashboardTab/dashboardTabSchema";
 import { type StoredInventory } from "@/schema/inventory/inventorySchema";
 import { type StoredSlot } from "@/schema/inventory/inventorySlotSchema";
@@ -125,7 +124,7 @@ export interface InvoDB extends DBSchema {
 
     itemData: {
         key: string;
-        value: ItemData
+        value: ItemJson
     };
 
     tables: {
@@ -306,7 +305,7 @@ export function getDB() {
                 }
 
                 if (!db.objectStoreNames.contains("workflows")) {
-                    const store = db.createObjectStore("workflows", { keyPath: "_id" });
+                    db.createObjectStore("workflows", { keyPath: "_id" });
                     //store.createIndex()
                 }    
 
@@ -316,7 +315,7 @@ export function getDB() {
                 }
 
                 if (!db.objectStoreNames.contains("sockets")) {
-                    const store = db.createObjectStore("sockets", { keyPath: "_id" });
+                    db.createObjectStore("sockets", { keyPath: "_id" });
                     //store.createIndex("by-type", "type")
                 }
 
@@ -327,19 +326,19 @@ export function getDB() {
                 }
 
                 if (!db.objectStoreNames.contains("itemData")) {
-                    const store = db.createObjectStore("itemData", { keyPath: "_id" });
+                    db.createObjectStore("itemData", { keyPath: "_id" });
                 }
 
                 if (!db.objectStoreNames.contains("tables")) {
-                    const store = db.createObjectStore("tables", { keyPath: "_id" });
+                    db.createObjectStore("tables", { keyPath: "_id" });
                 }
 
                 if (!db.objectStoreNames.contains("comments")) {
-                    const store = db.createObjectStore("comments", { keyPath: "_id" })
+                    db.createObjectStore("comments", { keyPath: "_id" })
                 }
 
                 if (!db.objectStoreNames.contains("histories")) {
-                    const store = db.createObjectStore("histories", { keyPath: "_id" })
+                    db.createObjectStore("histories", { keyPath: "_id" })
                 }
 
                 if (!db.objectStoreNames.contains("settings")) {
@@ -408,14 +407,14 @@ export async function populateIndexedDB(data:any) {
     );
 
     const users = tx.objectStore("users");
-    const user = tx.objectStore("user");
-    const dashboard = tx.objectStore("dashboard");
+    //const user = tx.objectStore("user");
+    //const dashboard = tx.objectStore("dashboard");
     const dashboard_tabs = tx.objectStore("dashboard_tabs");
     const dashboard_panels = tx.objectStore("dashboard_panels");
     const inventories = tx.objectStore("inventories");
     const items = tx.objectStore("items");
     const machines = tx.objectStore("machines");
-    const canvas = tx.objectStore("canvas");
+    //const canvas = tx.objectStore("canvas");
     const workflows = tx.objectStore("workflows");
     const nodes = tx.objectStore("nodes");
     const sockets = tx.objectStore("sockets");
@@ -424,47 +423,47 @@ export async function populateIndexedDB(data:any) {
     const itemsData = tx.objectStore("itemData");
     const tables = tx.objectStore("tables");
 
-    if (users) data.users.forEach(([id, user]:[id:string, user:any]) => { 
+    if (users) data.users.forEach(([_id, user]:[id:string, user:any]) => { 
         if (user) users.put(user);
     });
 
-    if (dashboard_tabs) data.dashboard_tabs.forEach(([id, tab]:[id:string, tab:any]) => {
+    if (dashboard_tabs) data.dashboard_tabs.forEach(([_id, tab]:[id:string, tab:any]) => {
         if (tab) dashboard_tabs.put(tab);
     });
 
-    if (dashboard_panels) data.dashboard_panels.forEach(([id, panel]:[id:string, panel:any]) => {
+    if (dashboard_panels) data.dashboard_panels.forEach(([_id, panel]:[id:string, panel:any]) => {
         if (panel) dashboard_panels.put(panel);
     });
 
-    if (inventories) data.inventories.forEach(([id, inventory]:[id:string, inventory:any]) => { 
+    if (inventories) data.inventories.forEach(([_id, inventory]:[id:string, inventory:any]) => { 
         if (inventory) inventories.put(inventory);
     });
 
-    if (items) data.items.forEach(([id, item]:[id:string, item:any]) => { 
+    if (items) data.items.forEach(([_id, item]:[id:string, item:any]) => { 
         if (item) items.put(item);
     });
 
-    if (machines) data.machines.forEach(([id, machine]:[id:string, machine:any]) => {
+    if (machines) data.machines.forEach(([_id, machine]:[id:string, machine:any]) => {
         if (machine) machines.put(machine);
     });
     
-    if (workflows) data.workflows.forEach(([id, workflow]:[id:string, workflow:any]) => { 
+    if (workflows) data.workflows.forEach(([_id, workflow]:[id:string, workflow:any]) => { 
         if (workflow) workflows.put(workflow);
     });
     
-    if (nodes) data.nodes.forEach(([id, node]:[id:string, node:any]) => { 
+    if (nodes) data.nodes.forEach(([_id, node]:[id:string, node:any]) => { 
         if (node) nodes.put(node);
     });
     
-    if (links && data.hasOwnProperty('links')) data.links.forEach(([id, link]:[id:string, link:any]) => { 
+    if (links && data.hasOwnProperty('links')) data.links.forEach(([_id, link]:[id:string, link:any]) => { 
         if (link) links.put(link);
     });
 
-    if (itemsData) data.itemsData.forEach(([id, itemData]:[id:string, itemData:ItemJson]) => {
+    if (itemsData) data.itemsData.forEach(([_id, itemData]:[id:string, itemData:ItemJson]) => {
         if (itemData) itemsData.put(itemData);
     });
 
-    if (tables) data.tables.forEach(([id, table]:[id:string, table:any]) => {
+    if (tables) data.tables.forEach(([_id, table]:[id:string, table:any]) => {
         if (table) tables.put(table);
     });
 

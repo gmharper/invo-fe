@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ObjectIdSchema, type ObjectId, UnixSchema, type Unix } from '../z'
+import { ObjectIdSchema } from '../z'
 
 export const UserPreferencesSchema = z.object({
     theme: z.enum(['dark', 'light']).optional(),
@@ -10,14 +10,6 @@ export const UserPreferencesSchema = z.object({
     showSocials: z.boolean().optional()
 });
 export type UserPreferences = z.infer<typeof UserPreferencesSchema>;
-const defaultPreferences = {
-    theme: 'light',
-    keepLoggedIn: true,
-    sendEmailNotifications: false,
-    showEmail: false,
-    showPhone: false,
-    showSocials: true
-};
 
 export const ProfileLinkSchema = z.object({
     type: z.string().optional(),
@@ -52,21 +44,21 @@ export const defaultCustomViews = {
 };
 
 export const UserFavouritesSchema = z.object({
-    'collections': z.array(ObjectIdSchema).optional(),
-    'inventories': z.array(ObjectIdSchema).optional(),
-    'items': z.array(ObjectIdSchema).optional(),
-    'machines': z.array(ObjectIdSchema).optional(),
-    'workflows': z.array(ObjectIdSchema).optional(),
-    'nodegroups': z.array(ObjectIdSchema).optional()
+    'collections': z.set(ObjectIdSchema).optional(),
+    'inventories': z.set(ObjectIdSchema).optional(),
+    'items': z.set(ObjectIdSchema).optional(),
+    'machines': z.set(ObjectIdSchema).optional(),
+    'workflows': z.set(ObjectIdSchema).optional(),
+    'nodegroups': z.set(ObjectIdSchema).optional()
 });
 export type UserFavourites = z.infer<typeof UserFavouritesSchema>;
 export const defaultFavourites = {
-    'collections': [],
-    'inventories': [],
-    'items': [],
-    'machines': [],
-    'workflows': [],
-    'nodegroups': []
+    'collections': new Set([]),
+    'inventories': new Set([]),
+    'items': new Set([]),
+    'machines': new Set([]),
+    'workflows': new Set([]),
+    'nodegroups': new Set([])
 };
 
 export const SavedUrlSchema = z.object({
@@ -104,13 +96,6 @@ export const StoredUserSchema = z.object({
     workflows: z.array(ObjectIdSchema).optional(),
     nodegroups: z.array(ObjectIdSchema).optional(),
     
-    linkedCollections: z.array(ObjectIdSchema).optional(),
-    linkedInventories: z.array(ObjectIdSchema).optional(),
-    linkedItems: z.array(ObjectIdSchema).optional(),
-    linkedMachines: z.array(ObjectIdSchema).optional(),
-    linkedWorkflows: z.array(ObjectIdSchema).optional(),
-    linkedNodegroups: z.array(ObjectIdSchema).optional(),
-    
     favourites: UserFavouritesSchema.optional(),
 
     comments: z.array(ObjectIdSchema).optional(),
@@ -147,12 +132,7 @@ export const defaultUser:StoredUser = {
     machines: [],
     workflows: [],
     nodegroups: [],
-    
-    linkedInventories: [],
-    linkedItems: [],
-    linkedMachines: [],
-    linkedWorkflows: [],
-    
+
     favourites: defaultFavourites,
 
     createdAt: new Date(),
@@ -163,10 +143,23 @@ export const defaultUser:StoredUser = {
 export const formatUser = (user:any) => {
     const formattedUser:StoredUser = { ...defaultUser };
 
+    formattedUser.favourites = { ...defaultFavourites };
+
     for (const key in user) {
         const typedKey = key as keyof StoredUser;
         if (formattedUser.hasOwnProperty(typedKey)) {
             switch (key) {
+                case "favourites":
+                    if (!user.hasOwnProperty("favourites")) break;
+
+                    if (user["favourites"].hasOwnProperty("collections")) formattedUser["favourites"]["collections"] = new Set(user["favourites"]["collections"]);
+                    if (user["favourites"].hasOwnProperty("inventories")) formattedUser["favourites"]["inventories"] = new Set(user["favourites"]["inventories"]);
+                    if (user["favourites"].hasOwnProperty("items")) formattedUser["favourites"]["items"] = new Set(user["favourites"]["items"]);
+                    if (user["favourites"].hasOwnProperty("machines")) formattedUser["favourites"]["machines"] = new Set(user["favourites"]["machines"]);
+                    if (user["favourites"].hasOwnProperty("workflows")) formattedUser["favourites"]["workflows"] = new Set(user["favourites"]["workflows"]);
+                    if (user["favourites"].hasOwnProperty("nodegroups")) formattedUser["favourites"]["nodegroups"] = new Set(user["favourites"]["nodegroups"]);
+
+                    break;
                 // transform Maps
                 case "openFiles":
                 case "savedUrls":

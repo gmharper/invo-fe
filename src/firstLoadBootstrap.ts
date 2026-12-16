@@ -28,7 +28,7 @@ import { formatItem } from "./schema/item/itemSchema";
 
 export async function firstLoadBootstrap(
   _id:string, 
-  status:{ state:string, msg:string }|null, 
+  _status:{ state:string, msg:string }|null, 
   setStatus:Dispatch<SetStateAction<{ state:string, msg:string }|null>>
 ) {
   setStatus(null);

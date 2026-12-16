@@ -106,7 +106,7 @@ export const useUsersStore = create<UsersState>() (
             getFilteredUsers: (search) => {
                 const users = [...get().users];
 
-                return users.filter(([key, value]) => {
+                return users.filter(([_key, value]) => {
                     return (value.name?.includes(search));
                 })
             },

@@ -1,7 +1,6 @@
 import { memo, useContext } from "react";
 
 // SCRIPTS
-import { generateId } from "@/schema/generateId";
 import createEmptyItem from "@/scripts/create/createEmptyItem";
 
 // COMPONENTS
@@ -12,9 +11,8 @@ import { XMarkIcon } from "@heroicons/react/24/outline";
 // STATE
 import { AppContext } from "@/App";
 
-import { useInventoriesStore, useItemsStore, useMenusStore } from "@/state";
-const { addSlots, clearSlot, deleteSlot, setSlot } = useInventoriesStore.getState();
-const { addItem } = useItemsStore.getState();
+import { useInventoriesStore, useMenusStore } from "@/state";
+const { addSlots, clearSlot, deleteSlot } = useInventoriesStore.getState();
 
 const iconStyling = 'icon flex max-w-4 max-h-4';
 
@@ -54,16 +52,16 @@ const SlotOptionsMenu = memo(function SlotOptionsMenu({ menu }:{ menu:any }) {
     };
 
     const entries = {
-        'add_slot_left':        { name:'Add slot left', onClick:(props:any) => { addSlot('left') } },
-        'add_slot_right':       { name:'Add slot right', onClick:(props:any) => { addSlot('right') } },
+        'add_slot_left':        { name:'Add slot left', onClick:(_props:any) => { addSlot('left') } },
+        'add_slot_right':       { name:'Add slot right', onClick:(_props:any) => { addSlot('right') } },
 
         'div1':                 { name:'Divider' },
 
         'send_to_inventory':    { name:'Send to inventory', icon2:<ArrowRight className={iconStyling} />,
-            onClick:(props:any) => {
+            onClick:(_props:any) => {
                 if (!slotOptionsMenu || !slotOptionsMenu.props || !slotOptionsMenu.props.hasOwnProperty('id') || !slotOptionsMenu.props.hasOwnProperty('idx')) return;
 
-                const { id, idx } = slotOptionsMenu.props;
+                //const { id, idx } = slotOptionsMenu.props;
             }
         },
         'create_empty_item':        { name:'Create empty item', icon:null,
@@ -76,7 +74,7 @@ const SlotOptionsMenu = memo(function SlotOptionsMenu({ menu }:{ menu:any }) {
             }
         },
         'add_item':                 { name:'Add item', icon:null,
-            onClick:(props:any) => {
+            onClick:(_props:any) => {
 
             }
         },
@@ -87,7 +85,7 @@ const SlotOptionsMenu = memo(function SlotOptionsMenu({ menu }:{ menu:any }) {
         'div2':                 { name:'Divider' },
 
         'clear_slot':           { name:'Clear slot', icon:<XMarkIcon className={iconStyling} />,
-            onClick:(props:any) => {
+            onClick:(_props:any) => {
                 if (!slotOptionsMenu || !slotOptionsMenu.props || !slotOptionsMenu.props.hasOwnProperty('id') || !slotOptionsMenu.props.hasOwnProperty('idx')) return;
 
                 const { id, idx } = slotOptionsMenu.props;
@@ -97,7 +95,7 @@ const SlotOptionsMenu = memo(function SlotOptionsMenu({ menu }:{ menu:any }) {
             } 
         },
         'delete_slot':          { name:'Delete slot', icon:<XMarkIcon className={iconStyling} />,
-            onClick:(props:any) => {
+            onClick:(_props:any) => {
                 if (!slotOptionsMenu || !slotOptionsMenu.props || !slotOptionsMenu.props.hasOwnProperty('id') || !slotOptionsMenu.props.hasOwnProperty('idx')) return;
 
                 const { id, idx } = slotOptionsMenu.props;
@@ -115,7 +113,13 @@ const SlotOptionsMenu = memo(function SlotOptionsMenu({ menu }:{ menu:any }) {
                 Object.entries(entries).map(([key, value]:[key:string, value:any]) => {
                     if (value.name==='Divider') return <div className='divider flex w-full h-[1px]' />
 
-                    return <MenuEntry text={value.name} icon={value.icon} icon2={value.icon2} onClick={value.onClick}/>
+                    return <MenuEntry 
+                        id={key}
+                        text={value.name} 
+                        icon={value.icon} 
+                        icon2={value.icon2} 
+                        onClick={value.onClick}
+                    />
                 })
             }
             </div>

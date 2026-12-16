@@ -1,9 +1,8 @@
 import { create } from "zustand";
-import z from "zod";
 
 import { dashboardTabCreated, dashboardTabUpdated, dashboardTabDeleted } from "../signals";
 
-import type { StoredDashboardTabSchema, StoredDashboardTab } from "@/schema/dashboardTab/dashboardTabSchema";
+import type { StoredDashboardTab } from "@/schema/dashboardTab/dashboardTabSchema";
 export { type StoredDashboardTab };
 
 interface TabsState {
@@ -116,6 +115,10 @@ export const useDashboardTabsStore = create<TabsState>() (
 
                 return { tabs:next };
             }),
+        
+        getDashboardTabs: () => {
+            return { ...get().tabs }
+        },
 
         hydrateFromData: (data) =>
             set(s => {

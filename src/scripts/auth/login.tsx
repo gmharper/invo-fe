@@ -1,7 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 
 // SCRIPTS
-import { getUser } from "../api/get";
 import { authenticate } from "./validation";
 
 import { formatUser } from "@/schema/user/userSchema";
@@ -14,8 +13,8 @@ export async function login(
     password:string,
     setIsLoggedIn:Dispatch<SetStateAction<boolean>>, 
     setLoggedInUsername:Dispatch<SetStateAction<string|null>>,
-    status:{ state:string, msg:string }|null, 
-    setStatus:Dispatch<SetStateAction<{ state:string, msg:string }|null>>
+    _status:{ state:string, msg:string }|null, 
+    _setStatus:Dispatch<SetStateAction<{ state:string, msg:string }|null>>
 ):Promise<any|null> {
     // check if auth 
     //setStatus({ state:"loading", msg:"Authenticating user" });

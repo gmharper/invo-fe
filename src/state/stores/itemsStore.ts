@@ -134,7 +134,7 @@ export const useItemsStore = create<ItemsState>() (
             getFilteredItems: (search) => {
                 const items = [...get().items];
 
-                return items.filter(([key, value]) => {
+                return items.filter(([_key, value]) => {
                     return value.name?.includes(search);
                 })
             },

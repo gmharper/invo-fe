@@ -1,4 +1,4 @@
-import { parseCsvToJson, parseTsvToJson } from "./parse";
+import { parseTsvToJson } from "./parse";
 
 // "text/plain", "text/html"
 async function logClipboard(type:string="text/plain") {

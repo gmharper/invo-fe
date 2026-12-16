@@ -1,7 +1,6 @@
 import { memo, useEffect, useState } from "react";
 
 import { getTable } from "../../../scripts/api/get";
-import { useTablesStore, type Table as TableClass } from "@/state";
 
 import { Table, TableOptionsBar, TableEntries } from "../../style";
 import { tableCellsToJson } from "@/scripts/utility/parse";
@@ -10,7 +9,7 @@ import { type StoredTable, formatTable } from "@/schema/table/tableSchema";
 
 const ItemTable = memo(function ItemTable({ _id }:{ _id:string|null }) {
     const [table, setTable] = useState<StoredTable|null>(null);
-    const tableJson = tableCellsToJson(table);
+    //const tableJson = table ? tableCellsToJson(table) : {};
 
     useEffect(() => {
         async function get() {

@@ -2,14 +2,14 @@ import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
 
 import { defaultFavourites, type UserFavourites, StoredUserSchema, type StoredUser, defaultUser } from "@/schema/user/userSchema";
-import { userUpdated } from "../signals";
+import { userUpdated, userUpdatedDebounced } from "../signals";
 export { StoredUserSchema, type StoredUser }
 
 type UserState = StoredUser & {
     hydrated: boolean,
     startup: boolean,
 
-    setProperty: (key:string, value:any) => void,
+    setProperty: (key:keyof StoredUser, value:any) => void,
     addDashboardTab: (id:string) => void,
     deleteDashboardTab: (id:string) => void,
 
@@ -30,6 +30,8 @@ export const useUserStore = create<UserState>() (
                 set(s => {
                     if (!key || !s.hasOwnProperty(key)) return s;
 
+                    userUpdatedDebounced.emit('user', { _id:s._id, [key]:value });
+
                     return { [key]:value };
                 })
             },
@@ -41,7 +43,7 @@ export const useUserStore = create<UserState>() (
 
                     next.add(id);
 
-                    //userUpdated.emit()
+                    userUpdated.emit('user', { _id:s._id, dashboardTabs:next });
 
                     return { dashboardTabs:next };
                 })
@@ -54,6 +56,8 @@ export const useUserStore = create<UserState>() (
 
                     next.delete(id);
 
+                    userUpdated.emit('user', { _id:s._id, dashboardTabs:next });
+
                     return { dashboardTabs:next };
                 })
             },
@@ -64,30 +68,29 @@ export const useUserStore = create<UserState>() (
 
                     if (!type || !s.favourites.hasOwnProperty(type)) return s;
 
-                    const next:any = { ...s.favourites };
+                    const next:UserFavourites = { ...s.favourites };
                     if (!next[type]) return s;
                     next[type] = new Set(next[type]);
 
                     if (next[type].has(value)) next[type].delete(value);
                     else next[type].add(value);
 
-                    userUpdated.emit('user', { favourites:next });
+                    userUpdated.emit('user', { _id:s._id, favourites:next });
 
                     return { favourites:next };
                 })
             },
 
             hydrateFromData: (data) => {
-                set(s => {
-                    const dataParsed = StoredUserSchema.parse(data);
+                const dataParsed = StoredUserSchema.parse(data);
 
-                    return { 
-                        ...dataParsed, 
-                        hydrated: true,
-                        startup: true
-                    };
-                })
+                return { 
+                    ...dataParsed, 
+                    hydrated: true,
+                    startup: true
+                };
             },
+
             getFilteredUsers: () => {
                 const user = { ...get() };
 
@@ -95,9 +98,7 @@ export const useUserStore = create<UserState>() (
             },
 
             reset: () => {
-                set(s => {
                     return { ...defaultUser, hydrated:false };
-                })
             }
         })
     )

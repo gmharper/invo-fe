@@ -8,10 +8,10 @@ import { recenterCanvas } from "@/scripts/canvas";
 // STATE
 import { useCanvasStore, useMenusStore } from '@/state';
 const { setProperty } = useCanvasStore.getState();
-const { register, openMenu } = useMenusStore.getState();
+const { openMenu } = useMenusStore.getState();
 
 function NodegraphCanvas():React.JSX.Element {
-    const { wrapperRef, canvasRef, backgroundRef, panRef, zoomRef, rerender } = useContext(CanvasContext);
+    const { wrapperRef, canvasRef, backgroundRef, panRef, zoomRef } = useContext(CanvasContext);
 
     const canvasRect = useRef({ left:0, top:0 });
     

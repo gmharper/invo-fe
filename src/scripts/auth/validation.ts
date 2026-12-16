@@ -6,7 +6,7 @@ export async function checkUserExists(input:string) {
         .then((response) => {
             return response.data
         })
-        .catch((err) => {
+        .catch((_err) => {
 
         })
 };
@@ -17,7 +17,7 @@ export async function authenticate(input:string, password:string) {
         .then((response) => {
             return response.data;
         })
-        .catch((err) => {
+        .catch((_err) => {
 
         })
 }

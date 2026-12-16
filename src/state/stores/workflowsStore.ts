@@ -114,7 +114,7 @@ export const useWorkflowsStore = create<WorkflowsStore>() (
             getFilteredWorkflows: (search) => {
                 const workflows = [...get().workflows];
 
-                return workflows.filter(([key, value]) => {
+                return workflows.filter(([_key, value]) => {
                     return value.name?.includes(search);
                 })
             },
@@ -203,7 +203,7 @@ export const useWorkflowsStore = create<WorkflowsStore>() (
             onLinkDeleted: (workflowId, linkId) =>
                 set(s => {
                     if (!workflowId || !linkId) return s;
-                    
+
                     return s;
                 }),
     
