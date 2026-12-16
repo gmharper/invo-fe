@@ -8,9 +8,9 @@ import { Tooltip } from "react-tooltip";
 
 // STATE
 import { useMenusStore, useWorkflowsStore, type StoredWorkflow } from "@/state";
-const { deleteWorkflow, setWorkflow } = useWorkflowsStore.getState();
+const { setWorkflow } = useWorkflowsStore.getState();
 
-import { bodyStyling, colStyling, pStyling } from "./style";
+import { bodyStyling, colStyling } from "./style";
 import { rowStyling } from "../nodes/style";
 
 function WorkflowsManagerMenu({ menu }:{ menu:any }):React.JSX.Element {

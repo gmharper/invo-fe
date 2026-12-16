@@ -4,10 +4,10 @@ import { memo } from "react";
 import { Menu } from "@/components/style";
 
 // STATE
-import { useMenusStore } from "@/state";
+// import { useMenusStore } from "@/state";
 
 const WorkflowInfoModal = memo(function WorkflowInfoModal({ menu }:{ menu:any }) {
-    const workflowInfoMenu = useMenusStore(s => s.menus.get('workflowInfo'));
+    //const workflowInfoMenu = useMenusStore(s => s.menus.get('workflowInfo'));
 
     return (
         <Menu id={'workflowInfo'} menu={menu} isFloating={true}>

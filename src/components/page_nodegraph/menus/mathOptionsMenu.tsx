@@ -1,13 +1,11 @@
 import { memo } from "react";
 
-import { mathNodeTypes } from "@/types/node";
-
 // COMPONENTS
 import Menu from "@/components/style/menu/Menu";
 import { Tooltip } from "react-tooltip";
 
 // STATE
-import { useNodesStore } from "@/state";
+
 
 import { colStyling, selectedStyling, pStyling } from '@/components/style/menuStyling';
 
@@ -15,8 +13,6 @@ function MathOption({ option='mathAdd' }:{
     option:string,
 }):React.JSX.Element {
     const selectedOption = 'add'
-
-    const setNodeProp = useNodesStore.getState().setNodeProperty
     
     return (
         <div className={selectedStyling(option, selectedOption)}

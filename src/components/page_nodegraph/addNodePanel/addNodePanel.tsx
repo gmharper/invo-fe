@@ -11,7 +11,7 @@ import { PanelResizer, OpenPanelButton } from "@/components/style";
 const { setPanel } = useCanvasStore.getState();
 
 function AddNodePanel({ }:{ }) {
-    const addNodePanel:AddNodePanel = useCanvasStore(s => s.addNodePanel);
+    const addNodePanel:AddNodePanel|undefined = useCanvasStore(s => s.addNodePanel);
 
     const [panelWidth, setPanelWidth] = useState<number>(256);
 
@@ -31,7 +31,7 @@ function AddNodePanel({ }:{ }) {
     }, []);
 
     useEffect(() => {
-        if (addNodePanel.open) setPanelWidth(addNodePanel.width ?? 256)
+        if (addNodePanel?.open) setPanelWidth(addNodePanel?.width ?? 256)
         else setPanelWidth(0);
     }, [addNodePanel?.open])
 
@@ -46,7 +46,7 @@ function AddNodePanel({ }:{ }) {
                 style={{
                     minWidth: panelWidth,
                     width: panelWidth,
-                    visibility: addNodePanel.open? 'visible' : 'hidden',
+                    visibility: addNodePanel?.open? 'visible' : 'hidden',
                     zIndex: Z['canvas_widgets']
                 }}
             >
@@ -58,7 +58,7 @@ function AddNodePanel({ }:{ }) {
             <PanelResizer setPanel={panelResize} />
 
             { /* OPEN PANEL BUTTON */ }
-            <OpenPanelButton open={addNodePanel.open} setOpen={panelOpen} direction='horizontal' side='left' />
+            <OpenPanelButton open={addNodePanel?.open ?? false} setOpen={panelOpen} direction='horizontal' side='left' />
         </div>
     )
 };

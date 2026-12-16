@@ -3,7 +3,7 @@ import { memo } from "react";
 // STATE
 import { useUsersStore } from "@/state";
 import type { UserPreferences } from "@/schema/user/userSchema";
-const { setUser, setUserPreferences } = useUsersStore.getState();
+const { setUser } = useUsersStore.getState();
 
 const AccountProfileSocials = memo(function AccountProfileSocials({ userId, userPreferences }:{ 
     userId:string|null,
@@ -17,7 +17,7 @@ const AccountProfileSocials = memo(function AccountProfileSocials({ userId, user
         const user = s.users.get(userId);
         if (!user) return null;
 
-        return user.socials;
+        return {}
     });
 
     const entries:Record<string, any> = {
@@ -30,7 +30,7 @@ const AccountProfileSocials = memo(function AccountProfileSocials({ userId, user
     return (
         <div className='panel2 flex flex-col w-70 h-60 ring-1 rounded-md p-2 space-y-1'>
             {
-                Object.entries(entries).map(([key, value]:[key:string, value:any]) =>
+                Object.entries(entries).map(([key, _value]:[key:string, value:any]) =>
                     <div className='flex flex-row w-full min-h-7 h-7'>
                         <input className='input flex w-full h-full text-xs ring-1 rounded-md px-2' 
                             value={(socials && socials[key]) ?? ''}
@@ -46,7 +46,7 @@ const AccountProfileSocials = memo(function AccountProfileSocials({ userId, user
                 <input type='checkbox'
                     value={Number(userPreferences.showSocials) ?? 0}
                     onChange={() => {
-                        setUserPreferences(userId, { showSocials: !userPreferences.showSocials })
+                        //setUserPreferences(userId, { showSocials: !userPreferences.showSocials })
                     }}
                 />
                 <p className='text flex w-full h-full text-xs select-none items-center px-2'>Show socials on my banner</p>

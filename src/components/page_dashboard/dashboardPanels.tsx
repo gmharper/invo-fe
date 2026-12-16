@@ -8,7 +8,7 @@ import Draggable from "@/scripts/canvas/draggable";
 import { Panel } from "./panels";
 
 // STATE
-import { useDashboardStore, useDashboardPanelsStore, useDashboardTabsStore, type StoredDashboardTab } from "@/state";
+import { useDashboardStore, useDashboardPanelsStore, useDashboardTabsStore } from "@/state";
 const { setProperty } = useDashboardStore.getState();
 const { setPosition } = useDashboardPanelsStore.getState();
 
@@ -44,9 +44,9 @@ const DashboardPanels = memo(function DashboardPanels({ selectedTab }:{
         const offset = offsetRef.current;
         const { pan, zoom, useGridSnap } = useDashboardStore.getState();
 
-        if (!nodePos) return { nodePos:{ x:0, y:0 }, offset, pan, zoom, useGridSnap };
+        if (!nodePos) return { nodePos:{ x:0, y:0 }, offset, pan:pan ?? { x:0, y:0 }, zoom:zoom ?? 1.0, useGridSnap:useGridSnap ?? false };
         
-        return { nodePos, offset, pan, zoom, useGridSnap };
+        return { nodePos, offset, pan:pan ?? { x:0, y:0 }, zoom:zoom ?? 1.0, useGridSnap:useGridSnap ?? false };
     };
 
     const pointerDown = (panelId:string) => {
@@ -82,7 +82,7 @@ const DashboardPanels = memo(function DashboardPanels({ selectedTab }:{
                                 if (el) draggableRefs.current[id] = el;
                                 else delete draggableRefs.current[id];
                             }}
-                            useGridSnap={useGridSnap}
+                            useGridSnap={useGridSnap ?? false}
                             rerender={rerender}
                             getProps={getProps}
                             pointerDown={pointerDown}

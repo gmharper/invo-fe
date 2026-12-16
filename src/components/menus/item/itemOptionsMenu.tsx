@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import { AppContext } from "@/App";
 
 // COMPONENTS
@@ -21,14 +21,14 @@ function ItemOptionsMenu({ menu }:{ menu:any }):React.JSX.Element {
     const itemOptionsMenu = useMenusStore(s => s.menus.get('itemOptions'));
     const id:string|null|undefined = itemOptionsMenu?.props?.id;
 
-    const item:any|null|undefined = useItemsStore(s => {
-        if (!id || !s.items.has(id)) return null;
+    // const item:any|null|undefined = useItemsStore(s => {
+    //     if (!id || !s.items.has(id)) return null;
 
-        const item = s.items.get(id);
-        if (!item) return null;
+    //     const item = s.items.get(id);
+    //     if (!item) return null;
 
-        return item;
-    });
+    //     return item;
+    // });
 
     const isFavourited:boolean|null|undefined = useUsersStore(s => {
         if (!id || !loggedInUsername || !s.users.has(loggedInUsername)) return null;
@@ -40,7 +40,7 @@ function ItemOptionsMenu({ menu }:{ menu:any }):React.JSX.Element {
 
     const entries:Record<string,any> = {
         'create_empty':         { id:'create_empty', name:'Create empty item', icon:<PlusIcon className={iconStyling} />,
-            onClick: (props:any) => {
+            onClick: (_props:any) => {
                 const _id = generateId();
 
                 addItem(_id, null);
@@ -48,28 +48,28 @@ function ItemOptionsMenu({ menu }:{ menu:any }):React.JSX.Element {
             }
         },
         'create_item':          { id:'create_item', name:'Create new item', icon:<PlusIcon className={iconStyling} />,
-            onClick: (props:any) => { openMenu('createItem', { open:true, el:null }); }
+            onClick: (_props:any) => { openMenu('createItem', { open:true, el:null }); }
         },
 
         'div1':                 { name: 'Divider' },
-        'send_to_inventory':    { id:'send_to_inventory', name: 'Send to Inventory', onClick:(props:any)=>{} },
-        'copy_to_inventory':    { id:'copy_to_inventory', name: 'Copy to Inventory', onClick:(props:any)=>{} },
+        'send_to_inventory':    { id:'send_to_inventory', name: 'Send to Inventory', onClick:(_props:any) => {} },
+        'copy_to_inventory':    { id:'copy_to_inventory', name: 'Copy to Inventory', onClick:(_props:any) => {} },
 
         'div2':                 { name: 'Divider' },
-        'favourite':            { id:'favourite', name: isFavourited? 'Remove from favourites' : 'Add to favourites', onClick:(props:any)=>{
+        'favourite':            { id:'favourite', name: isFavourited? 'Remove from favourites' : 'Add to favourites', onClick:(_props:any) => {
             if (!loggedInUsername || !id) return;
 
             setUserFavourites(loggedInUsername, 'items', id);
         } },
 
-        'convert_to_json':      { id:'convert_to_json', name: 'Convert to Json', onClick:(props:any)=>{} },
-        'set_custom_props':     { id:'set_custom_props', name: 'Set custom props', onClick:(props:any)=>{} },
+        'convert_to_json':      { id:'convert_to_json', name: 'Convert to Json', onClick:(_props:any) => {} },
+        'set_custom_props':     { id:'set_custom_props', name: 'Set custom props', onClick:(_props:any) => {} },
 
         'div3':                 { name: 'Divider' },
         'copy_contents':        { id:'copy_contents', name: 'Copy slot contents', icon: <ContentCopy className={iconStyling} />, 
-            onClick: (props:any)=>{} },
+            onClick: (_props:any) => {} },
         'paste_contents':       { id:'paste_contents', name: 'Paste slot contents', icon: <ContentPaste className={iconStyling} />, 
-            onClick: (props:any)=>{} },
+            onClick: (_props:any) => {} },
 
         'rename':               { id:'rename', name:'Rename', icon:null,
             onClick: () => {}
@@ -77,7 +77,7 @@ function ItemOptionsMenu({ menu }:{ menu:any }):React.JSX.Element {
 
         'div4':                 { name: 'Divider' },
         'clear_item':           { id:'clear_item', name: 'Clear item', icon: <XMarkIcon className={iconStyling} />,
-            onClick: (props:any)=>{} 
+            onClick: (_props:any) => {} 
         },
         'delete_item':          { id:'delete_item', name: 'Delete item', icon: <XMarkIcon className={iconStyling} />,
             onClick: (props:any) => { 
@@ -90,7 +90,7 @@ function ItemOptionsMenu({ menu }:{ menu:any }):React.JSX.Element {
     return (
         <Menu id={'itemOptions'} menu={menu}>
             <div className={'flex flex-col w-45'}>
-                { Object.entries(entries).map(([key, value]:[key:string, value:any]) => {
+                { Object.entries(entries).map(([_key, value]:[key:string, value:any]) => {
                     if (value.name==='Divider') return <div className='divider h-[1px]'/>
 
                     return (
@@ -107,6 +107,6 @@ function ItemOptionsMenu({ menu }:{ menu:any }):React.JSX.Element {
             </div>    
         </Menu>
     )
-}
+};
 
-export default ItemOptionsMenu
+export default ItemOptionsMenu;

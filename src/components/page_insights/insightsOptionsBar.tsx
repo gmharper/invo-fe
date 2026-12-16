@@ -2,9 +2,9 @@ import { memo } from "react";
 
 import { StopIcon, Squares2X2Icon } from "@heroicons/react/24/outline";
 
-import { useMenusStore, useUIStore } from "@/state";
+import { useUIStore } from "@/state";
 const { setProperty } = useUIStore.getState();
-const { toggleMenu } = useMenusStore.getState();
+//const { toggleMenu } = useMenusStore.getState();
 
 const InsightsOptionsBar = memo(function({ props }:{ props:any }) {
     return (

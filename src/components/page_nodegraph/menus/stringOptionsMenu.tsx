@@ -1,10 +1,8 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 
-import type { StoredNode } from '@/schema/workflow/nodeSchema'
-
 import { stringNodeTypes } from "@/types/node";
 
-import { bodyStyling, colStyling, entryStyling, selectedStyling } from '@/components/style/menuStyling';
+import { bodyStyling, colStyling, selectedStyling } from '@/components/style/menuStyling';
 
 function StringOption({ id, option='add', selectedOption, setSelectedOption }:{
     nodeId:string,

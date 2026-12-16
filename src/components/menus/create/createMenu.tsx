@@ -7,7 +7,7 @@ import { CpuChipIcon, Squares2X2Icon } from "@heroicons/react/24/outline";
 
 // STATE
 import { useMenusStore, useUIStore, useInventoriesStore } from "@/state";
-const { closeAll, openMenu, closeMenu } = useMenusStore.getState();
+const { openMenu } = useMenusStore.getState();
 const { setProperty } = useUIStore.getState();
 const { addInventory } = useInventoriesStore.getState();
 
@@ -15,9 +15,9 @@ import { useContext } from "react";
 import { AppContext } from "@/App";
 import { generateId } from "@/schema/generateId";
 
-const entryStyling = 'flex flex-row w-full h-7 rounded-sm items-center cursor-pointer px-2 hovered ';
+//const entryStyling = 'flex flex-row w-full h-7 rounded-sm items-center cursor-pointer px-2 hovered ';
 const iconStyling = 'icon flex max-w-4 w-4 h-full select-none';
-const pStyling = 'text flex h-full text-xs items-center select-none';
+//const pStyling = 'text flex h-full text-xs items-center select-none';
 
 function CreateMenu({ menu }:{ menu:any }):React.JSX.Element {
     const { loggedInUsername } = useContext(AppContext)

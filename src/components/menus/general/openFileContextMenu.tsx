@@ -45,7 +45,7 @@ const OpenFileContextMenu = memo(function OpenFileContextMenu({ menu }:{ menu:an
         'close_to_right':   { name:'Close to the right', 
             onClick:() => {
                 if (!props.id) return;
-                const newOpenFiles = new Map(props.id, {})
+                //const newOpenFiles = new Map(props.id, {})
             } 
         },
         'close_all':    { name:'Close all',

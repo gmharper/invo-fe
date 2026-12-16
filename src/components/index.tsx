@@ -9,7 +9,7 @@ import FileBar from "./filebar";
 
 export {
     TopNavbar, BotNavbar,
-    Backdrop, Background, 
+    Backdrop, Background, Shapes,
     Menus,
     SideBar,
     FileBar

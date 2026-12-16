@@ -4,7 +4,6 @@ import { useNavigate } from "react-router";
 
 // COMPONENTS
 import OpenOptionsButton from "@/components/style/openOptionsButton";
-import { ItemTypeSelector } from "@/components/style/item";
 import { ArrowRightIcon, StarIcon } from "@heroicons/react/24/outline";
 import { StarIcon as StarIconSolid } from "@heroicons/react/24/solid";
 
@@ -27,7 +26,7 @@ const ItemOptionsBar = memo(function ItemOptionsBar({ itemId, item }:{ itemId:st
         const user = s.users.get(loggedInUsername);
         if (!user || !user.favourites || !user.favourites.items) return null;
         
-        return user?.favourites.items.includes(itemId);
+        return user?.favourites.items.has(itemId);
     })
 
     function onColorChanged(props:any) {

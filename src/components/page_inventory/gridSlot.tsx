@@ -1,18 +1,15 @@
 // IMPORTS
-import { useRef, useState, memo, useEffect } from "react";
+import { memo } from "react";
 
 // COMPONENTS
+import { CircularProgress } from "@mui/material";
 
 // TYPES
 import { getIconComponent } from '@/types/itemTypes';
 
 // STATE
-import { useInventoriesStore, useMenusStore } from "@/state";
-import { CircularProgress } from "@mui/material";
-const { toggleMenu } = useMenusStore.getState();
-const { deleteSlot } = useInventoriesStore.getState();
 
-function GridSlot({ inventoryId, itemId, idx, item, loading, error }:{
+const GridSlot = memo(function GridSlot({ inventoryId, itemId, idx, item, loading, error }:{
     inventoryId:string,
     itemId:string|null|undefined,
     idx:number,
@@ -20,18 +17,12 @@ function GridSlot({ inventoryId, itemId, idx, item, loading, error }:{
     loading:boolean,
     error:any|null
 }):React.JSX.Element {
-    const slotRef = useRef(null);
-    const optionsRef = useRef(null)
+    //const slotRef = useRef(null);
+    //const optionsRef = useRef(null)
 
-    const [imageLoading, setImageLoading] = useState(false)
-    const [imageError, setImageError] = useState(false)
-    const imageRef = useRef(null);
-
-    const virtualRef = (el:Element) => {
-        return {
-            getBoundingClientRect: () => el.getBoundingClientRect(),
-        };
-    };
+    //const [imageLoading, setImageLoading] = useState(false)
+    //const [imageError, setImageError] = useState(false)
+    //const imageRef = useRef(null);
 
     return (
         <>
@@ -89,6 +80,6 @@ function GridSlot({ inventoryId, itemId, idx, item, loading, error }:{
             </div>
         </>
     )
-};
+});
 
 export default GridSlot;

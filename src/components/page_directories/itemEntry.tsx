@@ -3,14 +3,14 @@ import { useNavigate } from "react-router";
 
 // COMPONENTS
 import { Expander, EntryOptions, entryStyling, pStyling, iconStyling, subEntryStyling } from ".";
-import { EllipsisHorizontalIcon, StarIcon, TrashIcon } from "@heroicons/react/24/outline";
+import { StarIcon } from "@heroicons/react/24/outline";
 import { StarIcon as StarIconSolid } from "@heroicons/react/24/solid";
 
-import { itemTypes, getIconComponent } from "@/types/itemTypes";
+import { getIconComponent } from "@/types/itemTypes";
 
 // STATE
 import { useMenusStore, useUIStore, useUserStore, useItemsStore, type Entry } from "@/state";
-const { openMenu, closeMenu, toggleMenu } = useMenusStore.getState();
+const { openMenu, toggleMenu } = useMenusStore.getState();
 const { setProperty } = useUIStore.getState();
 const { setFavourites } = useUserStore.getState();
 const { setItem } = useItemsStore.getState();
@@ -28,16 +28,12 @@ const ItemEntry = memo(function ({ id, idx, item, entries, entryWidths, isSelect
     const isFavourited:boolean|undefined = useUserStore(s => {
         if (!s.favourites || !s.favourites.items) return false;
 
-        return s.favourites.items.includes(id);
+        return s.favourites.items.has(id);
     });
 
     const [expanded, setExpanded] = useState<boolean>(false);
     const onExpand = () => {
         setExpanded(!expanded);
-    };
-
-    const defaultWidths = {
-
     };
 
     return (

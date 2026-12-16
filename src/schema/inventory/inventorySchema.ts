@@ -14,7 +14,7 @@ const HistoryEntrySchema = z.object({
     date: z.number(),
     modifier: z.string()
 });
-type HistoryEntry = z.infer<typeof HistoryEntrySchema>;
+export type HistoryEntry = z.infer<typeof HistoryEntrySchema>;
 
 export const StoredInventorySchema = z.object({
     _id: ObjectIdSchema.optional(),
@@ -22,8 +22,6 @@ export const StoredInventorySchema = z.object({
     description: z.string().nullable().optional(),
     icon: z.string().nullable().optional(),
     color: z.string().optional(),
-    type: z.enum(validTypes).optional(),
-    path: z.string().nullable().optional(),
 
     columns: z.number().min(3).max(16).default(6).optional(),
     slots: z.array(StoredSlotSchema).default(Array(16).fill({ item:null })),
@@ -34,12 +32,55 @@ export const StoredInventorySchema = z.object({
     permissions: z.number().optional(),
     collaborators: z.set(z.string()).optional(),
     
-    tags: z.array(z.string()).optional(),
+    tags: z.set(z.string()).optional(),
     author: ObjectIdSchema.optional(),
-    comments: z.array(ObjectIdSchema).optional(),
+    comments: z.set(ObjectIdSchema).optional(),
     history: ObjectIdSchema.optional(),
     createdAt: z.coerce.date().optional(),
     updatedAt: z.coerce.date().optional(),
 
 });
 export type StoredInventory = z.infer<typeof StoredInventorySchema>;
+
+export const defaultInventory = {
+    _id: "",
+    name: "",
+    description: "",
+    icon: null,
+    color: "transparent",
+    columns: 6,
+    slots: [],
+    linkedFrom: null,
+    clonedFrom: null,
+    permissions: 0,
+    collaborators: new Set([]),
+    tags: new Set([]),
+    author: "",
+    comments: new Set([]),
+    history: "",
+    createdAt: new Date(),
+    updatedAt: new Date()
+};
+
+
+export const formatInventory = (inventory:any) => {
+    const formattedInventory:StoredInventory = { ...defaultInventory };
+
+    for (const key in inventory) {
+        const typedKey = key as keyof StoredInventory;
+
+        if (typedKey in formattedInventory) {
+            switch (typedKey) {
+                case "collaborators":
+                case "tags":
+                case "comments":
+                    formattedInventory[typedKey] = new Set(inventory[typedKey]);
+                    break;
+                default:
+                    formattedInventory[typedKey] = inventory[typedKey];
+            }
+        }
+    }
+
+    return formattedInventory;
+};

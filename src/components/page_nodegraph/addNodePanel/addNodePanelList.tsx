@@ -43,7 +43,6 @@ const defaultEntries:Record<string, any> = {
 function AddNodePanelList():React.JSX.Element {
     const { addNodeToCanvas } = useContext(CanvasContext);
 
-    const [selectedNode, setSelectedNode] = useState<string|null>(null);
     const [holdingOperation, setHoldingOperation] = useState<string|null>(null);
     const [holdingNode, setHoldingNode] = useState<string|null>(null);
 

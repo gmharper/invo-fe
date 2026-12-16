@@ -6,7 +6,7 @@ const { setProperty } = useUIStore.getState();
 const { openMenu } = useMenusStore.getState();
 
 // COMPONENTS
-import { Expander, EntryOptions, entryStyling, subEntryStyling, pStyling, iconStyling } from ".";
+import { Expander, EntryOptions, entryStyling, subEntryStyling, pStyling } from ".";
 
 const WorkflowEntry = memo(function WorkflowEntry({ id, idx, workflow, entries, entryWidths, isSelected }:{ 
     id:string, 

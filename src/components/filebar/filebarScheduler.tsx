@@ -13,7 +13,7 @@ const FilebarScheduler = memo(function FilebarScheduler({}:{}) {
     return (
         <div className='bar flex flex-col h-full p-1 space-y-1 border-r-1 border-zinc-900'>
         {
-            Object.entries(months).map(([key, value]:[key:string, value:any], idx:number) => {
+            Object.entries(months).map(([_key, value]:[key:string, value:any], idx:number) => {
                 return (
                     <div className={'flex flex-row w-full max-h-6 h-6 rounded-sm hovered cursor-pointer ' +(idx===month && 'selected')}
                         onClick={() => { 

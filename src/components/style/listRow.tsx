@@ -8,9 +8,9 @@ import { ChevronDownIcon, ChevronRightIcon } from "@heroicons/react/24/outline"
 type ListRowProps = {
     text:string,
     children: Array<React.JSX.Element>,
-    object:any,
-    width:string,
-    height:string
+    object?:any,
+    width?:string,
+    height?:string
 }
 
 function ListRow({ text, children=[], object={}, width='min-w-24 w-24 ', height='min-h-6 h-6 ' }:ListRowProps):React.JSX.Element {

@@ -16,7 +16,7 @@ const MachineSelectorMenu = memo(function MachineSelectorMenu({ menu }:{ menu:an
                 machines && [...machines].map(([id, machine]:[id:string, machine:any]) =>
                     <MenuEntry id={'machineSelector'}
                         text={machine.name} isSelected={selected===id} 
-                        onClick={(props:any) => { 
+                        onClick={(_props:any) => { 
                             if (!id) return;
 
                             setProperty('pageAutomationProps', { selectedMachine: id }); 

@@ -23,7 +23,7 @@ const DashboardPanelTypesMenu = memo(function DashboardPanelTypesMenu({ menu }:{
         <Menu id={'dashboardPanelTypes'} menu={menu}>
             <div className='flex flex-col w-40'>
             {
-                Object.entries(entries).map(([key, value]:[key:string, value:any]) => {
+                Object.entries(entries).map(([_key, value]:[key:string, value:any]) => {
                     if (value.name==='Divider') return <div className='divider flex w-full h-[1px]' />
 
                     return (

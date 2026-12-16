@@ -1,12 +1,11 @@
-import { memo, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { getIconComponent } from "@/types/inventoryTypes";
 
 import { Menu, MenuEntry } from '@/components/style';
 
 // STATE
-import { useInventoriesStore, useMenusStore, useUIStore } from "@/state";
-const { setProperty } = useUIStore.getState();
+import { useInventoriesStore, useMenusStore } from "@/state";
 
 function InventorySelectorMenu({ menu }:{
     menu:any
@@ -23,7 +22,7 @@ function InventorySelectorMenu({ menu }:{
             return;
         };
 
-        const newInventories = [...inventories].filter(([key, inventory]:[key:string, inventory:any]) => {
+        const newInventories = [...inventories].filter(([_key, inventory]:[key:string, inventory:any]) => {
             if (!search) return true;
             if (!inventory || !inventory.name) return false;
 

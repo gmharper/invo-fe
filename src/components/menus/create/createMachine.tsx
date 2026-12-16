@@ -15,7 +15,7 @@ const { closeAll } = useMenusStore.getState();
 const { addMachine } = useMachinesStore.getState();
 
 
-import { entryStyling, entryHeight, selectorStyling, inputStyling, pStyling, labelWidth } from ".";
+import { entryStyling, entryHeight, inputStyling, pStyling, labelWidth } from ".";
 
 const CreateMachineModal = memo(function CreateMachineModal({ menu }:{ menu:any }) {
     const { loggedInUsername } = useContext(AppContext);
@@ -28,13 +28,13 @@ const CreateMachineModal = memo(function CreateMachineModal({ menu }:{ menu:any 
         return menu.open
     });
     
-    const [selectedTemplate, setSelectedTemplate] = useState<string|null>(null);
+    const [_selectedTemplate, _setSelectedTemplate] = useState<string|null>(null);
 
     const [nameInput, setNameInput] = useState<string|null>(null);
     const [colorInput, setColorInput] = useState<string>("transparent");
     const [descriptionInput, setDescriptionInput] = useState<string|null>(null);
     const [tagsInput, setTagsInput] = useState<Set<string>>(new Set());
-    const [permissionsInput, setPermissionsInput] = useState<number>(0);
+    const [_permissionsInput, _setPermissionsInput] = useState<number>(0);
 
     const errorsReducer = (state:any, action:any) => {
         const next = { ...state };

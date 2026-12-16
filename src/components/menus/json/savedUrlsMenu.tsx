@@ -1,11 +1,11 @@
 import { memo } from "react";
 
 import { Menu, MenuEntry } from "@/components/style";
-import { useMenusStore, useUIStore, useUserStore } from "@/state";
+import { useUIStore, useUserStore } from "@/state";
 const { setProperty } = useUIStore.getState();
 
 const SavedUrlsMenu = memo(function SavedUrlsMenu({ menu }:{ menu:any }) {
-    const savedUrlsMenu = useMenusStore(s => s.menus.get('savedUrls'));
+    //const savedUrlsMenu = useMenusStore(s => s.menus.get('savedUrls'));
 
     const savedUrls:Map<string, any>|undefined = useUserStore(s => s.savedUrls);
 

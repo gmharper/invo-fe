@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from "react";
+import { memo, useState } from "react";
 
 const FilebarEntry = memo(function FilebarEntry({ id, icon, name, hint, isSelected=false, onSelect, onHover, onNameChange, onRightClick }:{ 
     id:string|number, 
@@ -45,10 +45,10 @@ const FilebarEntry = memo(function FilebarEntry({ id, icon, name, hint, isSelect
     return (
         <div className={'hovered flex flex-row w-full min-h-5 h-5 items-center rounded-sm cursor-pointer ' +(isSelected && 'selected')}
             onClick={() => { 
-                if (onSelect) onSelect(id) 
+                if (onSelect) onSelect(id);
             }}
             onPointerOver={() => {
-                if (onHover) onHover(id)
+                if (onHover && (typeof(id)==="string")) onHover(id);
             }}
             onDoubleClick={(e:any) => {
                 e.preventDefault();

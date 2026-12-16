@@ -6,8 +6,6 @@ const { setProperty } = useUIStore.getState();
 function GhostSlot() {
     const holdingSlot = useUIStore<{ _id:string, idx:number, item:string|null, pos:{ x:number, y:number } }|null|undefined>(s => s.holdingSlot);
 
-    const ghostSlot = document.getElementById('ghostSlot');
-
     const [mousePos, setMousePos] = useState<{ x:number, y:number}|null>(null);
 
     useEffect(() => {
@@ -17,7 +15,7 @@ function GhostSlot() {
             setMousePos({ x:e.clientX, y:e.clientY });
         };
 
-        const onPointerUp = (e:any) => {
+        const onPointerUp = (_e:any) => {
             setProperty('holdingSlot', null);
         };
 

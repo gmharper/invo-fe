@@ -8,7 +8,7 @@ const { closeMenu } = useMenusStore.getState();
 
 // COMPONENTS
 import { Menu } from "@/components/style";
-import { bodyStyling, colStyling } from "@/components/style/menuStyling";
+import { colStyling } from "@/components/style/menuStyling";
 import { NavLink } from "react-router";
 import { Timeline } from "@mui/icons-material";
 
@@ -16,8 +16,6 @@ import { getIconComponent as getInventoryIcon } from "@/types/inventoryTypes";
 import { getIconComponent as getItemIcon } from "@/types/itemTypes";
 
 const SearchModal = memo(function SearchModal({ menu }:{ menu:any }) {
-    const [loading, setLoading] = useState(false);
-
     const searchMenu = useMenusStore(s => s.menus.get('search'));
 
     const searchProps = useUIStore(s => s.searchProps);
@@ -51,7 +49,7 @@ const SearchModal = memo(function SearchModal({ menu }:{ menu:any }) {
         };
 
         if (inventories) {
-            const newInventories = [...inventories].filter(([key, inventory]:[key:string, inventory:any], idx:number) => {
+            const newInventories = [...inventories].filter(([_key, inventory]:[key:string, inventory:any], _idx:number) => {
                 return (inventory.name?.includes(search));
             });
 
@@ -59,7 +57,7 @@ const SearchModal = memo(function SearchModal({ menu }:{ menu:any }) {
         };
 
         if (items) {
-            const newItems = [...items].filter(([key, item]:[key:string, item:any], idx:number) => {
+            const newItems = [...items].filter(([_key, item]:[key:string, item:any], _idx:number) => {
                 return (item.name?.includes(search));
             });
 
@@ -67,7 +65,7 @@ const SearchModal = memo(function SearchModal({ menu }:{ menu:any }) {
         };
 
         if (workflows) {
-            const newWorkflows = [...workflows].filter(([key, workflow]:[key:string, workflow:any], idx:number) => {
+            const newWorkflows = [...workflows].filter(([_key, workflow]:[key:string, workflow:any], _idx:number) => {
                 return (workflow.name?.includes(search));
             });
 

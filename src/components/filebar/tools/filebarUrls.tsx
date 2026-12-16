@@ -17,14 +17,6 @@ const FilebarUrls = memo(function FilebarUrls() {
     const props = useUIStore(s => s.pageToolsProps?.api_assistant);
     const selected = props?.selected;
 
-    const urls = new Map([
-        ['1', { url:'', name:'a', description:'' }],
-        ['2', { url:'', name:'b', description:'' }],
-        ['3', { url:'', name:'c', description:'' }],
-        ['4', { url:'', name:'d', description:'' }],
-        ['5', { url:'', name:'e', description:'' }],
-    ]);
-
     return (
         <div className='flex flex-col w-full h-full'>
             { !hydrated ? 

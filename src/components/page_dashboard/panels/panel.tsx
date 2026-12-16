@@ -3,12 +3,11 @@ import { memo, useEffect, useRef, useState } from "react";
 import getVirtualElement from "@/scripts/utility/getVirtualElement";
 
 // COMPONENTS
-import { GetPanel } from ".";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { ArrowDropDown } from "@mui/icons-material";
 
 // STATE
-import { useDashboardStore, useDashboardPanelsStore, useMenusStore, useUserStore, useDashboardTabsStore } from "@/state";
+import { useDashboardStore, useDashboardPanelsStore, useMenusStore, useDashboardTabsStore } from "@/state";
 const { openMenu, closeMenu, toggleMenu } = useMenusStore.getState();
 const { setPanel, deletePanel } = useDashboardPanelsStore.getState();
 const { onPanelDeleted } = useDashboardTabsStore.getState();

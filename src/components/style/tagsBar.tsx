@@ -19,7 +19,7 @@ function TagsBar({ isEditor, type, _id, tags, setTags }:{
     type?:string, 
     _id:string|null, 
     tags:Set<string>, 
-    setTags:(tags:Set<string>)=>{}
+    setTags:(tags:Set<string>) => void
 }) {
     const navigate = useNavigate();
 

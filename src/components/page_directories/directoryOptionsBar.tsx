@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from "react";
+import { memo, useEffect } from "react";
 
 // COMPONENTS
 import { ViewSelector, FiltersDropdown, OpenOptionsButton } from "@/components/style";

@@ -1,6 +1,6 @@
 import { arrayNodes } from "../nodes/nodesArray";
 
-import { bodyStyling, colStyling, entryStyling, selectedStyling } from '@/components/style/menuStyling';
+import { bodyStyling, colStyling, selectedStyling } from '@/components/style/menuStyling';
 
 function ArrayOption({ nodeId, option='add' }:{
     nodeId:string,

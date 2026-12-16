@@ -21,7 +21,7 @@ const PageInventoryMain = memo(function PageInventoryMain() {
             switch (e.key) {
                 case ("i"):
                 case ("I"):
-                    togglePanel("inventories");
+                    togglePanel("inventoriesPanel");
             };
         };
                 

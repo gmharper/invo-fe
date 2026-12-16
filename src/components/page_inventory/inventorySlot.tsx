@@ -46,8 +46,8 @@ const Slot = memo(function Slot({
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<any|null>(null);
 
-    const [imageLoading, setImageLoading] = useState<boolean>(false);
-    const [imageError, setImageError] = useState<any|null>(null);
+    //const [imageLoading, setImageLoading] = useState<boolean>(false);
+    //const [imageError, setImageError] = useState<any|null>(null);
 
     let ghostTimer:any|null = null;
 

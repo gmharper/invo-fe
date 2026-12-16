@@ -21,7 +21,7 @@ const ColumnContextMenu = memo(function ColumnContextMenu({ menu }:{ menu:any })
         <Menu id={'columnContext'} menu={menu}>
             <div className='flex flex-col w-40'>
             {
-                Object.entries(entries).map(([key, value]:[key:string, value:any]) => {
+                Object.entries(entries).map(([_key, value]:[key:string, value:any]) => {
                     if (value.name==='Divider') return <div className='divider h-[1px]'/>
 
                     return <MenuEntry id={"columnContext"} text={value.name} icon={value.icon} />

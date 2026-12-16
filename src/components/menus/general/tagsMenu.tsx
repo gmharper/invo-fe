@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from "react";
+import { memo, useState } from "react";
 
 import { tagTypes } from "@/types";
 
@@ -46,7 +46,7 @@ const TagsMenu = memo(function TagsMenu({ menu }:{ menu:any }) {
                             id={'tags'} 
                             text={tag}
                             props={{ id:tag }}
-                            onClick={tagsMenu?.onClick ?? null}
+                            onClick={tagsMenu?.onClick}
                             keepOpen
                         />
                     )

@@ -74,7 +74,7 @@ const AddNodeSubmenu = memo(function AddNodeSubmenu({ menu }:{ menu:any }) {
 
                     return <MenuEntry 
                         text={entry.defaultName}
-                        onClick={(props:any, e:any) => { setProperty('addingNode', { e, operation:id, type:key, name:entry.name } )}}
+                        onClick={(_props:any, e:any) => { setProperty('addingNode', { e, operation:id, type:key, name:entry.name } )}}
                     />
                 })
             }

@@ -9,12 +9,12 @@ const EditMenu = memo(function EditMenu({ menu }:{ menu:any }) {
         'paste':        { name:'Paste' },
 
         'div1':         { name:'Divider' },
-        'find':         { name:'Find', onClick:(props:any) => {} },
-        'replace':      { name:'Replace', onClick:(props:any) => {} },
+        'find':         { name:'Find', onClick:(_props:any) => {} },
+        'replace':      { name:'Replace', onClick:(_props:any) => {} },
 
         'div2':         { name:'Divider' },
-        'find_all':     { name:'Find all', onClick:(props:any) => {} },
-        'replace_all':  { name:'Replace all', onClick:(props:any) => {} }
+        'find_all':     { name:'Find all', onClick:(_props:any) => {} },
+        'replace_all':  { name:'Replace all', onClick:(_props:any) => {} }
     };
 
     return (

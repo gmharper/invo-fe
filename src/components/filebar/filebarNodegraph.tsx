@@ -1,6 +1,4 @@
-import { memo, useEffect, useReducer, useState } from "react";
-
-import { getRelativeMousePosition } from "@/scripts/canvas";
+import { memo, useReducer } from "react";
 
 import { 
     inputNodeTypes, 
@@ -22,7 +20,7 @@ import {
 } from "@/types/node";
 
 // COMPONENTS
-import { FilebarSearch, FilebarSortBar, FilebarEntry, sortAndFilter } from "./index";
+import { FilebarSearch, FilebarEntry, sortAndFilter } from "./index";
 import { ArrowDropDown, ArrowRight } from "@mui/icons-material";
 import { CircularProgress } from "@mui/material";
 
@@ -105,21 +103,21 @@ const FilebarNodegraph = memo(function FilebarNodegraph({}:{}) {
                     <div className='flex flex-col w-full max-h-80 h-80 overflow-y-scroll p-1'>
                     {
                         
-                        [...filtered].map(([key, workflow]:[key:string, workflow:any]) => {
+                        [...filtered].map(([workflowId, workflow]:[key:string, workflow:any]) => {
                             if (workflow.isGroup) return <></>;
                         
                             return (
                                 <FilebarEntry
-                                    id={key}
+                                    id={workflowId}
                                     name={workflow.name}
-                                    isSelected={selected===key}
-                                    onSelect={(id) => { 
-                                        setCanvasProperty('selectedWorkflow', key);
+                                    isSelected={selected===workflowId}
+                                    onSelect={(_id) => { 
+                                        setCanvasProperty('selectedWorkflow', workflowId);
                                     }}
-                                    onNameChange={(id, value) => { setWorkflow(id, { name:value }); }}
-                                    onRightClick={(e, id) => {
-                                        toggleMenu('workflowOptions', { el:e.currentTarget, props:{ id } });
-                                        setCanvasProperty('selectedWorkflow', key);
+                                    onNameChange={(_id, value) => { setWorkflow(workflowId, { name:value }); }}
+                                    onRightClick={(e, _id) => {
+                                        toggleMenu('workflowOptions', { el:e.currentTarget, props:{ id:workflowId } });
+                                        setCanvasProperty('selectedWorkflow', workflowId);
                                     }}
                                 />
                             )
@@ -164,7 +162,7 @@ const FilebarNodegraph = memo(function FilebarNodegraph({}:{}) {
                                         { entry.expanded? <ArrowDropDown className='icon flex w-3 h-full'/> : <ArrowRight className='icon flex w-3 h-full'/> }
                                     </div>
 
-                                { nodes && entry.expanded && Object.entries(nodes).map(([key, value]:[key:string, value:any], idx:number) =>
+                                { nodes && entry.expanded && Object.entries(nodes).map(([key, value]:[key:string, value:any], _idx:number) =>
                                     <div className={'hovered flex w-full h-5 cursor-pointer'}
                                         onPointerDown={(e:any) => {
                                             e.stopPropagation();

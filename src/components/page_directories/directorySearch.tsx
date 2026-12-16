@@ -6,7 +6,7 @@ const DirectorySearch = memo(function DirectorySearch({ type, setSearch }:{
     type:string, 
     setSearch:(e:any) => void 
 }) {
-    const search:string|null|undefined = useUIStore(s => s.pageDirectoryProps.search);
+    const search:string|null|undefined = useUIStore(s => s.pageDirectoryProps?.search);
 
     return (
         <div className='panel2 flex min-w-80 w-80 h-full ring-1 rounded-sm overflow-hidden'>

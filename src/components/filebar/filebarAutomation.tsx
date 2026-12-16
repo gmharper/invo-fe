@@ -1,7 +1,7 @@
-import { memo, useEffect, useState } from "react";
+import { memo } from "react";
 
 // COMPONENTS
-import { FilebarSearch, FilebarSortBar, FilebarEntry, sortAndFilter } from "./index";
+import { FilebarSearch, FilebarEntry, sortAndFilter } from "./index";
 import { CircularProgress } from "@mui/material";
 
 // STATE
@@ -44,15 +44,15 @@ const FilebarAutomation = memo(function FilebarAutomation({}:{}) {
 
                 <div className='flex flex-col w-full overflow-y-scroll p-1'>
                 {
-                    [...filtered].map(([id, machine]:[id:string, machine:any]) => {
+                    [...filtered].map(([machineId, machine]:[id:string, machine:any]) => {
                         return <FilebarEntry 
-                            id={id} 
+                            id={machineId} 
                             name={machine.name} 
-                            isSelected={selected===id} 
+                            isSelected={selected===machineId} 
                             onSelect={(id) => { setProperty('pageAutomationProps', { selectedMachine:id }); }}
-                            onNameChange={(id, value) => { setMachine(id, { name:value }); }}
-                            onRightClick={(e, id) => {
-                                toggleMenu('machineOptions', { el:e.currentTarget, props:{ id } })
+                            onNameChange={(_id, value) => { setMachine(machineId, { name:value }); }}
+                            onRightClick={(e, _id) => {
+                                toggleMenu('machineOptions', { el:e.currentTarget, props:{ id:machineId } })
                             }}
                         />
                     })

@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from "react";
+import { memo } from "react";
 
 // COMPONENTS
 import FilebarEntry from "./filebarEntry";
@@ -6,8 +6,7 @@ import FilebarSearch from "./filebarSearch";
 
 import FilebarUrls from "./tools/filebarUrls";
 
-
-import { useUIStore, useUserStore } from "@/state";
+import { useUIStore } from "@/state";
 const { setProperty } = useUIStore.getState();
 
 const FilebarTools = memo(function FilebarTools() {

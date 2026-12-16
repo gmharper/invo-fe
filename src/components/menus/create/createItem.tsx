@@ -11,7 +11,6 @@ import { useNavigate } from "react-router";
 import { Menu, TagsBar } from "@/components/style";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { ArrowDropDown } from "@mui/icons-material";
-import { Chip } from "@mui/material";
 
 // STATE
 import { useMenusStore, useItemsStore, useUIStore } from "@/state";
@@ -33,7 +32,7 @@ const CreateItemModal = memo(function CreateItemModal({ menu }:{ menu:any }) {
         return menu.open;
     })
 
-    const [selectedTemplate, setSelectedTemplate] = useState<string|null>(null);
+    const [selectedTemplate, _setSelectedTemplate] = useState<string|null>(null);
 
     const [typeInput, setTypeInput] = useState<string>('any');
     const [nameInput, setNameInput] = useState<string|null>(null);
@@ -58,12 +57,12 @@ const CreateItemModal = memo(function CreateItemModal({ menu }:{ menu:any }) {
         nameError: null
     });
 
-    const handleDeleteTag = (tag:string) => {
-        const newTags = new Set(tagsInput);
-        newTags.delete(tag);
+    // const handleDeleteTag = (tag:string) => {
+    //     const newTags = new Set(tagsInput);
+    //     newTags.delete(tag);
 
-        setTagsInput(newTags);
-    };
+    //     setTagsInput(newTags);
+    // };
 
     function submitItem() {
         // If we have any errors, then prevent submission

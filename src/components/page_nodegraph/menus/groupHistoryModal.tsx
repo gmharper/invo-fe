@@ -4,16 +4,18 @@ import Menu from "@/components/style/menu/Menu";
 
 // STATE
 import { useCanvasStore, useMenusStore } from "@/state";
-const { openMenu, closeMenu } = useMenusStore.getState();
+const { closeMenu } = useMenusStore.getState();
 const { setProperty, setGroupHistory } = useCanvasStore.getState();
 
-import { bodyStyling, entryStyling, pStyling } from "@/components/style/menuStyling";
+import { entryStyling, pStyling } from "@/components/style/menuStyling";
 
 const GroupHistoryModal = memo(function GroupHistoryModal({ menu }:{
     menu:any
 }):React.JSX.Element {
     const selectedWorkflow = useCanvasStore(s => s.selectedWorkflow);
     const groupHistory = useCanvasStore(s => s.groupHistory);
+
+    if (!groupHistory) return <></>;
 
     const history:Array<string> = groupHistory.map((historyId:string, idx:number) => {
         if ((idx===groupHistory.length -1) && selectedWorkflow) return selectedWorkflow

@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-import type { Inventory, InventorySlot } from "../../schema"
+import type { StoredSlot } from "../../schema/inventory/inventorySlotSchema";
 import { FloatingPortal } from "@floating-ui/react";
 import { useMenu } from "@/scripts/hooks";
 
@@ -24,7 +24,7 @@ const tw_cols:any = {
 
 function MiniInventory({ slots, columns=6, styling='w-4 h-4 ', interactable=false, onSlotClicked=(idx:number)=>{} }:{
     useInventory?:boolean
-    slots:Array<InventorySlot>|Array<{ item:string, type:string }|null>,
+    slots:Array<StoredSlot>|Array<{ item:string, type:string }|null>,
     columns?:number,
     styling?:string,
     interactable?:boolean,
@@ -60,12 +60,12 @@ function MiniInventory({ slots, columns=6, styling='w-4 h-4 ', interactable=fals
                             backgroundColor: (slot && slot.item)? 'green' : 'transparent'
                         }}
                         onClick={() => {}}
-                        onMouseEnter={(e:any) => {
+                        onPointerEnter={(_e:any) => {
                             if (!slot || !slot.item) return setSlotHover(null);
 
                             setSlotHover({ slot:slot });
                         }}
-                        onMouseLeave={() => {
+                        onPointerLeave={() => {
                             setSlotHover(null);
                         }}
                     />
@@ -75,6 +75,6 @@ function MiniInventory({ slots, columns=6, styling='w-4 h-4 ', interactable=fals
         { slotHover && <SlotModal /> }
         </div>
     )
-}
+};
 
-export default MiniInventory
+export default MiniInventory;

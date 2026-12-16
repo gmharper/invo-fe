@@ -1,4 +1,4 @@
-import { memo, useState } from "react";
+import { memo } from "react";
 
 import { BlockToast } from "@/components/style/toast";
 import { useMenusStore } from "@/state";

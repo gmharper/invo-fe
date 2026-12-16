@@ -1,4 +1,4 @@
-import { memo, useContext, useEffect, useState } from "react";
+import { memo, useState } from "react";
 
 import { useLocation, useNavigate } from "react-router";
 import getPathName from "@/scripts/utility/getPathName";
@@ -8,8 +8,8 @@ import { PinDrop } from "@mui/icons-material";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
 // STATE
-import { useUIStore, useMenusStore, useCanvasStore, useInventoriesStore, useItemsStore, useMachinesStore, useWorkflowsStore } from "@/state";
-import { ArrowDownward, ArrowDropDown } from "@mui/icons-material";
+import { useUIStore, useMenusStore, useInventoriesStore, useItemsStore, useMachinesStore, useWorkflowsStore, useCanvasStore } from "@/state";
+import { ArrowDropDown } from "@mui/icons-material";
 const { setProperty } = useUIStore.getState();
 const { openMenu, toggleMenu } = useMenusStore.getState();
 
@@ -19,7 +19,7 @@ const OpenFilesBar = memo(function OpenFilesBar() {
     const selectedInventory = useUIStore(s => s.pageInventoryProps?.selectedInventory);
     const selectedItem = useUIStore(s => s.pageItemProps?.selectedItem);
     const selectedMachine = useUIStore(s => s.pageAutomationProps?.selectedMachine);
-    const selectedWorkflow = useUIStore(s => s.pageNodegraphProps?.selectedWorkflow);
+    const selectedWorkflow = useCanvasStore(s => s.selectedWorkflow);
 
     const openFiles = useUIStore(s => s.openFiles);
     const destination = getPathName(useLocation());

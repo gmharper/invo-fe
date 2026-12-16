@@ -18,14 +18,11 @@ import { useUIStore } from "@/state";
 const { setProperty } = useUIStore.getState();
 
 const FileBar = memo(function FileBar({ destination }:{ destination:any|null }) {
-    const [entries, setEntries] = useState<Array<[string, any]>|null>([]);
-
     const previousMouse = useRef<number>(0);
     const [resizing, setResizing] = useState<boolean>(false);
     const [width, setWidth] = useState<number>(180);
 
     const hydrated = useUIStore(s => s.hydrated);
-    const search:string|null|undefined = useUIStore(s => s.filebarPanel?.search);
 
     useEffect(() => {
         let newWidth = width

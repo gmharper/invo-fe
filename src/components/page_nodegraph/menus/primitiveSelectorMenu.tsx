@@ -1,11 +1,10 @@
-import { memo, useEffect, useRef, useState } from "react";
-import { Z } from "@/tools";
+import { memo, useRef, useState } from "react";
 
 // STATE
 const { closeMenu } = useMenusStore.getState();
 import { useMenusStore } from "@/state";
 
-import { entryStyling, selectedStyling, pStyling } from "@/components/style/menuStyling";
+import { entryStyling, pStyling } from "@/components/style/menuStyling";
 import Menu from "@/components/style/menu/Menu";
 
 const primitives = {
@@ -19,15 +18,15 @@ const ItemSelectorMenu = memo(function ItemSelectorMenu({ menu, selectItem, sele
     selectItem?:(itemId:string) => void,
     selectedItem?:string|null
 }):React.JSX.Element {
-    const searchRef = useRef<HTMLElement|null>(null);
+    //const searchRef = useRef<HTMLElement|null>(null);
 
-    const [selectedPrimitive, setSelectedPrimitive] = useState('Pi')
+    //const [selectedPrimitive, setSelectedPrimitive] = useState('Pi')
 
     return (
         <Menu id={'primitiveSelector'} menu={menu}>
             <div className='flex flex-col w-40'>
             {
-                Object.entries(primitives).map(([key, primitive]) =>                         
+                Object.entries(primitives).map(([key, _primitive]) =>                         
                     <div className={entryStyling +(selectedItem===key ? 'bg-blue-500' : '')}
                         onClick={(e) => {
                             e.stopPropagation();

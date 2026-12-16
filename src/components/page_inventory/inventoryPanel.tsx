@@ -1,5 +1,4 @@
 // IMPORTS
-import { useEffect, useRef } from "react";
 
 // COMPONENTS
 import { InventoryOptionsBar, InventoryProperties } from '.';
@@ -13,9 +12,8 @@ import { FloatingPortal } from "@floating-ui/react";
 import type { StoredInventory } from "@/schema/inventory/inventorySchema";
 
 // STATE
-import { useInventoriesStore, useUIStore, useUserStore } from "@/state"
-const { addSlots, deleteSlot } = useInventoriesStore.getState();
-const { setProperty } = useUIStore.getState();
+import { useInventoriesStore, useUIStore } from "@/state"
+const { addSlots } = useInventoriesStore.getState();
 
 const tw_cols:any = {
     2: 'grid-cols-2',
@@ -62,14 +60,20 @@ function InventoryPanel ({ inventoryId }:{
                 <div className='flex flex-col w-full h-full space-y-2 px-8 py-3'>
                     <InventoryOptionsBar inventoryId={inventoryId ?? null} inventory={inventory ?? null} selectedTab={selectedTab} gridType={gridType ?? "grid"} />
 
-                    <TagsBar isEditor={false} type={"inventory"} _id={inventory?._id} tags={inventory?.tags ?? new Set()} />
+                    <TagsBar 
+                        isEditor={false} 
+                        type={"inventory"} 
+                        _id={inventory?._id ?? null} 
+                        tags={inventory?.tags ?? new Set()} 
+                        setTags={() => {}}
+                    />
 
                     <>
                         { selectedTab==='items'?
                         <div className='flex w-full h-full overflow-x-hidden items-start justify-center py-2 px-1'>
                         { inventory && inventory.slots && inventory.slots.length > 0 &&
                             <div className={`grid ` +(gridType==='entry'? 'grid-cols-2 gap-x-3 gap-y-3 w-full' : gridType==='row'? 'grid-cols-1 w-full' : `gap-x-2 gap-y-2 ${tw_cols[inventory?.columns ?? 3]}`) } >
-                            { inventory.slots.map((slot, i) => 
+                            { inventory.slots.map((_slot, i) => 
                                 <Slot
                                     inventoryId={inventoryId ?? null}
                                     idx={i}

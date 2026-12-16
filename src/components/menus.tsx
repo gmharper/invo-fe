@@ -1,7 +1,6 @@
 import { memo, useEffect } from "react";
 import { Z } from "@/tools";
 
-import { useMenu } from "@/scripts/hooks";
 import { useMenusStore } from "@/state";
 const { closeAll } = useMenusStore.getState();
 

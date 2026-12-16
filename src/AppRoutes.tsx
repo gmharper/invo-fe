@@ -1,10 +1,9 @@
 // IMPORTS
-import { Routes, Route, Navigate } from "react-router";
-import { GradFlow } from 'gradflow'
+import { Routes, Route } from "react-router";
 
 // COMPONENTS
 import { 
-    PageHome, PageMain, PageDocumentation, 
+    PageDocumentation, 
     
     PageDashboard, PageInventory, PageItem, PageNodegraph, PageAutomation, PageInsights, PageScheduler, 
     PageTools,
@@ -12,12 +11,6 @@ import {
     PageBrowse, PageSearch,
 
     PageProfile, PageAccount, 
-    PageAccountProfileSettings, PageAccountPersonalise, PageAccountKeyBindings,
-    PageAccountNotifications, PageAccountEmail, PageAccountAuth,
-    PageAccountSettings, 
-    PageAccountAutomation,
-    PageAccountSecurity,
-    PageAccountMisc,
 } from "./components/pages";
 
 function AppRoutes() {

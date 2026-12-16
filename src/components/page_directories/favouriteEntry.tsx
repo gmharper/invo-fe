@@ -1,7 +1,7 @@
 import { memo, useState } from "react";
 
 // COMPONENTS
-import { Expander, EntryOptions, entryStyling, pStyling, iconStyling, subEntryStyling } from ".";
+import { Expander, entryStyling, pStyling, subEntryStyling } from ".";
 
 // STATE
 import { useMenusStore, type Entry } from "@/state";

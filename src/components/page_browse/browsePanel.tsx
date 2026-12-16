@@ -2,7 +2,6 @@ import { memo, useEffect, useState } from "react";
 
 import BrowseCard from "./browseCard";
 import { useUIStore, useUsersStore, useInventoriesStore, useItemsStore, useWorkflowsStore } from "@/state";
-import { capitalize } from "@mui/material";
 import { ArrowLeft, ArrowRight } from "@mui/icons-material";
 
 const { setProperty } = useUIStore.getState();
@@ -13,14 +12,14 @@ const { getFilteredItems } = useItemsStore.getState();
 const { getFilteredWorkflows } = useWorkflowsStore.getState();
 
 const BrowsePanel = memo(function BrowsePanel() {
-    const searchInput:string|null|undefined = useUIStore(s => s.searchProps.input);
+    const searchInput:string|null|undefined = useUIStore(s => s.searchProps?.input);
     const props = useUIStore(s => s.pageBrowseProps);
 
     // USING LOCAL DATA AS A TEMPORARY OPTION FOR TESTING PURPOSES, WILL HAVE TO FETCH DATE FROM API AT A LATER DATE
     const [filteredItems, setFilteredItems] = useState<Array<[key:string, value:any]>>([]);
     const [maxPage, setMaxPage] = useState<number>(1);
 
-    const page = props.page ?? 1;
+    const page = props?.page ?? 1;
 
     function filterAll() {
         let itemsToSort:Array<any> = [];
@@ -61,7 +60,7 @@ const BrowsePanel = memo(function BrowsePanel() {
     };
 
     function setPage(increment:number) {
-        const page:number|undefined = props.page;
+        const page:number|undefined = props?.page;
         if (page===undefined) return;
 
         if (increment === -1) {

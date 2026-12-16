@@ -6,7 +6,7 @@ import { memo } from 'react';
 const { closeMenu, closeAll } = useMenusStore.getState();
 
 const MenuEntry = memo(function MenuEntry({ id, props, hoverable=false, onClick=()=>{}, onHover=()=>{}, text, icon, icon2, hint, isSelected, styling='', textStyling='', keepOpen=false }:{
-    id:string,
+    id?:string|null,
     props?:MenuProps,
     hoverable?: boolean,
     onClick?:(props:any, e?:any) => void,

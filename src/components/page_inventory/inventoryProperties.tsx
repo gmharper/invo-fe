@@ -15,18 +15,7 @@ const InventoryProperties = memo(function InventoryProperties({ inventoryId, inv
     if (!inventoryId || !inventory) return <></>;
 
     return (
-        <div className='flex flex-col w-full h-full space-y-1'>
-            { /* PATH */ }
-            <PanelRow name={'Path'} styling='h-6'>
-                <input type='url' className='input flex w-64 ring-1 rounded-md px-2' 
-                    value={inventory?.path ?? ""}
-                    onChange={(e:any) => {
-                        if (!inventoryId) return;
-                        setInventory(inventoryId, { path:e.target.value });
-                    }}
-                />
-            </PanelRow>
-            
+        <div className='flex flex-col w-full h-full space-y-1'>            
             { /* DESCRIPTION */ }
             <PanelRow name={'Description'} styling='h-32'>
                 <textarea className='flex w-160 max-w-160 min-h-16 max-h-full text-xs ring-1 rounded-md p-2'

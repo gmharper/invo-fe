@@ -1,12 +1,12 @@
 import { memo, useRef, useState } from "react";
 
-import { useUIStore, useUserStore, type Dashboard, type DashboardPanel } from "@/state";
+import { useUIStore, useUserStore } from "@/state";
 import { PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { CircularProgress } from "@mui/material";
 import type { DashboardTab } from "@/schema/user/userSchema";
 
 const { setProperty } = useUIStore.getState();
-const { addDashboardTab, deleteDashboardTab, setDashboardTab } = useUserStore.getState();
+const { addDashboardTab, deleteDashboardTab } = useUserStore.getState();
 
 const DashboardTabs = memo(function DashboardTabs({ tabs, selected }:{
     tabs:Array<DashboardTab>,
@@ -42,7 +42,6 @@ const DashboardTabs = memo(function DashboardTabs({ tabs, selected }:{
                     }}
                     onBlur={() => { 
                         setEditing(false);
-                        setDashboardTab(idx, { name });
                     }}
                     readOnly={!editing}
                     onChange={(e:any) => {

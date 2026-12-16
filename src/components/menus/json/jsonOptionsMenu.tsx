@@ -16,18 +16,18 @@ const JsonOptionsMenu = memo(function JsonOptionsMenu({ menu }:{ menu:any }) {
 
     const entries = {
         'copy':                 { id:'copy', name:'Copy', icon:<ContentCopy className={iconStyling} />,
-            onClick:(props:any) => {}
+            onClick:(_props:any) => {}
         },
         'paste':                { id:'paste', name:'Paste', icon:<ContentPaste className={iconStyling} />,
-            onClick:(props:any) => {}
+            onClick:(_props:any) => {}
         },
 
         'div1':                 { name:'Divider' },
         'convert_to_table':     { name:'Convert to table',
-            onClick:(props:any) => {}
+            onClick:(_props:any) => {}
         },
         'download':             { name:'Download as json', icon:<ArrowDownTrayIcon className={iconStyling} />,
-            onClick:(props:any) => {}
+            onClick:(_props:any) => {}
         },
 
         'div2':                 { name:'Divider' },
@@ -49,7 +49,7 @@ const JsonOptionsMenu = memo(function JsonOptionsMenu({ menu }:{ menu:any }) {
         <Menu id={'jsonOptions'} menu={menu}>
             <div className='flex flex-col w-40'>
             {
-                Object.entries(entries).map(([key, value]:[key:string, value:any]) => {
+                Object.entries(entries).map(([_key, value]:[key:string, value:any]) => {
                     if (value.name==='Divider') return <div className='divider flex w-full h-[1px]' />
 
                     return (

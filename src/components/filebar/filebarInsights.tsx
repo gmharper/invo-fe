@@ -1,27 +1,15 @@
 import { memo, useEffect } from "react";
 
 // COMPONENTS
-import { FilebarSearch, FilebarSortBar, FilebarEntry, sortAndFilter } from "./index";
+import { FilebarSearch, FilebarEntry, sortAndFilter } from "./index";
 import { CircularProgress } from "@mui/material";
 
 // STATE
-import { ArrowDropDown, ArrowRight } from "@mui/icons-material";
 import { useUIStore, useMenusStore, useInsightsStore } from "@/state";
 
 const { setProperty } = useUIStore.getState();
 const { toggleMenu } = useMenusStore.getState();
 const { setInsight } = useInsightsStore.getState();
-
-const parentEntryStyling = 'panel2 hovered flex flex-row w-full max-h-5 h-5 ring-1 rounded-sm items-center cursor-pointer px-2';
-const pStyling = 'text flex w-full h-full items-center text-xs truncate select-none';
-
-const displayTypeLookup:Record<string, string> = {
-    'all':              'All',
-    'byType':           'By type',
-    'byPriority':       'By Priority',
-    'byInventory':      'By inventory',
-    'byAuthor':         'By author'
-};
 
 const FilebarInsights = memo(function FilebarInsights({}:{}) {
     const hydrated = useInsightsStore(s => s.hydrated);
@@ -33,7 +21,6 @@ const FilebarInsights = memo(function FilebarInsights({}:{}) {
     const sort = props?.sort ?? null
     const direction = props?.sort_direction ?? "ascending";
     const search = props?.search ?? null;
-    const displayType = props?.displayType ?? "all";
 
     const filtered = sortAndFilter(insights, sort, direction, search);
 
@@ -62,18 +49,18 @@ const FilebarInsights = memo(function FilebarInsights({}:{}) {
 
                 <div className='flex flex-col w-full h-full overflow-y-scroll p-1'>
                 {
-                    [...filtered].map(([key, insight]:[key:string, insight:any]) => {
+                    [...filtered].map(([insightId, insight]:[key:string, insight:any]) => {
                         return <FilebarEntry
-                            id={key}
+                            id={insightId}
                             name={insight.name}
-                            isSelected={selected===key}
+                            isSelected={selected===insightId}
                             onSelect={(id) => { 
                                 if (typeof(id)==='number') return;
                                 setProperty('pageInsightsProps', { selectedInsight:id });
                             }}
-                            onNameChange={(id, value) => { if (id) setInsight(id, { name:value }) }}
-                            onRightClick={(e, id) => { 
-                                toggleMenu('itemOptions', { el:e.currentTarget, props:{ id } }) 
+                            onNameChange={(id, value) => { if (id) setInsight(insightId, { name:value }) }}
+                            onRightClick={(e, _id) => { 
+                                toggleMenu('itemOptions', { el:e.currentTarget, props:{ id:insightId } }) 
                             }}
                         />
                     })

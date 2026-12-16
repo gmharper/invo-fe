@@ -18,7 +18,8 @@ const DashboardOptionsBar = memo(function DashboardOptionsBar() {
             <div className={'absolute button_square left-1/2 flex min-w-7 w-7 items-center justify-center ' +(useGridSnap? 'bg-black ' : ' ')}
                 onClick={(e:any) => {
                     e.stopPropagation();
-                    const gridSnap:boolean = useDashboardStore.getState().useGridSnap;
+                    const gridSnap = useDashboardStore.getState().useGridSnap;
+                    if (gridSnap===undefined) setProperty('useGridSnap', false);
 
                     setProperty('useGridSnap', !gridSnap);
                 }}

@@ -4,8 +4,7 @@ import { getIconComponent } from "@/types/itemTypes";
 
 // STATE
 import { Menu, MenuEntry } from '@/components/style';
-import { useItemsStore, useMenusStore, useUIStore } from "@/state";
-const { setProperty } = useUIStore.getState();
+import { useItemsStore, useMenusStore } from "@/state";
 
 const ItemSelectorMenu = memo(function ItemSelectorMenu({ menu }:{
     menu:any
@@ -23,7 +22,7 @@ const ItemSelectorMenu = memo(function ItemSelectorMenu({ menu }:{
             return;
         };
 
-        const newItems = [...items].filter(([key, item]:[key:string, item:any]) => {
+        const newItems = [...items].filter(([_key, item]:[key:string, item:any]) => {
             if (!search) return true;
             if (!item || !item._id || !item.name) return false;
 
@@ -53,15 +52,15 @@ const ItemSelectorMenu = memo(function ItemSelectorMenu({ menu }:{
 
                 <div className='flex flex-col w-full h-full overflow-y-scroll'>
                 { 
-                    filteredItems.map(([key, item]:[key:string, item:any]) => {
+                    filteredItems.map(([itemId, item]:[itemId:string, item:any]) => {
                         return (
                             <MenuEntry 
                                 id={'itemSelector'}
                                 text={item?.name} 
                                 icon={getIconComponent(item.type, 'flex max-w-4 w-4 max-h-4 h-4 items-center justify-center')} 
-                                isSelected={key===(itemSelectorMenu.props?.selected)}
+                                isSelected={itemId===(itemSelectorMenu.props?.selected)}
                                 onClick={() => {
-                                    itemSelectorMenu.onClick(key);
+                                    itemSelectorMenu.onClick(itemId);
                                 }}
                             />
                         )

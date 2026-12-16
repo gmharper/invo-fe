@@ -1,12 +1,9 @@
 import { memo } from "react";
-import { Z } from "@/tools";
 import { useNavigate } from "react-router";
 
 // COMPONENTS
 import { Menu } from "@/components/style";
-import { FloatingPortal } from "@floating-ui/react";
 import { Cog6ToothIcon } from "@heroicons/react/24/outline";
-import { Tooltip } from "react-tooltip";
 
 
 const NotificationsModal = memo(function NotificationsModal({ menu }:{ menu:any }) {
@@ -26,14 +23,6 @@ const NotificationsModal = memo(function NotificationsModal({ menu }:{ menu:any 
                     </div>
                 </div>
             </div>
-
-            <FloatingPortal>
-                <Tooltip id={'notifications_modal'}
-                    style={{
-                        zIndex: Z['tooltips']
-                    }}
-                />
-            </FloatingPortal>
         </Menu>
     )
 });

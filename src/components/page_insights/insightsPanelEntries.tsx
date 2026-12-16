@@ -9,7 +9,7 @@ import { useItemsJsonStore } from "@/state";
 
 const InsightsPanelEntries = memo(function InsightsPanelEntries({ _id, data }:{ 
     _id:string|null,
-    data:{ name:string, type:string, path:string }|null,
+    data:{ name:string|null, type:string, path:string|null }|null,
 }) {
     // const itemData = useItemsJsonStore(s => {
     //     if (!_id || !s.itemsJson.has(_id)) return null;

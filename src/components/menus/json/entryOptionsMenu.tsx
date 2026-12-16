@@ -6,8 +6,7 @@ import { PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { ContentCopy, ContentPaste } from "@mui/icons-material";
 
 // STATE
-import { useMenusStore, useItemsJsonStore } from "@/state";
-const { deleteEntry } = useItemsJsonStore.getState();
+import { useMenusStore } from "@/state";
 
 const iconStyling = 'flex max-w-4 w-4 max-h-4 h-4';
 

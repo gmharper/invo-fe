@@ -1,7 +1,5 @@
 // IMPORTS
-import { useState, memo, useContext } from 'react';
-
-import useMenu from '@/scripts/hooks/useMenu';
+import { useState, memo } from 'react';
 
 // COMPONENTS
 import { Menu, MenuEntry } from '@/components/style';
@@ -49,8 +47,6 @@ const entries:any = {
 const AddNodeMenu = memo(function AddNodeMenu({ menu }:{
     menu:any,
 }):React.JSX.Element {
-    const [searchInput, setSearchInput] = useState('');
-
     return (
         <Menu id={'addNode'} menu={menu}>
             <div className='flex flex-col w-40'>
@@ -61,7 +57,7 @@ const AddNodeMenu = memo(function AddNodeMenu({ menu }:{
                     <MenuEntry 
                         text={value.name}
                         hoverable={true}
-                        onHover={(props:any, e:any) => {
+                        onHover={(_props:any, e:any) => {
                             openMenu('addNodeSubmenu', { open:true, el:e.currentTarget, props:{ id:key } })
                         }}
                     />

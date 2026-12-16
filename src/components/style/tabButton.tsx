@@ -1,10 +1,10 @@
 import type { Dispatch, SetStateAction } from "react";
 
 function TabButton({ id, text='', selected, setSelected }:{
-    id:string,
+    id:string|null,
     text?:string,
-    selected:string,
-    setSelected:(id) => void
+    selected:string|null,
+    setSelected:(id:string|null) => void
 }) {
     return (
         <div className='flex flex-col min-w-20 h-full rounded-md space-y-1 justify-end items-center cursor-pointer select-none'

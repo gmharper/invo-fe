@@ -2,12 +2,12 @@ import { memo } from "react";
 
 import DashboardPanels from "@/types/dashboardPanels";
 
-import { Menu, MenuBasic } from "@/components/style";
+import { Menu } from "@/components/style";
 import { ArrowRight } from "@mui/icons-material";
 
 // STATE
 import { useDashboardStore, useMenusStore } from "@/state";
-const { closeAll, openMenu } = useMenusStore.getState();
+const { closeAll } = useMenusStore.getState();
 const { setProperty } = useDashboardStore.getState();
 
 const DashboardAddPanelMenu = memo(function DashboardAddPanelMenu({ menu }:{ menu:any }) {
@@ -34,7 +34,7 @@ const DashboardAddPanelMenu = memo(function DashboardAddPanelMenu({ menu }:{ men
         <Menu id={'dashboardAddPanel'} menu={menu}>
             <div className='flex flex-col w-40'>
             {
-                Object.entries(DashboardPanels).map(([key, value]:[key:string, value:any]) => {
+                Object.entries(DashboardPanels).map(([_key, value]:[key:string, value:any]) => {
                     if (value.name==='Divider') return <div className='divider flex w-full h-[1px]' />
 
                     return (

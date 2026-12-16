@@ -15,8 +15,8 @@ type Props = {
 function ApiInfoPanel({ inventory, setEndpoints }:Props):React.JSX.Element {
     const [path, setPath] = useState((inventory.hasOwnProperty('path'))? inventory.path : '');
 
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
+    const [_loading, setLoading] = useState(false);
+    const [_error, setError] = useState(null);
 
     const [apiData, setApiData]:any = useState({});
 

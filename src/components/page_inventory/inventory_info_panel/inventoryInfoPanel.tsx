@@ -1,5 +1,5 @@
 // IMPORTS
-import { useContext, useEffect, useReducer, useState } from "react"
+import { useContext, useReducer, useState } from "react"
 import { useInventoriesStore, useMenusStore, useUIStore } from "@/state";
 import { AppContext } from '@/App';
 
@@ -26,7 +26,7 @@ function InventoryInfoPanel({ }:{
 }):React.JSX.Element {
     const { loggedInUsername } = useContext(AppContext);
 
-    const itemTypesMenu = useMenusStore(s => s.menus.get('itemTypes'));
+    //const itemTypesMenu = useMenusStore(s => s.menus.get('itemTypes'));
     const permissionsMenu = useMenusStore(s => s.menus.get('permissions'));
 
     const selectedInventory:string|null|undefined = useUIStore(s => s.pageInventoryProps?.selectedInventory);
@@ -85,15 +85,15 @@ function InventoryInfoPanel({ }:{
     };
 
     const [collaborators, setCollaborators] = useReducer(collaboratorReducer, {});
-    const [collaboratorsLoading, setCollaboratorsLoading] = useState(false);
-    const [collaboratorsError, setCollaboratorsError] = useState(null);
+    //const [collaboratorsLoading, setCollaboratorsLoading] = useState(false);
+    //const [collaboratorsError, setCollaboratorsError] = useState(null);
 
     function setInventorySize(increment:number) {
 
     };
 
     function handleColumnsChange(increment:number) {
-        if (!inventory || inventory.columns===undefined) return;
+        if (!selectedInventory || !inventory || inventory.columns===undefined) return;
 
         if ((inventory.columns +increment) > 16) return;
         if ((inventory.columns +increment) < 2) return;
@@ -107,8 +107,8 @@ function InventoryInfoPanel({ }:{
     };
 
     const CollaboratorCard = ({ collaborator }:any) => {
-        const [collaboratorLoading, setCollaboratorLoading] = useState(false);
-        const [collaboratorError, setCollaboratorError] = useState(null);
+        //const [collaboratorLoading, setCollaboratorLoading] = useState(false);
+        //const [collaboratorError, setCollaboratorError] = useState(null);
 
         return (
             <div className='flex flex-col w-full h-full bg-white rounded-md p-1'>
@@ -168,21 +168,6 @@ function InventoryInfoPanel({ }:{
                                 setInventory(selectedInventory, { 'name': e.target.value });
                             }}
                         />
-
-                        { /* Inventory Type Selector */ }
-                        <div className='flex flex-row w-16 bg-white rounded-md px-1 items-center cursor-pointer'
-                            id='open_inventory_types'
-                            onClick={(e) => { 
-                                toggleMenu('inventoryTypes', { el:e.currentTarget }); 
-                            }}
-                        >
-                            { inventory && Object.keys(inventoryTypes).includes(inventory.type)? 
-                                inventoryTypes[inventory.type].iconComponentAltSmall
-                                : <></>
-                            }
-                            <div className='flex-1' />
-                            <ArrowDropDown />
-                        </div>
                     </div>
 
                     { /* Inventory Size */ }
@@ -202,12 +187,6 @@ function InventoryInfoPanel({ }:{
                             <button className='h-full w-16 bg-zinc-200 text-black rounded-md' onClick={() => { handleColumnsChange(1) }}>+</button>
                         </div>
                     ]} />
-                    { 
-                        inventory.type==='any'? <></>
-                        : inventory.type==='movie'? <></>
-                        : inventory.type==='api'? <ApiInfoPanel inventory={inventory} setEndpoints={() => {}}/>
-                        : <></>
-                    }
 
                     <div className='divider my-2 -mx-3'/>
 
@@ -255,7 +234,7 @@ function InventoryInfoPanel({ }:{
                     { /* DATE CREATED */ }
                     <ListRow text='DATE CREATED' children={[
                         <div className='flex flex-row w-full h-full bg-white rounded-md items-center px-1'>
-                            <p className='text-black text-sm truncate'>{ inventory && new Date(inventory?.createdAt).toLocaleDateString() }</p>
+                            <p className='text-black text-sm truncate'>{ inventory && inventory?.createdAt?.toLocaleDateString() }</p>
                         </div>
                     ]}/>
 

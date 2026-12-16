@@ -136,7 +136,7 @@ export const useItemsJsonStore = create<ItemsJsonState>() (
                         curr = curr[key];
                     };
 
-                    const lastKey = path[path.length -1];
+                    //const lastKey = path[path.length -1];
                     if (!(typeof(curr)==='object')) return s;
 
                     if (Array.isArray(curr) && typeof(idx)==='number') {
@@ -367,7 +367,7 @@ export const useItemsJsonStore = create<ItemsJsonState>() (
                     const recursiveClear = (input:any) => {
                         if (typeof(input)!=='object') return;
 
-                        if (Array.isArray(input)) input.forEach((value:any, idx:number) => {
+                        if (Array.isArray(input)) input.forEach((_value:any, idx:number) => {
                             if (typeof(input[idx])==='object') recursiveClear(input[idx]);
                             else input[idx] = null;
                         })

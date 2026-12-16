@@ -10,7 +10,10 @@ const MonthSelectorMenu = memo(function MonthsSelectorMenu({ menu }:{ menu:any }
             <div className='flex flex-col w-40'>
             {
                 months.map((month:any) =>
-                    <MenuEntry text={month.name} />
+                    <MenuEntry 
+                        id={null}
+                        text={month.name} 
+                    />
                 )
             }
             </div>

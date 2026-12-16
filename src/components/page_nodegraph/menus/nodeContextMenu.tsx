@@ -44,6 +44,7 @@ const NodeContextMenu = memo(function NodeContextMenu({ menu }:{
     function openRename() {
 
     };
+    
     function renameNode(inputString:string) {
 
     };

@@ -5,7 +5,7 @@ import countries from "@/assets/data/countries";
 import { getIconComponent } from "@/types/directoryTypes";
 
 // COMPONENTS
-import { AccountProfileMenus, AccountProfileSocials } from ".";
+import { AccountProfileMenus } from ".";
 import { ArrowDropDown, GitHub, LinkedIn } from "@mui/icons-material";
 import { MinusCircleIcon } from "@heroicons/react/24/outline";
 
@@ -48,7 +48,7 @@ const PageAccountProfile = memo(function PageAccountProfile() {
         <div className='flex flex-col w-full h-full justify-start space-y-2'>
             <h3 className={headingStyling}>Profile Colors</h3>
             <input type='color' 
-                value={user?.color ?? ''}
+                value={user?.color1 ?? ''}
                 onChange={(e:any) => {
                     setUser(loggedInUsername, { color:e.target.value });
                 }}

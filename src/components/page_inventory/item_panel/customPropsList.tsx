@@ -20,12 +20,12 @@ function CustomPropsList({ item }:{
             >
                 <input className='text-xs rounded-sm'
                     value={ item?.name ?? '' }
-                    onChange={(e:any) => {  }}
+                    onChange={(_e:any) => {  }}
                 />
 
                 <div className='flex-1' />
 
-                <div onClick={(e:any) => {
+                <div onClick={(_e:any) => {
                     // setTypesMenuAnchor(e.currentTarget)
                     // setTypesMenuOpen(true)
                 }}>
@@ -46,7 +46,7 @@ function CustomPropsList({ item }:{
 
     return (
         <div>
-            <ItemsList items={item.customProps} entryComponent={ListItem}/>
+            <ItemsList items={Array.from(item?.customProps ?? [])} entryComponent={ListItem}/>
         </div>
     )
 };

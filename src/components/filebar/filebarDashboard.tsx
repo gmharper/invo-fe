@@ -3,8 +3,6 @@ import { memo, useEffect, useState } from "react";
 // A list of all the default DashboardPanels \/
 import DashboardPanels from "@/types/dashboardPanels";
 
-import getVirtualElement from "@/scripts/utility/getVirtualElement";
-
 // COMPONENTS
 import { FilebarEntry, FilebarSearch, sortAndFilter } from "./index";
 import { CircularProgress } from "@mui/material";
@@ -12,12 +10,12 @@ import { ArrowRight } from "@mui/icons-material";
 import { PlusIcon } from "@heroicons/react/24/outline";
 
 // STATE
-import { useDashboardStore, useDashboardPanelsStore, useDashboardTabsStore, useMenusStore, useUIStore, useUserStore, type StoredDashboardTab } from "@/state";
+import { useDashboardStore, useDashboardTabsStore, useMenusStore, useUIStore, useUserStore, type StoredDashboardTab } from "@/state";
 const { setProperty } = useUIStore.getState();
 const { openMenu } = useMenusStore.getState();
 const { setProperty:setDashboardProperty } = useDashboardStore.getState();
 
-const FilebarDashboard = memo(function({ selectedTab }:{ selectedTab:string|null }) {
+const FilebarDashboard = memo(function() {
     const tabsHydrated = useDashboardTabsStore(s => s.hydrated);
 
     const tabs:Map<string, StoredDashboardTab>|undefined = useDashboardTabsStore(s => s.tabs);
@@ -25,6 +23,7 @@ const FilebarDashboard = memo(function({ selectedTab }:{ selectedTab:string|null
     const [filteredPanels, setFilteredPanels] = useState<Array<any>>([...DashboardPanels]);
     
     const props = useUIStore(s => s.filebarPanel?.dashboardProps);
+    const selectedTab = useDashboardStore(s => s.selectedTab);
     const tabsSearch:string|null|undefined = props?.search
     const panelsSearch:string|null|undefined = props?.panelsSearch ?? "";
     
@@ -78,7 +77,7 @@ const FilebarDashboard = memo(function({ selectedTab }:{ selectedTab:string|null
 
                     <div className='panel2 flex min-w-5 w-5 h-5 ring-1 rounded-xs items-center justify-center cursor-pointer'
                         onClick={() => { 
-                            const length = useUserStore.getState().dashboardTabs?.length;
+                            const length = useUserStore.getState().dashboardTabs?.size;
                             if (length !== undefined) setDashboardProperty('selectedTab', length -1)
                         }}
                     >
@@ -96,7 +95,7 @@ const FilebarDashboard = memo(function({ selectedTab }:{ selectedTab:string|null
                             name={tab.name ?? ""}
                             isSelected={selectedTab===_id}
                             onSelect={() => { setDashboardProperty('selectedTab', _id) }}
-                            onNameChange={(_id, value) => {}}
+                            onNameChange={(_id, _value) => {}}
                             onRightClick={(e) => { 
                                 openMenu('dashboardTabOptions', { open:true, el:e.currentTarget, props:{ id:_id, name:tab.name } }); 
                             }}

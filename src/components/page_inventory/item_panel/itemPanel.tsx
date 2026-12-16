@@ -6,9 +6,9 @@ import { AppContext } from '@/App';
 import { getLastModified } from '@/scripts/utility';
 
 // COMPONENTS
-import { AnyPanel, 
+import {
     ItemOptionsBar,
-    TextPanel, ApiPanel, TicketPanel, FunctionPanel,
+    TicketPanel,
     CustomPropsList,
     NewItemPanel
 } from ".";
@@ -28,13 +28,9 @@ import type { StoredItem } from "@/schema/item/itemSchema";
 const { setProperty } = useUIStore.getState();
 const { setItemProp } = useItemsStore.getState();
 
-const selectorStyling = 'panel2 flex w-40 min-h-full h-full ring-1 rounded-sm items-center cursor-pointer px-2'
-
 const ItemPanel = memo(function ItemPanel ({ inventoryId }:{
     inventoryId:string|null|undefined
 }):React.JSX.Element {
-    const { loggedInUsername } = useContext(AppContext);
-
     const hydrated:boolean = useItemsStore(s => s.hydrated);
 
     const slotIdx:number|undefined = useUIStore(s => s.pageInventoryProps?.selectedSlot);
@@ -58,7 +54,7 @@ const ItemPanel = memo(function ItemPanel ({ inventoryId }:{
 
     const selectedTab = useUIStore(s => s.pageInventoryProps?.selectedItemTab);
 
-    const [itemError, setItemError] = useState(null);
+    //const [itemError, setItemError] = useState(null);
 
     // For testing, delete later
     const [customProps, setCustomProps] = useState([]);
@@ -77,15 +73,15 @@ const ItemPanel = memo(function ItemPanel ({ inventoryId }:{
                     <ItemOptionsBar itemId={selectedItem} item={item} />
 
                     { /* Tags */}
-                    <TagsBar isEditor={false} type='item' _id={item?._id} tags={item?.tags ?? []} />
+                    <TagsBar isEditor={false} type='item' _id={item?._id} tags={item?.tags ?? new Set([])} />
 
                     { /* TAB BAR */ }
                     <div className='flex flex-row w-full h-8 px-2'>
-                        <TabButton id={'properties'} text={'Properties'} selected={selectedTab} setSelected={setSelectedTab}/>
-                        <TabButton id={'data'} text={'Data'} selected={selectedTab} setSelected={setSelectedTab}/>
+                        <TabButton id={'properties'} text={'Properties'} selected={selectedTab ?? null} setSelected={setSelectedTab}/>
+                        <TabButton id={'data'} text={'Data'} selected={selectedTab ?? null} setSelected={setSelectedTab}/>
                         <div className='flex-1' />
-                        <TabButton id={'comments'} text={'Comments'} selected={selectedTab} setSelected={setSelectedTab}/>
-                        <TabButton id={'history'} text={'History'} selected={selectedTab} setSelected={setSelectedTab}/>
+                        <TabButton id={'comments'} text={'Comments'} selected={selectedTab ?? null} setSelected={setSelectedTab}/>
+                        <TabButton id={'history'} text={'History'} selected={selectedTab ?? null} setSelected={setSelectedTab}/>
                     </div>
 
                     <div className='divider mb-4 -mx-3'/>
@@ -141,7 +137,7 @@ const ItemPanel = memo(function ItemPanel ({ inventoryId }:{
                         </>
                         : selectedTab==='data' ? <></>
                         : selectedTab==='comments' ? <CommentsPanel comments={[{}, {}, {}]} />
-                        : selectedTab==='history' ? <HistoryPanel history={item?.history ?? []} />
+                        : selectedTab==='history' ? <HistoryPanel history={item?.history ?? null} />
                         : <></>
                     }
 

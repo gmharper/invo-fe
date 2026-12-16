@@ -66,6 +66,8 @@ export const formatItem = (item:any) => {
     const formattedItem:StoredItem = { ...defaultItem };
 
     for (const key in item) {
+        const typedKey = key as keyof StoredItem;
+        
         if (key in formattedItem) {
             switch (key) {
                 // transform Maps
@@ -79,7 +81,7 @@ export const formatItem = (item:any) => {
                     formattedItem[key] = new Set(item[key])
                     break;
                 default:
-                    formattedItem[key] = item[key]
+                    formattedItem[typedKey] = item[typedKey]
             }
         }
     }

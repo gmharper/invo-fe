@@ -1,10 +1,7 @@
 import { memo, useContext } from "react";
-import { AppContext } from "@/App";
+//import { AppContext } from "@/App";
 
-import { NavLink, useLocation, useNavigate } from "react-router";
-
-import { getPathName } from "@/scripts/utility";
-import { directoryTypes, getIconComponent } from "@/types/directoryTypes";
+import { getIconComponent } from "@/types/directoryTypes";
 
 // STATE
 import { useUIStore } from "@/state";
@@ -13,9 +10,7 @@ const { setProperty } = useUIStore.getState();
 const iconStyling = 'min-w-5 max-w-5 min-h-5 max-h-5 '
 
 const DirectoryTypesBar = memo(function DirectoryTypesBar({ selected='inventories', user='', onClick }:{ selected:string, user?:string, onClick:(id:string) => void }) {
-    const { loggedInUsername } = useContext(AppContext);
-
-    const navigate = useNavigate();
+    //const { loggedInUsername } = useContext(AppContext);
 
     const types:Record<string, any> = {
         'collections':      { name: 'Collections', icon: getIconComponent('collections', iconStyling) },

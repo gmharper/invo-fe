@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from "react";
+import { memo } from "react";
 
 import { getIconComponent, itemTypes } from "@/types/itemTypes";
 import { getIconComponent as getInventoryIcon } from "@/types/inventoryTypes";
@@ -88,13 +88,13 @@ const FilebarItem = memo(function FilebarItem({}:{}) {
                 <div className='flex flex-col w-full h-full overflow-y-scroll p-1'>
                 { 
                     displayType==='all'?
-                    [...filtered].map(([key, item]:[key:string, item:any]) => {
+                    [...filtered].map(([itemId, item]:[itemId:string, item:any]) => {
                         return <FilebarEntry
-                            id={key}
+                            id={itemId}
                             // icon={getIconComponent(item.type, 'icon flex max-w-3 w-3 h-full text-xs items-center justify-center')}
                             name={item.name}
                             hint={item.data && [...item.data].length}
-                            isSelected={selected===key}
+                            isSelected={selected===itemId}
                             onSelect={(id) => { 
                                 if (typeof(id)==='number') return;
                                 setProperty('pageItemProps', { selectedItem:id });
@@ -108,9 +108,9 @@ const FilebarItem = memo(function FilebarItem({}:{}) {
                                 setProperty('openFiles', newOpenFiles);
                             
                             }}
-                            onNameChange={(id, value) => { setItem(id, { name:value }) }}
-                            onRightClick={(e, id) => { 
-                                toggleMenu('itemOptions', { el:e.currentTarget, props:{ id } }) 
+                            onNameChange={(_id, value) => { setItem(itemId, { name:value }) }}
+                            onRightClick={(e, _id) => { 
+                                toggleMenu('itemOptions', { el:e.currentTarget, props:{ id:itemId } }) 
                             }}
                         />
                     }
@@ -123,17 +123,17 @@ const FilebarItem = memo(function FilebarItem({}:{}) {
                                     <p className={pStyling}>{ value.name }</p>
                                 </div>
 
-                                { [...filtered].map(([key, item]:[key:string, item:any]) => {
+                                { [...filtered].map(([itemId, item]:[key:string, item:any]) => {
                                     if (item.type !== type) return <></>;
 
                                     return (
                                         <div className='flex pl-4'>
                                             <FilebarEntry 
-                                                id={key}
+                                                id={itemId}
                                                 name={item.name}
                                                 hint={item.data && [...item.data].length}
-                                                onRightClick={(e, id) => {
-                                                    toggleMenu('itemOptions', { el:e.currentTarget, props:{ id } })
+                                                onRightClick={(e, _id) => {
+                                                    toggleMenu('itemOptions', { el:e.currentTarget, props:{ id:itemId } })
                                                 }}
                                             />
                                         </div>
@@ -145,7 +145,7 @@ const FilebarItem = memo(function FilebarItem({}:{}) {
                         )
                     })
                     : displayType==='byInventory'?
-                    [...inventories].map(([key, inventory]:[key:string, inventory:any]) => {
+                    [...inventories].map(([_inventoryId, inventory]:[inventoryId:string, inventory:any]) => {
                         let expanded = true
 
                         return (
@@ -173,9 +173,9 @@ const FilebarItem = memo(function FilebarItem({}:{}) {
                                                     name={item?.name ?? ""}
                                                     isSelected={selected===slot.item}
                                                     onSelect={(id) => { setProperty('pageItemProps', { selectedItem:id })}}
-                                                    onNameChange={(id, value) => { setItem(id, { name:value }) }}
-                                                    onRightClick={(e, id) => {
-                                                        toggleMenu('itemOptions', { el:e.currentTarget, props:{ id } })
+                                                    onNameChange={(_id, value) => { setItem(slot.item, { name:value }) }}
+                                                    onRightClick={(e, _id) => {
+                                                        toggleMenu('itemOptions', { el:e.currentTarget, props:{ id:slot.item } })
                                                     }}
                                                 />
                                             </div>

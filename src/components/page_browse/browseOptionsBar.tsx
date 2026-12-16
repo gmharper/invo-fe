@@ -1,19 +1,17 @@
 import { memo } from "react";
 
 // COMPONENTS
-import { Bars3Icon } from "@heroicons/react/24/outline";
-import { ArrowDropDown } from "@mui/icons-material";
 import { OpenOptionsButton, FiltersDropdown } from "@/components/style";
 
 // STATE
-import { useUIStore, useMenusStore, type BrowseProps } from "@/state";
+import { useUIStore, useMenusStore } from "@/state";
 const { setProperty } = useUIStore.getState();
 const { toggleMenu } = useMenusStore.getState();
 
 const pStyling = 'flex w-full h-full text text-sm items-center justify-center px-2 pointer-events-none select-none'
 
 const BrowseOptionsBar = memo(function BrowseOptionsBar() {
-    const browseProps:BrowseProps = useUIStore(s => s.pageBrowseProps);
+    const browseProps = useUIStore(s => s.pageBrowseProps);
 
     const types:Record<string, any> = {
         'collections':      { name: 'Collections' },
@@ -28,7 +26,7 @@ const BrowseOptionsBar = memo(function BrowseOptionsBar() {
     };
 
     const TypeTab = ({ id, value }:{ id:string, value:any }) => {
-        return  <div className={'flex min-w-10 h-full items-center rounded-md ring-1 cursor-pointer ' +((browseProps.type===id)? 'select ' : 'panel2 ')}
+        return  <div className={'flex min-w-10 h-full items-center rounded-md ring-1 cursor-pointer ' +((browseProps?.type===id)? 'select ' : 'panel2 ')}
             onClick={() => {
                 setProperty('pageBrowseProps', { type:id });
             }}

@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-import { Menu, MenuEntry } from "@/components/style";
+import { Menu } from "@/components/style";
 
 // STATE
 import { useMenusStore } from "@/state";
@@ -8,9 +8,10 @@ import { ArrowRight } from "@mui/icons-material";
 const { openMenu } = useMenusStore.getState();
 
 const DashboardContextMenu = memo(function DashboardContextMenu({ menu }:{ menu:any }) {
-    const entries = {
-        'add_panel':    { id:'add_panel', name:'Add panel' }
-    };
+    // to_do: convert to entries system
+    // const entries = {
+    //     'add_panel':    { id:'add_panel', name:'Add panel' }
+    // };
 
     return (
         <Menu id={'dashboardContext'} menu={menu}>

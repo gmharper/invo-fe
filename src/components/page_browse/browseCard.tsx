@@ -1,4 +1,4 @@
-import { memo, useState } from "react";
+import { memo } from "react";
 import { NavLink, useNavigate } from "react-router";
 
 const BrowseCard = memo(function BrowseCard({ type, id, value }:{ 
@@ -8,8 +8,8 @@ const BrowseCard = memo(function BrowseCard({ type, id, value }:{
 }) {
     const navigate = useNavigate();
     
-    const [loading, setLoading] = useState<boolean>(false);
-    const [error, setError] = useState(null);
+    //const [loading, setLoading] = useState<boolean>(false);
+    //const [error, setError] = useState(null);
 
     const onCardPressed = () => {
         // to_do: need to await download

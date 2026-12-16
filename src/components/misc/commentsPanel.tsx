@@ -3,7 +3,7 @@ type CommentsProps = {
 }
 
 function CommentsPanel({ comments }:CommentsProps) {
-    const CommentCard = (commentObject:any) =>
+    const CommentCard = (_commentObject:any) =>
         <div className='flex flex-col w-full h-16 bg-white rounded-md ring-1 ring-gray-500'>
 
         </div>

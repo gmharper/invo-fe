@@ -19,8 +19,7 @@ const DirectoryViewsModal = memo(function DirectoryViewsModal({ menu }:{ menu:an
 
     const type:string|null|undefined = directoryViewsModal?.type;
 
-    const [selectedEntries, setSelectedEntries] = useState<Array<Entry>>([]);
-    const [selected, setSelected] = useState<string|null>(null);
+    const [selectedEntries, _setSelectedEntries] = useState<Array<Entry>>([]);
 
     const [viewDropdownOpen, setViewDropdownOpen] = useState<boolean>(false);
 
@@ -38,7 +37,7 @@ const DirectoryViewsModal = memo(function DirectoryViewsModal({ menu }:{ menu:an
                 <div className='flex flex-row w-full h-6 space-x-2'>
                     { /* VIEW SELECTOR */ }
                     <div className='panel2 flex w-50 h-full ring-1 rounded-sm cursor-pointer'
-                        onClick={(e:any) => { setViewDropdownOpen(!viewDropdownOpen); }}
+                        onClick={() => { setViewDropdownOpen(!viewDropdownOpen); }}
                     >
                         <p></p>
                         <div className='flex-1' />
@@ -96,7 +95,7 @@ const DirectoryViewsModal = memo(function DirectoryViewsModal({ menu }:{ menu:an
 
                 <div className='flex flex-row w-full h-7 justify-center'>
                     <div className='panel2 flex w-32 h-full ring-1 rounded-sm items-center justify-center cursor-pointer'
-                        onClick={(e:any) => {}}
+                        onClick={() => {}}
                     >
                         <p className='text flex select-none'>Confirm</p>
                     </div>

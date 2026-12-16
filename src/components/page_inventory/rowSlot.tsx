@@ -2,16 +2,12 @@
 import { memo } from "react"
 
 // COMPONENTS
-
+import { CircularProgress } from "@mui/material";
 
 // TYPES
 import { getIconComponent } from "@/types/itemTypes";
 
 // STATE
-import { useInventoriesStore, useMenusStore } from "@/state";
-import { CircularProgress } from "@mui/material";
-const { toggleMenu } = useMenusStore.getState();
-const { deleteSlot } = useInventoriesStore.getState();
 
 const RowSlot = memo(function RowSlot({ inventoryId, itemId, idx, item, loading, error }:{
     inventoryId:string,

@@ -8,7 +8,6 @@ import { useNavigate } from "react-router";
 // COMPONENTS
 import { Menu, TagsBar } from "@/components/style";
 import MiniInventory from "../../misc/miniInventory";
-import { Chip } from "@mui/material";
 import { ArrowDropDown } from "@mui/icons-material";
 
 // STATE
@@ -43,7 +42,7 @@ const CreateInventoryModal = memo(function CreateInventoryModal({ menu }:{ menu:
         return menu.open;
     });
 
-    const [selectedTemplate, setSelectedTemplate] = useState<string|null>(null);
+    const [selectedTemplate, _setSelectedTemplate] = useState<string|null>(null);
 
     const [typeInput, setTypeInput] = useState<string>('any');
     const [nameInput, setNameInput] = useState<string|null>(null);
@@ -51,7 +50,7 @@ const CreateInventoryModal = memo(function CreateInventoryModal({ menu }:{ menu:
     const [descriptionInput, setDescriptionInput] = useState<string|null>(null);
     const [sizeInput, setSizeInput] = useState<number>(32);
     const [columnsInput, setColumnsInput] = useState<number>(6);
-    const [tagsInput, setTagsInput] = useState<Set<string>>(new Set());
+    const [tagsInput, setTagsInput] = useState<Set<string>>(new Set([]));
     const [permissionsInput, setPermissionsInput] = useState<number>(0);
 
     const [slots, setSlots] = useState(new Array(32).fill(null));
@@ -93,7 +92,6 @@ const CreateInventoryModal = memo(function CreateInventoryModal({ menu }:{ menu:
 
     function handleColumnsChange(e:any) {
         setErrors({ columnsError: null });
-        const value = e.target.value;
 
         if (Number(e.target.value) < 2) {
             setErrors({ columnsError: "Number of columns must not be less than 2."});
@@ -334,7 +332,10 @@ const CreateInventoryModal = memo(function CreateInventoryModal({ menu }:{ menu:
                                 : (columnsInput > inputs['columns'].maxValue)? inputs['columns'].maxValue
                                 : columnsInput
                             } 
-                            size={'w-4 h-4 '} interactable={false} onSlotClicked={() => {}}/>
+                            styling={'w-4 h-4 '} 
+                            interactable={false} 
+                            onSlotClicked={() => {}}
+                        />
                     </div>
 
                     { /* ERROR MESSAGE */ }

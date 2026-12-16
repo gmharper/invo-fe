@@ -1,14 +1,8 @@
-import { useEffect } from "react";
-
 import { primitiveTypes } from "@/types/primitiveTypes";
 
 import { Menu, MenuEntry } from "@/components/style";
 
-import { bodyStyling, colStyling, entryStyling, pStyling } from "@/components/style/menuStyling";
-
-// STATE
-import { useMenusStore } from "@/state";
-const { closeMenu } = useMenusStore.getState();
+import { colStyling } from "@/components/style/menuStyling";
 
 function PrimitiveTypesMenu({ menu }:{
     menu:any
@@ -16,7 +10,7 @@ function PrimitiveTypesMenu({ menu }:{
     return (
         <Menu id={'primitiveTypes'} menu={menu}>
             <div className={colStyling}>
-            { Object.entries(primitiveTypes).map(([key, value]:[key:string, value:any]) =>
+            { Object.entries(primitiveTypes).map(([_key, value]:[key:string, value:any]) =>
                 <MenuEntry 
                     id={'primitiveTypes'}
                     styling='h-6'

@@ -3,7 +3,6 @@ import { memo } from "react";
 // COMPONENTS
 import { ColumnsSelector } from ".";
 import { Bars3Icon, Bars4Icon, IdentificationIcon, Squares2X2Icon } from "@heroicons/react/24/outline";
-import { ArrowDropDown, ArrowDropUp } from "@mui/icons-material";
 
 // STATE
 import { useMenusStore, useUIStore, useInventoriesStore } from "@/state";

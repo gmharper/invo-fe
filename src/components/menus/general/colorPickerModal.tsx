@@ -27,7 +27,7 @@ const ColorPickerModal = memo(function ColorPickerModal({ menu }:{ menu:any }) {
             <SketchPicker 
                 color={bg}
                 onChange={(color:any) => setBg(color)}
-                onChangeComplete={(color:any, e:any) => { colorPickerModal.onClick({ color:color }) }}
+                onChangeComplete={(color:any) => { colorPickerModal.onClick({ color:color }) }}
             />
         </Menu>
     )

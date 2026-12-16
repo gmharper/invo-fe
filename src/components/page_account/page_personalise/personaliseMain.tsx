@@ -1,9 +1,8 @@
 import { memo } from "react";
-import z from "zod";
 
 import { ArrowDropDown } from "@mui/icons-material";
 
-import { useUIStore, type Theme, defaultTheme } from "@/state";
+import { useUIStore } from "@/state";
 const { setTheme } = useUIStore.getState();
 
 const PagePersonaliseMain = memo(function PagePersonaliseMain() {
@@ -19,7 +18,7 @@ const PagePersonaliseMain = memo(function PagePersonaliseMain() {
 
     const RatingEntry = ({ rating, name }:{ rating:string, name:string }) => {
         const ratingColor:string|null = useUIStore(s => { 
-            if (!rating || !s.theme.ratings || !s.theme.ratings.hasOwnProperty(rating)) return null;
+            if (!rating || !s.theme || !s.theme.ratings || !s.theme.ratings.hasOwnProperty(rating)) return null;
 
             const color = s.theme.ratings[rating];
             if (!color) return null;

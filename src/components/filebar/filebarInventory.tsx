@@ -1,6 +1,4 @@
-import { memo, useEffect, useState } from "react";
-
-import { getIconComponent } from "@/types/inventoryTypes";
+import { memo } from "react";
 
 // COMPONENTS
 import { FilebarSearch, FilebarSortBar, FilebarEntry, sortAndFilter } from "./index";
@@ -63,14 +61,14 @@ const FilebarInventory = memo(function FilebarInventory({}:{}) {
 
                 <div className='flex flex-col w-full h-full overflow-y-scroll px-2 py-1'>
                 {
-                    [...filtered].map(([_id, inventory]:[_id:string, inventory:any]) => {
-                        const size = getSizeSnapshot(_id);
+                    [...filtered].map(([inventoryId, inventory]:[_id:string, inventory:any]) => {
+                        const size = getSizeSnapshot(inventoryId);
                         
                         return <FilebarEntry 
-                            id={_id}
+                            id={inventoryId}
                             name={inventory.name}
                             hint={size? `${size[0]} / ${size[1]}` : "0 / 0"}
-                            isSelected={selected===_id}
+                            isSelected={selected===inventoryId}
                             onSelect={(id) => { 
                                 if (typeof(id)==='number') return;
                                 selectInventory(id, inventory);
@@ -79,8 +77,8 @@ const FilebarInventory = memo(function FilebarInventory({}:{}) {
                                 const holdingSlot = useUIStore.getState().holdingSlot;
                                 if (holdingSlot) selectInventory(id, inventory)
                             }}
-                            onNameChange={(id, value) => { setInventory(id, { name:value }); }}
-                            onRightClick={(e, id) => { toggleMenu('inventoryOptions', { el:e.currentTarget, props:{ id } }) }}
+                            onNameChange={(_id, value) => { setInventory(inventoryId, { name:value }); }}
+                            onRightClick={(e, _id) => { toggleMenu('inventoryOptions', { el:e.currentTarget, props:{ id:inventoryId } }) }}
                         />
                     })
                 }    

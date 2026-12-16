@@ -2,8 +2,8 @@ import { memo } from "react";
 
 import { useMenu } from "@/scripts/hooks";
 
-import WorkflowSelectorMenu from "./workflowSelectorMenu";
-import WorkflowInfoModal from "./workflowInfoModal";
+//import WorkflowSelectorMenu from "./workflowSelectorMenu";
+//import WorkflowInfoModal from "./workflowInfoModal";
 import WorkflowOptionsMenu from "./workflowOptionsMenu";
 import { FloatingPortal } from "@floating-ui/react";
 

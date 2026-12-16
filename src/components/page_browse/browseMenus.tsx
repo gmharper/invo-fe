@@ -6,10 +6,6 @@ import { useMenu } from "@/scripts/hooks";
 import { FloatingPortal } from "@floating-ui/react";
 import { BrowseFilterMenu, BrowseOptionsMenu } from "./menus";
 
-// STATE
-import { useMenusStore } from "@/state";
-const { closeAll } = useMenusStore.getState();
-
 const BrowseMenus = memo(function BrowseMenus() {
     const filterMenu = useMenu('bottom-end', 5);
     const optionsMenu = useMenu('bottom-end', 5);

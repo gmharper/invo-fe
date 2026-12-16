@@ -5,7 +5,7 @@ import { CanvasContext } from "./dashboardMain";
 import getVirtualElement from "@/scripts/utility/getVirtualElement";
 
 // STATE
-import { useDashboardStore, useMenusStore, type StoredDashboardTab } from "@/state";
+import { useDashboardStore, useMenusStore } from "@/state";
 const { openMenu } = useMenusStore.getState();
 const { setProperty } = useDashboardStore.getState();
 

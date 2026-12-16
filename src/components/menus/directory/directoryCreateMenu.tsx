@@ -23,24 +23,25 @@ const DirectoryCreateMenu = memo(function DirectoryCreateMenu({ menu }:{ menu:an
             <div className='flex flex-col w-45'>
                 { /* CREATE EMPTY */ }
                 <MenuEntry 
+                    id={null}
                     icon={<PlusIcon className='icon flex max-w-4 w-4 h-4 select-none' />}
                     text={`Create empty ${directoryCreateMenu?.props?.type}`}
                     onClick={(_props:any) => { 
                         if (!type) return;
-                        const id = crypto.randomUUID();
+                        const _id = crypto.randomUUID();
 
                         switch (type) {
                             case 'inventory':
-                                addInventory(id, null);
+                                addInventory(_id, null);
                                 break;
                             case 'item':
-                                addItem(id, null);
+                                addItem(_id, null);
                                 break;
                             case 'machine':
-                                addMachine(id, null);
+                                addMachine(_id, null);
                                 break;
                             case 'workflow':
-                                addWorkflow(id, null);
+                                addWorkflow(_id, null);
                                 break;
                         };
                     }}
@@ -48,9 +49,10 @@ const DirectoryCreateMenu = memo(function DirectoryCreateMenu({ menu }:{ menu:an
 
                 { /* CREATE NEW */ }
                 <MenuEntry 
+                    id={null}
                     icon={<PlusIcon className='icon flex max-w-4 w-4 h-4 select-none'/>}
                     text={`Create new ${directoryCreateMenu?.props?.type}`} 
-                    onClick={(props:any) => { 
+                    onClick={(_props:any) => { 
                         if (!type) return;
 
                         switch (type) {

@@ -89,31 +89,35 @@ const DirectoryViewSelectorMenu = memo(function DirectoryViewSelectorMenu({ menu
         <Menu id={'directoryViewSelector'} menu={menu}>
             <div className='flex flex-col w-50'>
                 <MenuEntry 
+                    id={null}
                     text={"Edit custom views"}
-                    onClick={(props:any) => { 
+                    onClick={(_props:any) => { 
                         openMenu('directoryViews', { open:true, el:null, type:selectorMenu?.props?.type })
                     }}
                 />
 
                 { selectedView &&
                     <MenuEntry
+                        id={null}
                         text={`Make copy of ${selectedView ?? ""}`}
-                        onClick={(props:any) => {}}
+                        onClick={(_props:any) => {}}
                     />
                 }
 
                 <div className='divider flex w-full h-[1px]' />
 
                 <MenuEntry
+                    id={null}
                     text={"General"}
-                    onClick={(props:any) => { onViewSelected("General"); }}
+                    onClick={(_props:any) => { onViewSelected("General"); }}
                 />
 
                 {
                     views && Object.keys(views).map((view:string) => 
                         <MenuEntry 
+                            id={null}
                             text={view}
-                            onClick={(props:any) => { onViewSelected(view); }}
+                            onClick={(_props:any) => { onViewSelected(view); }}
                         />
                     )
                 }

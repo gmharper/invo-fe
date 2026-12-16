@@ -29,7 +29,7 @@ const DashboardAddDirectoryMenu = memo(function DashboardAddDirectoryMenu({ menu
                         <MenuEntry
                             text={entry.name}
                             icon={entry.icon}
-                            onClick={(props:any, e:any) => { setProperty('addingPanel', { e, type:key, name:entry.name }); }}
+                            onClick={(_props:any, e:any) => { setProperty('addingPanel', { e, type:key, name:entry.name }); }}
                         />
                     )
                 })

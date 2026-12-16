@@ -4,7 +4,7 @@ import { subscribeWithSelector } from 'zustand/middleware';
 import { inventoryCreated, inventoryDeleted, inventoryUpdated, inventoryUpdatedDebounced } from '../signals';
 
 import { StoredInventorySchema, type StoredInventory } from '@/schema/inventory/inventorySchema';
-import { StoredSlotSchema, type StoredSlot } from '@/schema/inventory/inventorySlotSchema';
+import { type StoredSlot } from '@/schema/inventory/inventorySlotSchema';
 export { type StoredInventory };
 
 type InventoriesState = {
@@ -20,7 +20,6 @@ type InventoriesState = {
     clearInventory: (id:string) => void,
     deleteInventory: (id:string) => void,
     setInventory: (id:string|null, inventory:any) => void,
-    setInventoryProp: (id:string|null, key:string, value:any) => void,
     getInventory: (id:string) => StoredInventory|undefined,
 
     getInventorySnapshot: (id:string, keys:Array<string>) => any,
@@ -86,13 +85,14 @@ export const useInventoriesStore = create<InventoriesState>() (
                     const next = new Map(s.inventories);
                     
                     const Inventory = { ...next.get(id) };
-                    if (!Inventory) return s;
+                    if (!Inventory || !Inventory.slots) return s;
 
                     Inventory.slots = structuredClone(Inventory.slots);
-                    Inventory.slots?.forEach((slot:any) => slot.item = null);
-                    const length = Inventory.slots?.length ?? 0;
+                    Inventory.slots.map(() => { return { item:null } })
+                    //const length = Inventory.slots?.length ?? 0;
 
-                    next.set(id, Inventory)
+                    if (Inventory.slots===undefined) return s;
+                    next.set(id, Inventory);
 
                     return { inventories:next };
                 })
@@ -131,20 +131,6 @@ export const useInventoriesStore = create<InventoriesState>() (
 
                     inventoryUpdated.emit(id, newInventory);
                     
-                    return { inventories: next };
-                }),
-
-            setInventoryProp: (id, key, value) => 
-                set(s => {
-                    if (!id || !key || !s.inventories.has(id)) return s;
-
-                    const next = new Map(s.inventories);
-
-                    const inventory = next.get(id);
-                    if (!inventory) return s;
-
-                    inventoryUpdatedDebounced.emit(id, inventory);
-
                     return { inventories: next };
                 }),
                     

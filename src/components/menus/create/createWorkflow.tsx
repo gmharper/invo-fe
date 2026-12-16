@@ -15,7 +15,7 @@ const { setProperty } = useUIStore.getState();
 const { closeAll } = useMenusStore.getState();
 const { addWorkflow } = useWorkflowsStore.getState();
 
-import { entryStyling, entryHeight, selectorStyling, inputStyling, pStyling, labelWidth } from ".";
+import { entryStyling, entryHeight, inputStyling, pStyling, labelWidth } from ".";
 
 const CreateWorkflowModal = memo(function CreateWorkflowModal({ menu }:{ menu:any }) {
     const { loggedInUsername } = useContext(AppContext);
@@ -31,8 +31,8 @@ const CreateWorkflowModal = memo(function CreateWorkflowModal({ menu }:{ menu:an
     const [nameInput, setNameInput] = useState<string|null>(null);
     const [descriptionInput, setDescriptionInput] = useState<string|null>(null);
     const [colorInput, setColorInput] = useState<string>("transparent");
-    const [tagsInput, setTagsInput] = useState<Set<string>>(new Set());
-    const [permissionsInput, setPermissionsInput] = useState<number>(0);
+    const [_tagsInput, setTagsInput] = useState<Set<string>>(new Set());
+    const [_permissionsInput, _setPermissionsInput] = useState<number>(0);
 
     const errorsReducer = (state:any, action:any) => {
         const next = { ...state };

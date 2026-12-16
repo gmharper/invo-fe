@@ -1,7 +1,6 @@
-import { memo, useState } from "react";
+import { memo } from "react";
 
 // COMPONENTS
-import { TabButton } from "@/components/style";
 import { PlusIcon } from "@heroicons/react/24/outline";
 
 import { type ItemDataRecord } from "@/schema/item/itemSchema";

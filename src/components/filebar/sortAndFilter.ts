@@ -21,7 +21,7 @@ export default function sortAndFilter(
         return 0;
     })
 
-    if (search) newItems = newItems.filter(([key, value]) => {
+    if (search) newItems = newItems.filter(([_key, value]) => {
         if (!search) return true;
         if (!value || !value.name) return false;
 
