@@ -1,11 +1,12 @@
 import { z } from "zod";
 
 import type { StoredNode } from "@/state";
-import { InputFieldSchema, OutputFieldSchema } from "@/classes/ClassNode";
+import { InputFieldSchema, OutputFieldSchema } from "@/schema/workflow/nodeSchema";
 
 import { inputNodeTypes } from "./inputNodeTypes";
 import { mathNodeTypes, mathCompareNodeTypes, mathRoundNodeTypes, mathTrigNodeTypes } from "./mathNodeTypes";
 import { vectorMathNodeTypes } from "./vectorMathNodeTypes";
+import { chatNodeTypes } from "./chatNodeTypes";
 import { convertorNodeTypes } from "./convertorNodeTypes";
 import { stringNodeTypes } from "./stringNodeTypes";
 import { colorNodeTypes } from "./colorNodeTypes";
@@ -15,6 +16,14 @@ import { jsonNodeTypes } from "./jsonNodeTypes";
 import { layoutNodeTypes } from "./layoutNodeTypes";
 import { outputNodeTypes } from "./outputNodeTypes";
 import { debugNodeTypes } from "./debugNodeTypes";
+
+export const defaults:Record<string,any> = {
+    'any': null,
+    'string': '',
+    'number': 0,
+    'color': '#000000',
+    'json': {},
+};
 
 export const NodeTemplateSchema = z.object({
     defaultName: z.string().optional().default(''),
@@ -40,13 +49,14 @@ interface pos {
 const allNodeTypes:Record<string, () => Record<string, NodeTemplate>> = {
     'input': inputNodeTypes,
 
+    'chat': chatNodeTypes,
+    'convertor': convertorNodeTypes,
+
     'math': mathNodeTypes,
     'mathCompare': mathCompareNodeTypes,
     'mathRound': mathRoundNodeTypes,
     'mathTrig': mathTrigNodeTypes,
     'vectorMath': vectorMathNodeTypes,
-
-    'convertor': convertorNodeTypes,
 
     'string': stringNodeTypes,
     'color': colorNodeTypes,
@@ -62,7 +72,7 @@ function getNodeTemplate(nodeId:string, operation:string, nodeType:string, posit
     if (!operation || !Object.keys(allNodeTypes).includes(operation) || !nodeType) return null;
 
     let newNode:StoredNode = { 
-        id: nodeId,
+        _id: nodeId,
         name: name ?? null,
         operation,
         nodeType,
@@ -70,7 +80,8 @@ function getNodeTemplate(nodeId:string, operation:string, nodeType:string, posit
         deps: new Set(),
         inputs: [],
         outputs: [],
-        dirty: false
+        dirty: false,
+        expanded: true
     };
 
     const nodeTypes = allNodeTypes[operation]();
@@ -88,12 +99,14 @@ function getNodeTemplate(nodeId:string, operation:string, nodeType:string, posit
 };
 
 
-
 export {
+    allNodeTypes, 
     inputNodeTypes,
+    chatNodeTypes,
+    convertorNodeTypes,
+    
     mathNodeTypes, mathCompareNodeTypes, mathRoundNodeTypes, mathTrigNodeTypes,
     vectorMathNodeTypes,
-    convertorNodeTypes,
 
     stringNodeTypes,
     colorNodeTypes,

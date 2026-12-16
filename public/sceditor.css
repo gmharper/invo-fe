@@ -1,0 +1,21 @@
+html, body {
+    background: #0d0d0d; /* MUI background default */
+    color: white !important;      /* MUI text primary */
+    font-family: "Inter", sans-serif !important;
+    margin: 0;
+    padding: 0px;
+    height: 100%;
+}
+
+/* Bold, italic, underline */
+b, strong {
+  color: var(--text) !important;
+}
+
+i, em {
+  color: #B3B3B3 !important; /* MUI text secondary */
+}
+
+u {
+  text-decoration-color: var(--text) !important;
+}

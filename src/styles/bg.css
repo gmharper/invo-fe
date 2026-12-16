@@ -1,0 +1,26 @@
+div.bg-dots {
+    background: radial-gradient(circle, var(--dots), 1px, transparent 2px);
+    background-size: 4px 4px;
+}
+
+div.bg-squares {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect x='10' y='10' width='40' height='40' rx='8' ry='8' fill='none' stroke='white' stroke-opacity='2%' stroke-width='4'/%3E%3C/svg%3E");
+    background-size: 16px 16px;
+    background-repeat: repeat;
+}
+
+div.animated-bg {
+    background: linear-gradient(
+        120deg,
+        rgba(27, 19, 52, 0.2),
+        rgba(5, 5, 5, 0.2)
+    );
+    background-size: 200% 200%;
+    animation: gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}

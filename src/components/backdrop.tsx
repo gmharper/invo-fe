@@ -8,7 +8,6 @@ const { closeAll } = useMenusStore.getState();
 
 const Backdrop = memo(function Backdrop() {
     const isAnyMenuOpen:boolean = useMenusStore(s => s.isAnyMenuOpen(s));
-    console.log('isAnyMenuOpen ->', isAnyMenuOpen);
 
     return (
         <FloatingPortal>

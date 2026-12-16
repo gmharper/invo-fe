@@ -6,31 +6,41 @@ import { uiUpdated, uiUpdatedDebounced } from '@/state/signals';
 // SERVER
 import { enqueueCommand } from "@/sync/commandQueue";
 
-interface UIState {
-
-};
+import type { StoredUI } from "@/state";
 
 // Debounced writer for high-frequency updates (dragging)
 export function createDebouncedWriter(delay: number) {
-  return debounce(async (id:string, ui: UIState) => {
-    //await dbPut("canvas", canvas);
+  return debounce(async (uiState:StoredUI) => {
+    if (!uiState) return;
 
-    enqueueCommand(id, { type: 'ui', cmd: 'set', timestamp: Date.now() });
+    for (const [key, value] of Object.entries(uiState)) {
+      if (!key || value===undefined) return;
+
+      await dbPut("ui", { key, value });
+    };
+
+    enqueueCommand('', { type: 'ui', cmd: 'set', timestamp: Date.now() });
   }, delay);
 };
 
 
-export function persistCanvas() {
+export function persistUi() {
   // NODE UPDATED
-  uiUpdated.subscribe(async (id, uiState) => {
-    //await dbPut("canvas", canvasState);
+  uiUpdated.subscribe(async (id:string, uiState:StoredUI) => {
+    if (!uiState) return;
 
-    enqueueCommand(id, { type: 'ui', cmd: 'set', timestamp: Date.now() });
+    for (const [key, value] of Object.entries(uiState)) {
+      if (!key || value===undefined) return;
+
+      await dbPut("ui", { key, value });
+    };
+
+    enqueueCommand('', { type: 'ui', cmd: 'set', timestamp: Date.now() });
   });
 
-  uiUpdatedDebounced.subscribe((id, uiState, options) => {
-    const saveUiDeboucned = createDebouncedWriter(options?.delay ?? 100);
+  uiUpdatedDebounced.subscribe((id:string, uiState:StoredUI, options) => {
+    const saveUiDebounced = createDebouncedWriter(100);
 
-    saveUiDeboucned(id, uiState);
+    saveUiDebounced(uiState);
   });
 };

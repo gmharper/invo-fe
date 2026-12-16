@@ -2,17 +2,16 @@ import { dbPut, dbDelete } from "./crud";
 import { debounce } from "lodash-es";
 
 import { itemCreated, itemUpdated, itemUpdatedDebounced, itemDeleted } from '@/state/signals';
-import type { StoredItem } from "@/assets/testdata/userItems";
 
 // SERVER
 import { enqueueCommand } from "@/sync/commandQueue";
 
 // Debounced writer for high-frequency updates (dragging)
 export function createDebouncedWriter(delay: number) {
-  return debounce(async (id:string, item: StoredItem) => {
+  return debounce(async (id:string, item:any) => {
     await dbPut("items", item)
 
-    enqueueCommand(id, { type: 'items', cmd: 'set', timestamp: Date.now() });
+    enqueueCommand(id, { type: 'items', cmd: 'PATCH', payload:item, timestamp: Date.now() });
   }, delay)
 };
 
@@ -21,13 +20,13 @@ export function persistItems() {
   itemCreated.subscribe(async (id, item) => {
     await dbPut("items", item);
 
-    enqueueCommand(id, { type: 'items', cmd: 'set', timestamp: Date.now() });
+    enqueueCommand(id, { type: 'items', cmd: 'POST', payload:item, timestamp: Date.now() });
   });
 
   itemUpdated.subscribe(async (id, item) => {
     await dbPut("items", item);
 
-    enqueueCommand(id, { type: 'items', cmd: 'set', timestamp: Date.now() });
+    enqueueCommand(id, { type: 'items', cmd: 'PATCH', payload:item, timestamp: Date.now() });
   });
 
   itemUpdatedDebounced.subscribe(async (id, item, options) => {
@@ -40,6 +39,6 @@ export function persistItems() {
   itemDeleted.subscribe(async (id) => {
     await dbDelete("items", id);
 
-    enqueueCommand(id, { type: 'items', cmd: 'delete', timestamp: Date.now() });
+    enqueueCommand(id, { type: 'items', cmd: 'DELETE', payload:null, timestamp: Date.now() });
   });
 };

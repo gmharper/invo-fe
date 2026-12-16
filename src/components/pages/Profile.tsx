@@ -1,5 +1,13 @@
-function Profile() {
+import { useParams } from "react-router";
 
-}
+import { PageProfileMain } from "../page_profile";
 
-export default Profile
+function PageProfile() {
+    const params = useParams();
+
+    return (
+        <PageProfileMain />
+    )
+};
+
+export default PageProfile;

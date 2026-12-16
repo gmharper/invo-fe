@@ -1,0 +1,3 @@
+function downloadAsJson(json:any) {
+
+};

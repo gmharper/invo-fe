@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --breakpoint-3xl: 1800px;
+}
+
 :root {
   font-family: Roboto, sans-serif;
   font-optical-sizing: auto;
@@ -9,14 +13,116 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: var(--body);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --zoom: 1.0
+  --zoom: 1.0;
+
+  --bar: #090909;
+  --body: #0d0d0d;
+  --panel: #424242;
+  --panel2: #0d0d0d;
+  --accent: #6754e1;
+  --dots: #6754e1;
+  --list1: #0c0c0c;
+  --list2: #0b0b0b;
+  --text: #ffffff;
+  --text_alt: #000000;
+  --icon: #ffffff;
+  --icon_alt: #000000;
+  --hint: #343434;
+  --hovered: #555555;
+  --selected: #5964db;
+  --active: skyblue;
+  --outline: #1e1e1e;
+
+  --icon_accent: #4e48d1;
+};
+
+.theme-light {
+    --bar: #e5e2e9;
+    --body: #ffffff;
+    --panel: #ffffff;
+    --panel2: #cbcbcb;
+    --accent: #a699ff;
+    --dots: #cbcbcb;
+    --list1: #a7a7a7;
+    --list2: #bdbdbd;
+    --text: #000000;
+    --text_alt: #ffffff;
+    --icon: #000000;
+    --icon_alt: #ffffff;
+    --hint: #343434;
+    --hovered: #555555;
+    --selected: #a699ff;
+    --active: skyblue;
+    --outline: #a2a2a2;
+};
+
+.theme-dark {
+    --bar: #090909;
+    --body: #0d0d0d;
+    --panel: #0d0d0d;
+    --panel2: #0d0d0d;
+    --accent: #4e48d1;
+    --dots: #090909;
+    --list1: #0c0c0c;
+    --list2: #0b0b0b;
+    --text: #ffffff;
+    --text_alt: #000000;
+    --icon: #ffffff;
+    --icon_alt: #000000;
+    --hint: #343434;
+    --hovered: #555555;
+    --selected: #4e48d1;
+    --active: skyblue;
+    --outline: #161616;
+};
+
+/* Chrome / Edge / Safari */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.12); /* subtle medium-gray track */
+  border-radius: 999px;         /* rounded outer border */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #7a7a7a;          /* medium gray */
+  border-radius: 999px;         /* fully rounded thumb */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8a8a8a;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #7a7a7a rgba(0,0,0,0.12);
+}
+
+
+.icon {
+  color: var(--icon);
+};
+.icon_alt {
+  color: var(--icon_alt);
+};
+.icon_hint {
+  color: var(--hint)
+}
+.hovered:hover {
+  background-color: var(--hovered);
+};
+.selected {
+  background-color: var(--selected);
 };
 
 .canvas {
@@ -43,29 +149,33 @@ body {
 };
 
 h1 {
-  font-size: 3.2em;
+  color: var(--text);
+  font-size: 4.8em;
   line-height: 1.1;
 };
 
 h2 {
-  font-size: 1.5em;
+  color: var(--text);
+  font-size: 2.5em;
   line-height: normal;
 };
 
 h3 {
+  color: var(--text);
   font-size: 1.0em;
   line-height: normal;
 };
 
+.menu_button {
+  
+}
 button {
-  border: 2px solid transparent;
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
   transition: border-color 0.25s;
-  border-radius: 1rem;
-  border-color: gray;
+  pointer-events: auto;
 };
 button:disabled {
   background-color: #242424;
@@ -80,25 +190,47 @@ button:focus {
   border-color: aqua
 };
 
-input.input {
-  -webkit-text-fill-color: rgb(190, 190, 190);
-  background-color: #0e0e0e;
-  border-radius: 1px;
-  border-color: #3f3f47
+textarea {
+  background-color: var(--panel2);
+  -webkit-text-fill-color: var(--text);
+  outline-color: var(--outline);
+  border-color: var(--outline);
+  --tw-ring-color: var(--outline);
 };
+
+input {
+  -webkit-text-fill-color: var(--text);
+  outline-color: var(--outline);
+  border-color: var(--outline);
+  --tw-ring-color: var(--outline);
+};
+input.input {
+  background-color: var(--panel);
+};
+input.input::placeholder {
+  -webkit-text-fill-color: var(--hint);
+}
+
 input.error {
   border: 1px solid red
-};
-input:focus {
 };
 input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
 };
 
 p {
-  -webkit-text-fill-color: black;
   text-overflow: clip;
 };
+p.text {
+  -webkit-text-fill-color: var(--text);
+}
+p.alt {
+  -webkit-text-fill-color: var(--text_alt);
+};
+p.hint {
+  -webkit-text-fill-color: var(--hint);
+}
+
 p.shadow {
   text-shadow: 0 1px 1px #040404;
 };
@@ -111,27 +243,82 @@ p.whitest {
 p.gray {
   -webkit-text-fill-color: rgb(121, 121, 121)  
 };
+p.accent {
+  -webkit-text-fill-color: #31369b;
+};
+
+div {
+  outline-color: var(--outline);
+  --tw-ring-color: var(--outline);
+};
+div.selected {
+  background-color: var(--selected);
+};
+div.selected_outline {
+  outline-color: var(--selected);
+  border-color: var(--selected);
+  --tw-ring-color: var(--selected);
+};
+div.accent_outline {
+  outline-color: var(--accent);
+  border-color: var(--accent);
+  --tw-ring-color: var(--accent);
+};
+div.bar {
+  background-color: var(--bar);
+};
+div.body {
+  background-color: var(--body)
+};
+div.panel {
+  outline-color: var(--outline);
+  --tw-ring-color: var(--outline);
+  background-color: var(--panel);
+};
+div.panel2 {
+  outline-color: var(--outline);
+  --tw-ring-color: var(--outline);
+  background-color: var(--panel2);
+};
+div.accent {
+  background-color: var(--accent);
+};
+div.list1 {
+  background-color: var(--list1);
+};
+div.list2 {
+  background-color: var(--list2);
+}
+div.divider {
+  background-color: var(--outline);
+  height: 1px;
+};
 
 div.button {
   user-select: none;
   cursor: pointer;
 };
-div.button:hover {
-  background-color: lightgray
+
+div.button_square {
+  border-radius: 4px;
+  background-color: #484848;
+  padding: 2px;
+  user-select: none;
+  cursor: pointer;
+};
+div.button_square--selected {
+  background-color: blue;
 };
 
-div.dark {
-  background-color: #1b1b1b;
-};
-div.darker {
-  background-color: #0e0e0e;
-};
-
-div.divider {
-  height: 1px;
-  margin-top: 1px;
-  margin-bottom: 1px;
-  background-color: #3f3f47;
+div.dropdown {
+  border-radius: 4px;
+  background-color: #141414;
+  border-width: 1px;
+  border-color: #2c2c2c;
+  padding-left: 2px;
+  padding-right: 2px;
+  user-select: none;
+  cursor: pointer;
 };
 
 div.menu_backdrop {
@@ -145,6 +332,10 @@ div.dots_wide {
   background-image: radial-gradient(circle, #717171 1px, transparent 0px);
   background-size: 64px 64px; /* spacing between dots */
 };
+div.dots_narrow {
+  background-image: radial-gradient(circle, #181818 1px, transparent 0px);
+  background-size: 20px 20px; /* spacing between dots */
+}
 .draggable {
   position: absolute;
   will-change: transform;
@@ -165,16 +356,16 @@ div.dots_wide {
 div.background_grid {
   width: 100%;
   height: 100%;
-  background-color: #121212;
+  background-color: #101010;
 
   /* Layer 1: fine grid */
   background-image:
-    linear-gradient(#171717 1px, transparent 1px),
-    linear-gradient(90deg, #171717 1px, transparent 1px),
+    linear-gradient(#101010 1px, transparent 1px),
+    linear-gradient(90deg, #101010 1px, transparent 1px),
 
     /* Layer 2: big plus markers */
-    linear-gradient(#171717 2px, transparent 2px),
-    linear-gradient(90deg, #171717 2px, transparent 2px);
+    linear-gradient(#101010 2px, transparent 2px),
+    linear-gradient(90deg, #101010 2px, transparent 2px);
 
   /* Fine grid spacing */
   background-size:
@@ -189,6 +380,7 @@ NODES
 div.socket {
   pointer-events: auto;
 };
+
 div.field {
 
 };
@@ -201,8 +393,6 @@ div.input_field {
   outline-width: 1px;
   outline-color: #717171;
 };
-
-
 
 .force_hover {
   box-shadow: 0 0 0 1px transparent;

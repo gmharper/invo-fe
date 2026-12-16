@@ -10,7 +10,7 @@ function Tag({ tag, onTagPressed }:TagProps) {
     }
 
     return (
-        <div className='min-w-8 h-4 bg-gray-300 rounded-sm items-center justify-center ring-1 ring-gray-400 px-1 cursor-pointer '
+        <div className='panel2 min-w-8 h-4 rounded-sm items-center justify-center ring-1 px-1 cursor-pointer '
             onClick={() => { onTagPressed() }}
         >
             <p className='flex h-full text-xs items-center justify-center'>{ tag? tag.hasOwnProperty('name')? tag.name : tag.hasOwnProperty('id')? getTagName(tag.id) : '' : '' }</p>

@@ -3,10 +3,12 @@ import { getSocketId } from ".";
 
 export type OutputNodeTypes = {
     'outputWorkflow': NodeTemplate,
+    'outputGroup': NodeTemplate,
     'outputInventory': NodeTemplate,
     'outputItem': NodeTemplate,
     'outputNewItem': NodeTemplate,
-    'outputLog': NodeTemplate
+    'outputLog': NodeTemplate,
+    'output': NodeTemplate
 };
 
 export function outputNodeTypes():OutputNodeTypes {
@@ -18,6 +20,15 @@ export function outputNodeTypes():OutputNodeTypes {
             inputs: [
                 { name:'Output', type:'any', value: null, inputNode:null, inputIdx:null, inputLink:null, socket: getSocketId() }, 
             ],
+            outputs: [],
+            tooltip: ''
+        },
+
+        'outputGroup': {
+            defaultName: 'Group',
+            operation: 'output',
+            nodeType: 'outputGroup',
+            inputs: [],
             outputs: [],
             tooltip: ''
         },
@@ -71,5 +82,16 @@ export function outputNodeTypes():OutputNodeTypes {
             outputs: [],
             tooltip: ''
         },
+
+        'output': {
+            defaultName: 'Output',
+            operation: 'output',
+            nodeType: 'output',
+            inputs: [
+                { name:'Output', type:'any', value:null, inputNode:null, inputIdx:null, inputLink:null, socket: getSocketId() },
+            ],
+            outputs: [],
+            tooltip: ''
+        }
     };
 };

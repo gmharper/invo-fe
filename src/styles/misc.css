@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+
+.corner-frame {
+  position: relative;
+  --border: #333333;
+}
+
+.corner-frame::before,
+.corner-frame::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-style: solid;
+  border-width: 2px;
+  border-color: var(--border);
+}
+
+.corner-frame::before {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-frame::after {
+  top: 0;
+  right: 0;
+  border-left: none;
+  border-bottom: none;
+}
+
+.corner-frame div::before,
+.corner-frame div::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-style: solid;
+  border-width: 2px;
+  border-color: var(--border);
+}
+
+.corner-frame div::before {
+  bottom: 0;
+  left: 0;
+  border-right: none;
+  border-top: none;
+}
+
+.corner-frame div::after {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+}

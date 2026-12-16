@@ -1,19 +1,17 @@
-import type { Dispatch, SetStateAction } from "react"
+import type { Dispatch, SetStateAction } from "react";
 
-type ButtonProps = {
+function TabButton({ id, text='', selected, setSelected }:{
     id:string,
-    text:string,
+    text?:string,
     selected:string,
-    setSelected:Dispatch<SetStateAction<string>>
-}
-
-function TabButton({ id, text, selected, setSelected }:ButtonProps) {
+    setSelected:(id) => void
+}) {
     return (
         <div className='flex flex-col min-w-20 h-full rounded-md space-y-1 justify-end items-center cursor-pointer select-none'
             onClick={() => { setSelected(id) }}
         >   
-            <div className={'' +((selected===id)? 'rounded-full ring-1 ring-gray-500 px-3' : 'px-3')}>
-                <p className='white text-sm align-middle select-none'>{ text }</p>
+            <div className={' ' +((selected===id)? 'panel2 rounded-full ring-1 px-3' : 'px-3')}>
+                <p className='text text-sm align-middle select-none'>{ text }</p>
             </div>
 
             { (selected===id)?
@@ -22,6 +20,6 @@ function TabButton({ id, text, selected, setSelected }:ButtonProps) {
             }
         </div>
     )
-}
+};
 
-export default TabButton
+export default TabButton;

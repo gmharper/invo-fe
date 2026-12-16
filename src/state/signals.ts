@@ -1,30 +1,34 @@
-import { z } from 'zod';
 import { useEmitter } from "@/scripts/hooks/useEmitter";
 
 import { 
-    type StoredInventory, 
-    type StoredItem,
-    type StoredWorkflow,
-    type StoredNode,
-    type StoredSocket,
-    type StoredLink 
+    type StoredUI,
+    type StoredDashboard,
+    type StoredUser,
+    type StoredDashboardTab,
+    type DashboardPanel,
+    type StoredInventory, type StoredItem, type StoredMachine, type StoredWorkflow,
+    type StoredCanvas, type StoredNode, type StoredSocket, type StoredLink,
+    type StoredInsight,
+    type StoredTable, 
 } from '@/state';
 
-interface UIState {
+export const uiUpdated = useEmitter<StoredUI>();
+export const uiUpdatedDebounced = useEmitter<StoredUI>();
 
-};
+export const userUpdated = useEmitter<StoredUser>();
+export const userUpdatedDebounced = useEmitter<StoredUser>();
 
-const CanvasStateSchema = z.object({
-    selectedWorkflow: z.string().nullable().optional(),
-    selectedNode: z.string().nullable().optional(),
-    pan: z.object({ x:z.number(), y:z.number() }).optional(),
-    zoom: z.number().gt(0).optional(),
-    useGridSnap: z.boolean().optional()
-});
-export type CanvasState = z.infer<typeof CanvasStateSchema>;
+export const dashboardUpdated = useEmitter<StoredDashboard>();
+export const dashboardUpdatedDebounced = useEmitter<StoredDashboard>();
 
-export const uiUpdated = useEmitter<UIState>();
-export const uiUpdatedDebounced = useEmitter<UIState>();
+export const dashboardTabCreated = useEmitter<StoredDashboardTab>();
+export const dashboardTabUpdated = useEmitter<StoredDashboardTab>();
+export const dashboardTabDeleted = useEmitter<null>();
+
+export const panelCreated = useEmitter<DashboardPanel>();
+export const panelUpdated = useEmitter<DashboardPanel>();
+export const panelUpdatedDebounced = useEmitter<DashboardPanel>();
+export const panelDeleted = useEmitter<null>();
 
 export const inventoryCreated = useEmitter<StoredInventory>();
 export const inventoryUpdated = useEmitter<StoredInventory>();
@@ -36,8 +40,18 @@ export const itemUpdated = useEmitter<StoredItem>();
 export const itemUpdatedDebounced = useEmitter<StoredItem>();
 export const itemDeleted = useEmitter<null>();
 
-export const canvasUpdated = useEmitter<CanvasState>();
-export const canvasUpdatedDebounced = useEmitter<CanvasState>();
+export const machineCreated = useEmitter<StoredMachine>();
+export const machineUpdated = useEmitter<StoredMachine>();
+export const machineUpdatedDebounced = useEmitter<StoredMachine>();
+export const machineDeleted = useEmitter<null>();
+
+export const insightCreated = useEmitter<StoredInsight>();
+export const insightUpdated = useEmitter<StoredInsight>();
+export const insightUpdatedDebounced = useEmitter<StoredInsight>();
+export const insightDeleted = useEmitter<null>();
+
+export const canvasUpdated = useEmitter<StoredCanvas>();
+export const canvasUpdatedDebounced = useEmitter<StoredCanvas>();
 
 export const workflowCreated = useEmitter<StoredWorkflow>();
 export const workflowUpdated = useEmitter<StoredWorkflow>();
@@ -56,3 +70,14 @@ export const linkCreated = useEmitter<StoredLink>();
 export const linkUpdated = useEmitter<StoredLink>();
 export const linkUpdatedDebounced = useEmitter<StoredLink>();
 export const linkDeleted = useEmitter<StoredLink>();
+export const createField = useEmitter<StoredLink>();
+
+export const itemDataCreated = useEmitter<Object>();
+export const itemDataUpdated = useEmitter<Object>();
+export const itemDataUpdatedDebounced = useEmitter<Object>();
+export const itemDataDeleted = useEmitter<null>();
+
+export const tableCreated = useEmitter<StoredTable>();
+export const tableUpdated = useEmitter<StoredTable>();
+export const tableUpdatedDebounced = useEmitter<StoredTable>();
+export const tableDeleted = useEmitter<null>();

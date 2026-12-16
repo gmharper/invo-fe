@@ -16,8 +16,9 @@ export const Z = {
     backdrop: 5003,
     canvas_widgets: 5004,
     canvas_menus: 5005,
-    menus: 5006,
-    tooltips: 5007,
+    menu_buttons:5006,
+    menus: 5008,
+    tooltips: 5009,
     toast: 8000,
     devtools: 9000
 };

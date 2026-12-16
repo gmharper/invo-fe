@@ -1,7 +1,8 @@
 import { type NodeTemplate, getSocketId } from ".";
 
 export type InputNodeTypes = {
-    'inputWorkflow': NodeTemplate,
+    'inputUrl': NodeTemplate,
+    'inputGroup': NodeTemplate,
     'inputInventory': NodeTemplate,
     'inputItem': NodeTemplate,
     'inputArray': NodeTemplate,
@@ -17,14 +18,12 @@ export type InputNodeTypes = {
 
 export function inputNodeTypes():InputNodeTypes {
     return {
-        'inputWorkflow': { 
-            defaultName: 'Workflow',
+        'inputGroup': {
+            defaultName: 'Group',
             operation: 'input',
-            nodeType: 'inputWorkflow',
+            nodeType: 'inputGroup',
             inputs: [],
-            outputs: [
-                { name:'Input', type:'any', value: null, connections: new Set(), evaluate: null, socket: crypto.randomUUID() }
-            ],
+            outputs: [],
             tooltip: ''
         },
 
@@ -49,9 +48,8 @@ export function inputNodeTypes():InputNodeTypes {
                 { name:'Item', type:'string', value: '', inputNode:null, inputIdx:null, inputLink:null, socket: getSocketId() }
             ],
             outputs: [
-                { name:'Body', type:'string', value: '', connections: new Set(), evaluate: null, socket: getSocketId() },
-                { name:'Table', type:'array', value: [], connections: new Set(), evaluate: null, socket: getSocketId() },
-                { name:'Json', type:'json', value: {}, connections: new Set(), evaluate:null, socket: getSocketId() }
+                { name:'Custom Props', type:'array', value: [], connections: new Set(), evaluate: null, socket: getSocketId() },
+                { name:'Data', type:'any', value: [], connections: new Set(), evaluate: null, socket: getSocketId() },
             ],
             tooltip: ''
         },
@@ -151,6 +149,19 @@ export function inputNodeTypes():InputNodeTypes {
                 { name:'Json', type:'json', value: 0, connections: new Set(), evaluate: null, socket: getSocketId() }
             ],
             tooltip: ''
-        }
+        },
+
+        'inputUrl': {
+            defaultName: 'Url',
+            operation: 'input',
+            nodeType: 'inputUrl',
+            inputs: [
+                { name:'Url', type:'string', value:null, inputNode:null, inputIdx:null, inputLink:null, socket:getSocketId() }
+            ],
+            outputs: [
+                { name:'Response', type:'object', value:null, connections: new Set(), evaluate:null, socket:getSocketId() }
+            ],
+            tooltip: ''
+        },
     } as const;
 };

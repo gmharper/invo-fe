@@ -1,9 +1,9 @@
-import { useNodesStore } from "./nodesStore";
-import { useLinksStore } from "./nodeLinksStore";
-import { useDomStore } from "./domStore";
-import type { Socket } from "@/classes/ClassNode";
-import { useWorkflowsStore } from "./workflowsStore";
-import { useCanvasStore } from "./canvasStore";
+import { useNodesStore } from "./stores/nodesStore";
+import { useLinksStore } from "./stores/nodeLinksStore";
+import { useDomStore } from "./stores/domStore";
+import type { Socket } from "@/schema/workflow/nodeSchema";
+import { useWorkflowsStore } from "./stores/workflowsStore";
+import { useCanvasStore } from "./stores/canvasStore";
 
 const { addNode, deleteNode } = useWorkflowsStore.getState();
 

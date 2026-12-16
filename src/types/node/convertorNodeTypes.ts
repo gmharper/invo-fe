@@ -5,7 +5,9 @@ export type ConvertorNodeTypes = {
     'convertorRange': NodeTemplate,
     'convertorToRad': NodeTemplate,
     'convertorToDeg': NodeTemplate,
-    'convertorMapRange': NodeTemplate
+    'convertorMapRange': NodeTemplate,
+    'convertorToString': NodeTemplate,
+    'convertorParseJson': NodeTemplate
 };
 
 export function convertorNodeTypes():ConvertorNodeTypes {
@@ -69,6 +71,30 @@ export function convertorNodeTypes():ConvertorNodeTypes {
             inputs: [],
             outputs: [
                 { type:'number', value: null, connections: new Set(), evaluate: null, socket: crypto.randomUUID() }
+            ],
+            tooltip: ''
+        },
+        'convertorToString': {
+            defaultName: 'To String',
+            operation: 'convertor',
+            nodeType: 'convertorToString',
+            inputs: [
+                { type:'any', value:null, inputNode:null, inputIdx:null, inputLink:null, socket:getSocketId() }
+            ],
+            outputs: [
+                { type:'string', value:"", connections: new Set(), evaluate:null, socket:getSocketId() }
+            ],
+            tooltip: ''
+        },
+        'convertorParseJson': {
+            defaultName: 'Parse Json',
+            operation: 'convertor',
+            nodeType: 'convertorParseJson',
+            inputs: [
+                { type:'string', value:null, inputNode:null, inputLink:null, socket:getSocketId() }
+            ],
+            outputs: [
+                { type:'object', value:null, connections: new Set(), evaluate:null, socket:getSocketId() }
             ],
             tooltip: ''
         }

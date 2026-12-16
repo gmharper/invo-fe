@@ -1,7 +1,8 @@
 import { 
     useDomStore, useUIStore, useUserStore, 
-    useInventoriesStore, useItemStore,
-    useNodesStore, useLinksStore
+    useInventoriesStore, useItemsStore,
+    useNodesStore, useLinksStore,
+    useItemsJsonStore, useTablesStore
 } from '.';
 
 async function resetAll() {
@@ -12,6 +13,9 @@ async function resetAll() {
   useItemsStore.getState().reset();
   useNodesStore.getState().reset();
   useLinksStore.getState().reset();
+  useItemsJsonStore.getState().reset();
+  useTablesStore.getState().reset();
+
   localStorage.clear();
 
   indexedDB.deleteDatabase("invo");

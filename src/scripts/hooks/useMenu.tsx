@@ -5,10 +5,12 @@ import { flip } from '@floating-ui/dom';
 import {
     useFloating,
     useClick,
+    useHover,
     useDismiss,
     useInteractions,
     autoUpdate,
-    offset
+    offset,
+    safePolygon
 } from '@floating-ui/react';
 
 type Placement =
@@ -27,8 +29,9 @@ type Placement =
 
 
 function useMenu(
-    placement:Placement,
-    Offset:number=2
+    placement:Placement='bottom',
+    Offset:number=2,
+    trigger:string='click'
 ):any {
     const open = useRef(false)
 
@@ -42,27 +45,30 @@ function useMenu(
     const floating = useFloating({
         open: open.current,
         onOpenChange:closeMenu,
-        placement:placement,
+        placement:placement ?? 'bottom',
         whileElementsMounted: autoUpdate,
         middleware: [
             flip(),
-            offset(Offset)
+            offset(Offset ?? 2)
         ]
     });
     
     const { context, refs, update } = floating
     
-    const openMenu = useCallback((el?:Element | null) => {
-        open.current = true
+    const openMenu = (el?:Element | null) => {
+        open.current = true;
         if (!refs.floating.current) return;
-        if (el) refs.setReference(el);
+
+        requestAnimationFrame(() => {
+            if (el) refs.setReference(el);
+        });
         
         refs.floating.current.style.visibility = 'visible'
         
         requestAnimationFrame(() => {
-            update()
+            update();
         });
-    }, [refs, update]);
+    };
 
     const openClose = ():void => {
         if (!refs.floating.current) return;
@@ -79,13 +85,21 @@ function useMenu(
         })
     };
 
-    const click = useClick(context);
+    const click = useClick(context, {
+        enabled: trigger==='click' || trigger==='both'
+    });
+
+    const hover = useHover(context, {
+        enabled: trigger==='hover' || trigger==='both',
+        handleClose: safePolygon()
+    });
+
     const dismiss = useDismiss(context, {
         outsidePressEvent: 'pointerdown',
         outsidePress: true,
     });
 
-    const interactions = useInteractions([click, dismiss]);
+    const interactions = useInteractions([click, hover, dismiss]);
 
     return {
         open, openMenu, closeMenu, openClose,

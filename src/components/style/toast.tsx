@@ -34,9 +34,9 @@ function SingleLineToast({ content, setContent, color='darker ' }:{
     )
 };
 
-function BlockToast({ open, setOpen, position='center', children=<></> }:{
+function BlockToast({ open, onClose, position='center', children=<></> }:{
     open:boolean,
-    setOpen:Dispatch<SetStateAction<boolean>>,
+    onClose:() => void,
     position?:'left'|'center'|'right',
     children?:React.JSX.Element
 }) {
@@ -49,10 +49,10 @@ function BlockToast({ open, setOpen, position='center', children=<></> }:{
             anchorOrigin={{ vertical: 'bottom', horizontal: position }}
             slots={{ transition: Fade }}
             open={open ?? false}
-            onClose={() => { setOpen(false)}}
+            onClose={() => { onClose(); }}
             autoHideDuration={null}
         >
-            <div className={'darker flex rounded-md ring-1 ring-zinc-900 p-2 items-center justify-center '} >
+            <div className={'panel2 flex rounded-md ring-1 ring-zinc-900 p-2 items-center justify-center '} >
                 { children }
             </div>
         </Snackbar>

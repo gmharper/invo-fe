@@ -1,8 +1,13 @@
 interface Command {
-  type:'ui'|'inventories'|'items'|'canvas'|'workflows'|'nodes'|'sockets'|'links',
-  cmd:'create'|'set'|'delete',
+  type:'ui'|'user'|
+    'dashboard'|'dashboard_panels'|'dashboard_tabs'|
+    'inventories'|'items'|'machines'|
+    'canvas'|'workflows'|'nodes'|'sockets'|'links'|
+    'itemData'|'tables',
+  cmd:'set'|'POST'|'PATCH'|'DELETE',
+  payload:any|null,
   timestamp:number
-}
+};
 
 export const commandQueue: Map<string, Command> = new Map();
 

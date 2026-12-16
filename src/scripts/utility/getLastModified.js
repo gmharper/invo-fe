@@ -9,7 +9,7 @@ function getLastModified(history) {
     let modifiedString = new Date(history[lastIndex].date).toLocaleDateString()
     let authorString = history[lastIndex].hasOwnProperty('modifier') ? ' by ' +history[lastIndex].modifier : ''
     
-    return 'Last Modified at ' +modifiedString +authorString
+    return 'Last modified at ' +modifiedString +authorString;
 }
 
-export default getLastModified
+export default getLastModified;

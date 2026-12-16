@@ -1,10 +1,12 @@
+import { navbarButton } from ".";
+
 function ProfileButton({ }:{
 
 }) {
     return (
-        <button className='w-32 h-8 bg-white rounded-md'>
+        <div className={navbarButton}>
             <p className='text-black'>{ '' }</p>
-        </button>
+        </div>
     )
 }
 

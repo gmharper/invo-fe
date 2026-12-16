@@ -1,49 +1,63 @@
-import { getDB, type GraphDB } from "./indexedDB"
+import { getDB, type InvoDB } from "./indexedDB";
 
-export async function dbGet<K extends keyof GraphDB>(
+export async function dbGet<K extends keyof InvoDB>(
   store: K,
-  key: GraphDB[K]["key"]
-): Promise<GraphDB[K]["value"] | undefined> {
-  const db = await getDB()
-  return db.get(store, key)
+  key: InvoDB[K]["key"]
+): Promise<InvoDB[K]["value"] | void | undefined> {
+  const db = await getDB();
+  if (!db) return
+
+  return db.get(store, key);
 };
 
-export async function dbGetAll<K extends keyof GraphDB>(
+export async function dbGetAll<K extends keyof InvoDB>(
   store: K
-): Promise<GraphDB[K]["value"][]> {
-  const db = await getDB()
-  return db.getAll(store)
+): Promise<InvoDB[K]["value"][] | void> {
+  const db = await getDB();
+  if (!db) return
+
+  return db.getAll(store);
 };
 
-export async function dbPut<K extends keyof GraphDB>(
+export async function dbPut<K extends keyof InvoDB>(
   store: K,
-  value: GraphDB[K]["value"]
+  value: InvoDB[K]["value"]
 ): Promise<void> {
-  const db = await getDB()
-  await db.put(store, value)
+  const db = await getDB();
+  if (!db) return;
+
+  await db.put(store, value);
 };
 
-export async function dbDelete<K extends keyof GraphDB>(
+export async function dbDelete<K extends keyof InvoDB>(
   store: K,
-  key: GraphDB[K]["key"]
+  key: InvoDB[K]["key"]
 ): Promise<void> {
-  const db = await getDB()
-  await db.delete(store, key)
+  const db = await getDB();
+  if (!db) return
+
+  await db.delete(store, key);
 };
 
-export async function dbClear<K extends keyof GraphDB>(store: K): Promise<void> {
-  const db = await getDB()
-  await db.clear(store)
+export async function dbClear<K extends keyof InvoDB>(
+  store: K
+): Promise<void> {
+  const db = await getDB();
+  if (!db) return
+
+  await db.clear(store);
 };
 
 export async function dbGetByIndex<
-  K extends keyof GraphDB,
-  I extends keyof GraphDB[K]["indexes"]
+  K extends keyof InvoDB,
+  I extends keyof InvoDB[K]["indexes"]
 >(
   store: K,
   index: I,
-  query: GraphDB[K]["indexes"][I]
-): Promise<GraphDB[K]["value"][]> {
+  query: InvoDB[K]["indexes"][I]
+): Promise<InvoDB[K]["value"][] | void> {
   const db = await getDB()
+  if (!db) return
+
   return db.getAllFromIndex(store, index as string, query)
 };

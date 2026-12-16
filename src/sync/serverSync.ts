@@ -14,7 +14,7 @@ export function startServerSync() {
         body: JSON.stringify(batch)
       });
 
-      commandQueue.clear()
+      commandQueue.clear();
     } catch (err) {
 
     };

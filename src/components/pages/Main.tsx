@@ -1,13 +1,12 @@
-import MainPanel from "../main/MainPanel"
+// COMPONENTS
 
-function Main ({ }:{
+function PageMain({ }:{
 
 }):React.JSX.Element {
     return (
         <div className='w-screen h-screen justify-start overflow-hidden'>
-            <MainPanel />
         </div>
     )
-}
+};
 
-export default Main
+export default PageMain;

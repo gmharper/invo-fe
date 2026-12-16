@@ -70,3 +70,17 @@
 // links should persist after reload
 
 // clicking on an input does nothing unless it has a link then it selects the link
+
+
+
+
+// TABLES
+// be able to move entire rows and columns around
+// select box
+// input fields
+// delete cell contents
+// formatting
+// creating new rows and columns
+// cut, copy and paste
+// size
+// fonts

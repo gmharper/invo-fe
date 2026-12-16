@@ -1,0 +1,71 @@
+@import "../index.css";
+
+/* Outer container */
+.sceditor-container {
+    background: transparent !important;
+    border: 1px solid rgba(255,255,255,0.12) !important; /* MUI divider */
+    color: var(--text) !important;
+    font-family: "Inter", sans-serif !important;
+    box-shadow: none !important;
+    background-image: none !important;
+    padding: 0px !important;
+    line-height: 1rem !important;
+    height: 100%;
+}
+
+/* Toolbar */
+.sceditor-toolbar {
+    background: var(--panel2) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.12) !important;
+}
+
+/* Toolbar button groups */
+.sceditor-group {
+    background: var(--panel2) !important;
+}
+
+/* Buttons */
+.sceditor-button {
+    background: transparent !important;
+    color: var(--text) !important;
+};
+
+.sceditor-button div {
+    box-shadow: none !important;
+    background-image: none !important;
+    fill: #fff !important;
+    color: var(--text);
+};
+
+/* Color the SVG icons */
+.sceditor-container .sceditor-button svg {
+    color: #fff;
+    fill: #fff !important;        /* MUI text primary */
+    width: 100% !important;
+    height: 100% !important;
+};
+
+/* Color the path inside the SVG */
+.sceditor-container .sceditor-button svg path {
+    color: #fff;
+    fill: #fff !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.sceditor-container .sceditor-button div:before {
+  color: var(--text); /* Material icons use :before */
+}
+
+.sceditor-button:hover {
+  background: rgba(255,255,255,0.08) !important;
+  box-shadow: none !important;
+  background-image: none !important;
+};
+
+/* Dropdowns */
+.sceditor-dropdown {
+  background: #1E1E1E;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.12);
+};

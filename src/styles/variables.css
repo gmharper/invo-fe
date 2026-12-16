@@ -1,0 +1,35 @@
+.theme-light {
+    --bar: #6989b3;
+    --body: #ffffff;
+    --panel: #ffffff;
+    --panel2: #ffffff;
+    --accent: #2b00e9;
+    --list1: #a7a7a7;
+    --list2: #bdbdbd;
+    --text: #000000;
+    --text_alt: #ffffff;
+    --icon: #000000;
+    --icon_alt: #ffffff;
+    --hint: #252525;
+    --hovered: #555555;
+    --selected: #5959bd;
+    --outline: #a2a2a2;
+};
+
+.theme-dark {
+    --bar: #000000;
+    --body: #0d0d0d;
+    --panel: #0a0a0a;
+    --panel2: #0d0d0d;
+    --accent: #5000c7;
+    --list1: #111111;
+    --list2: #0e0e0e;
+    --text: #ffffff;
+    --text_alt: #000000;
+    --icon: #ffffff;
+    --icon_alt: #000000;
+    --hint: #252525;
+    --hovered: #555555;
+    --selected: #5959bd;
+    --outline: #1e1e1e;
+};
