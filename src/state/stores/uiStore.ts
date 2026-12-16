@@ -1,4 +1,4 @@
-import z, { string } from 'zod';
+import z from 'zod';
 import { create } from 'zustand';
 
 import { uiUpdated, uiUpdatedDebounced } from "../signals";
@@ -460,7 +460,7 @@ export type StoredUI = z.infer<typeof StoredUISchema>;
 
 type UIState = StoredUI & {
     setPanel: (key:string, value:any) => void,
-    togglePanel: (key:string) => void,
+    togglePanel: (key:keyof StoredUI) => void,
 
     setTheme: (theme:any) => void,
     setProperty: (key:string, value:any) => void,

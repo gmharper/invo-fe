@@ -11,7 +11,6 @@ import { type StoredTable, formatTable } from "@/schema/table/tableSchema";
 const ItemTable = memo(function ItemTable({ _id }:{ _id:string|null }) {
     const [table, setTable] = useState<StoredTable|null>(null);
     const tableJson = tableCellsToJson(table);
-    console.log(tableJson);
 
     useEffect(() => {
         async function get() {
@@ -23,7 +22,6 @@ const ItemTable = memo(function ItemTable({ _id }:{ _id:string|null }) {
         get()
             .then((table) => {
                 const formattedTable = formatTable(table)
-                console.log(formattedTable);
                 setTable(formattedTable);
             })
     }, [_id]);

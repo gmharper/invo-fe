@@ -29,7 +29,6 @@ const InsightsPanelEntries = memo(function InsightsPanelEntries({ _id, data }:{
             await getItemData(_id)
                 .then((response:any) => {
                     setItemData(response.data.itemData);
-                    console.log(response)
                 })
         };
 

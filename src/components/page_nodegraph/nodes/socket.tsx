@@ -1,11 +1,10 @@
-import { memo, useCallback, useContext, useEffect, useRef, useState, type ComponentType, type Dispatch, type RefObject, type SetStateAction } from "react";
+import { memo, useCallback, useContext, useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { useLinksStore, type LinkingOutcome, type StoredLink } from '@/state/stores/nodeLinksStore'
 import { Z } from "@/tools";
 
 import { BlockToast, SingleLineToast } from "@/components/style/toast";
 import { FloatingPortal } from "@floating-ui/react";
 
-import { pStyling } from "./style";
 import { useNodesStore, type StoredSocket } from "@/state";
 import { CanvasContext } from "../nodegraphMain";
 import { useDomStore } from "@/state/stores/domStore";
@@ -83,8 +82,6 @@ const Socket = memo(function Socket({ nodeId, idx, socketId, inputType=null, soc
     const onSocketPointerDown = useCallback((e:any) => {
         if (inputType===0) {    // if input
             if (inputLink) {
-                console.log('This input socket already has a link', socket?.inputLink)
-
                 const link:StoredLink|undefined = useLinksStore.getState().links?.get(inputLink);
                 deleteLink(inputLink);
 
@@ -207,7 +204,7 @@ const Socket = memo(function Socket({ nodeId, idx, socketId, inputType=null, soc
 function SocketToast({ open, setOpen, socket, hasInput }:{
     open:boolean,
     setOpen:Dispatch<SetStateAction<boolean>>,
-    socket:StoredSocket,
+    socket:StoredSocket|null,
     hasInput?:boolean
 }):React.JSX.Element {
     let rowStyle = 'flex flex-row ';
@@ -215,7 +212,7 @@ function SocketToast({ open, setOpen, socket, hasInput }:{
 
     return (
         <FloatingPortal>
-            <BlockToast open={open} setOpen={setOpen} position={'right'}>
+            <BlockToast open={open} onClose={() => setOpen(false)}position={'right'}>
                 <div className='w-40'>
                     <div className={rowStyle}>
                         <p className={pStyle +'flex min-w-16 w-16'}>Socket id</p>

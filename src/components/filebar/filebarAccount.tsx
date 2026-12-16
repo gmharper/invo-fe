@@ -32,7 +32,6 @@ const FilebarAccount = memo(function FilebarAccount({ destination }:{ destinatio
     };
 
     const navigate = useNavigate();
-    console.log(destination)
 
     return (
         <div className='bar flex flex-col w-full h-full border-r-1 border-zinc-900'>

@@ -48,7 +48,7 @@ function NodegraphCanvas():React.JSX.Element {
                     e.stopPropagation();
                     
                     const ref = document.getElementById('mouse_reference');
-                    if (!ref) return console.log('no ref!');
+                    if (!ref) return;
 
                     ref.style.top = `${e.clientY}px`
                     ref.style.left = `${e.clientX}px`

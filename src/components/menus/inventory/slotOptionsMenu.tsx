@@ -103,8 +103,6 @@ const SlotOptionsMenu = memo(function SlotOptionsMenu({ menu }:{ menu:any }) {
                 const { id, idx } = slotOptionsMenu.props;
                 if (!id || idx===undefined || isNaN(idx)) return;
 
-                console.log(id, idx);
-
                 deleteSlot(id, idx);
             } 
         }

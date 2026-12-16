@@ -1,4 +1,4 @@
-import { DocumentIcon, CodeBracketSquareIcon, PencilSquareIcon, PhotoIcon, TableCellsIcon, TicketIcon, VariableIcon, TagIcon } from "@heroicons/react/24/outline";
+import { CodeBracketSquareIcon, PencilSquareIcon, PhotoIcon, TableCellsIcon, TicketIcon, VariableIcon, TagIcon } from "@heroicons/react/24/outline";
 import { Api, DataObject } from '@mui/icons-material';
 
 export function getIconComponent(type:string='any', styling:string=''):React.JSX.Element {

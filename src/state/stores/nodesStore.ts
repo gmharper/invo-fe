@@ -479,7 +479,8 @@ export const useNodesStore = create<NodesState>() (
                     setForNode.delete(dep);
                     deps.set(id, setForNode);
 
-                    const node:StoredNode = s.nodes.get(id);
+                    const node = s.nodes.get(id);
+                    if (!node) return s;
                     node.deps = new Set(node.deps);
                     node.deps.delete(dep);
 
@@ -490,7 +491,6 @@ export const useNodesStore = create<NodesState>() (
     
             onLinkMade: (link:StoredLink) =>
                 set(s => {
-                    console.log(link)
                     const next = new Map(s.nodes);
                     const newSockets = new Map(s.sockets);
                     const n = s.nodes;

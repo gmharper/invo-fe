@@ -9,7 +9,7 @@ import { type StoredInsight } from "@/state";
 import { type StoredWorkflow } from "@/schema/workflow/workflowSchema";
 import { type StoredNode, type StoredSocket } from "@/schema/workflow/nodeSchema";
 import { type StoredLink } from "@/state/stores/nodeLinksStore";
-import { type ItemData } from "@/state/stores/itemsJsonStore";
+import { type ItemJson } from "@/state/stores/itemsJsonStore";
 import { type StoredTable } from "@/schema/table/tableSchema";
 
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
@@ -231,7 +231,7 @@ export function getDB() {
                 }
 
                 if (!db.objectStoreNames.contains("users")) {
-                    const store = db.createObjectStore("users", { keyPath: "_id" });
+                    db.createObjectStore("users", { keyPath: "_id" });
                 }
 
                 if (!db.objectStoreNames.contains("user")) {
@@ -257,11 +257,11 @@ export function getDB() {
                 }
 
                 if (!db.objectStoreNames.contains("dashboard_tabs")) {
-                    const store = db.createObjectStore("dashboard_tabs", { keyPath: "_id" });
+                    db.createObjectStore("dashboard_tabs", { keyPath: "_id" });
                 }
 
                 if (!db.objectStoreNames.contains("dashboard_panels")) {
-                    const store = db.createObjectStore("dashboard_panels", { keyPath: "_id" });
+                    db.createObjectStore("dashboard_panels", { keyPath: "_id" });
                 }
 
                 if (!db.objectStoreNames.contains("inventories")) {
@@ -270,7 +270,7 @@ export function getDB() {
                 }
 
                 if (!db.objectStoreNames.contains("slots")) {
-                    const store = db.createObjectStore("slots", { keyPath: "_id" });
+                    db.createObjectStore("slots", { keyPath: "_id" });
                     //store.createIndex("by-owner", "ownerId");
                 }
 
@@ -280,11 +280,11 @@ export function getDB() {
                 }
 
                 if (!db.objectStoreNames.contains("machines")) {
-                    const store = db.createObjectStore("machines", { keyPath: "_id" });
+                    db.createObjectStore("machines", { keyPath: "_id" });
                 }
 
                 if (!db.objectStoreNames.contains("insights")) {
-                    const store = db.createObjectStore("insights", { keyPath: "_id" });
+                    db.createObjectStore("insights", { keyPath: "_id" });
                 }
 
                 if (!db.objectStoreNames.contains("canvas")) {
@@ -460,7 +460,7 @@ export async function populateIndexedDB(data:any) {
         if (link) links.put(link);
     });
 
-    if (itemsData) data.itemsData.forEach(([id, itemData]:[id:string, itemData:ItemData]) => {
+    if (itemsData) data.itemsData.forEach(([id, itemData]:[id:string, itemData:ItemJson]) => {
         if (itemData) itemsData.put(itemData);
     });
 
@@ -469,8 +469,6 @@ export async function populateIndexedDB(data:any) {
     });
 
     if (sockets) data.sockets.forEach((socket:StoredSocket) => { if (socket) sockets.put(socket) });
-
-    console.log('db populated!');
 
     await tx.done;
 };

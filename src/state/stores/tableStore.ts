@@ -1,8 +1,7 @@
 import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
-import { z } from 'zod';
 
-import { StoredTableSchema, type StoredTable, type Column, type Cell, defaultColumns, defaultCell } from '@/schema/table/tableSchema';
+import { StoredTableSchema, type StoredTable, type Column, type Cell, defaultCell } from '@/schema/table/tableSchema';
 export { StoredTableSchema, type StoredTable };
 
 type TablesState = {
@@ -162,7 +161,6 @@ export const useTablesStore = create<TablesState>() (
                     const Cell = table.cells[rowIdx][colIdx];
                     if (!Cell) return s;
 
-                    console.log(table.cells[rowIdx][colIdx], cell)
                     table.cells[rowIdx][colIdx] = { ...Cell, ...cell };
 
                     next.set(id, table);
@@ -194,9 +192,9 @@ export const useTablesStore = create<TablesState>() (
                     const table = { ...next.get(id) };
                     if (!table || !table.cells || !table.entries) return s;
 
-                    const cells = table.cells.sort((cells:Array<Cell>) => {
-
-                    });
+                    // const cells = table.cells.sort((cells:Array<Cell>) => {
+                    //     return cells
+                    // });
                     const entries = table.entries
 
                     return { tables:next };
@@ -300,6 +298,8 @@ export const useTablesStore = create<TablesState>() (
                     const CellFrom = { ...table.cells[from[0]][from[1]] };
                     const CellTo = { ...table.cells[to[0]][to[1]] };
                     if (!CellFrom || !CellTo) return s;
+
+                    if (type==="swap") {}
 
                     table.cells[from[0]][from[1]] = CellTo;
                     table.cells[to[0]][to[1]] = CellFrom;

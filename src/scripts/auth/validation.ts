@@ -15,8 +15,7 @@ export async function checkUserExists(input:string) {
 export async function authenticate(input:string, password:string) {
     return axios.post(root +`/auth/login`, { input, password })
         .then((response) => {
-            console.log(response.data)
-            return response.data
+            return response.data;
         })
         .catch((err) => {
 

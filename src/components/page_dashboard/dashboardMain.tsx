@@ -70,7 +70,6 @@ function CanvasProvider({ children }:{ children:Array<React.JSX.Element> }) {
         if (!e || !type || !selectedTab) return;
 
         const { zoom } = useDashboardStore.getState();
-        console.log("Adding Panel to Canvas");
 
         const position:pos|null = getRelativeMousePosition(e, canvasRef.current, zoomRef.current);
         if (selectedTab===null || selectedTab===undefined || !position) return;

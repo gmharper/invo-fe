@@ -11,9 +11,8 @@ export async function getDashboardTabs(queries, setError, setLoading) {
             return response;
         })
         .catch((err) => { 
-            console.log(err)
+
         if (setError) {
-            console.log(err)
             setError(err)
         }
         })

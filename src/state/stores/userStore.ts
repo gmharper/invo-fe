@@ -1,9 +1,8 @@
 import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
 
-import { defaultFavourites, StoredUserSchema, DashboardTabSchema, type StoredUser, defaultUser } from "@/schema/user/userSchema";
+import { defaultFavourites, type UserFavourites, StoredUserSchema, type StoredUser, defaultUser } from "@/schema/user/userSchema";
 import { userUpdated } from "../signals";
-import { generateId } from "@/schema/generateId";
 export { StoredUserSchema, type StoredUser }
 
 type UserState = StoredUser & {
@@ -14,7 +13,7 @@ type UserState = StoredUser & {
     addDashboardTab: (id:string) => void,
     deleteDashboardTab: (id:string) => void,
 
-    setFavourites: (type:string, value:string) => void,
+    setFavourites: (type:keyof UserFavourites, value:any) => void,
 
     hydrateFromData: (data:any) => void,
     reset: () => void
@@ -37,32 +36,12 @@ export const useUserStore = create<UserState>() (
 
             addDashboardTab: (id) => {
                 set(s => {
-                    if (!id || !s.dashboardTabs) return;
+                    if (!id || !s.dashboardTabs) return s;
                     const next = new Set(s.dashboardTabs);
 
                     next.add(id);
 
-                    return { dashboardTabs:next };
-                })
-            },
-
-            addBlankDashboardTab: () => {
-                set(s => {
-                    if (!s.dashboardTabs) return s;
-                    const next = [...s.dashboardTabs];
-
-                    const _id:string = generateId();
-    
-                    const lastIndex = next.length;
-                    const newTab = {
-                        _id,
-                        name: `Tab ${lastIndex +1}`,
-                        panels: [],
-                        panelPositions: new Map(),
-                        pan: { x:0, y:0 },
-                        zoom: 1.0
-                    }
-                    next.push(newTab);
+                    //userUpdated.emit()
 
                     return { dashboardTabs:next };
                 })
@@ -109,6 +88,12 @@ export const useUserStore = create<UserState>() (
                     };
                 })
             },
+            getFilteredUsers: () => {
+                const user = { ...get() };
+
+                return user;
+            },
+
             reset: () => {
                 set(s => {
                     return { ...defaultUser, hydrated:false };

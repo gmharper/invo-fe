@@ -2,14 +2,14 @@ import { create } from 'zustand';
 import { z } from 'zod';
 
 import { generateId } from '@/schema/generateId';
-import { linkCreated, linkUpdated, linkUpdatedDebounced, linkDeleted, createField } from "../signals";
+import { linkCreated, linkDeleted, createField } from "../signals";
 
 const StoredLinkSchema = z.object({
     _id: z.string(),
     nodeFrom: z.string().nullable(),
     nodeTo: z.string().nullable(),
-    idxFrom: z.number().min(0),
-    idxTo: z.number().min(0),
+    idxFrom: z.number().min(0).nullable(),
+    idxTo: z.number().min(0).nullable(),
     socketFrom: z.string().nullable(),
     socketTo: z.string().nullable(),
     socketTypeFrom: z.string().nullable(),
@@ -20,7 +20,7 @@ export type StoredLink = z.infer<typeof StoredLinkSchema>;
 const LinkingOutcomeSchema = z.object({
     outcome: z.string(),
     reason: z.string().optional(),
-    id: z.string(),
+    id: z.string().optional(),
     nodeFrom: z.string().nullable().optional(),
     nodeTo: z.string().nullable().optional(),
     socketFrom: z.string().nullable().optional(),
@@ -86,7 +86,6 @@ export const useLinksStore = create<LinksState>() (
             set((s) => { 
                 if (!nodeId || idx===null || !socketId || inputType===null || !socketType) return s;
 
-                console.log(nodeId, idx, socketId, inputType, socketType)
                 return { 
                     linkProps: { 
                         ...s.linkProps, 
@@ -116,13 +115,12 @@ export const useLinksStore = create<LinksState>() (
             }),
 
         endLink: () => {
-            set((s) => {
-                return { 
+            return { 
                     linking: false, linkProps: { 
                     nodeFrom:null, idxFrom:null, socketFrom:null, inputTypeFrom:null, socketTypeFrom:null,
                     nodeTo: null, idxTo:null, socketTo:null, inputTypeTo:null, socketTypeTo:null 
-                }}
-            })
+                }
+            }
         },
 
         commitLink: () => {
@@ -164,6 +162,7 @@ export const useLinksStore = create<LinksState>() (
             // Need to create a new field
             if (socketTypeFrom==='blank') {
                 if (socketTypeTo==='blank') return { outcome:'fail', reason:"Can't link two blank sockets" };
+                if (newLink.idxFrom === null) return { outcome:'fail', reason:"No idxFrom" };
 
                 newLink.idxFrom = newLink.idxFrom + 1;
                 // instead of incrementing index we need to get the last index
@@ -175,6 +174,7 @@ export const useLinksStore = create<LinksState>() (
             // Need to create a new field
             if (socketTypeTo==='blank') {
                 if (socketTypeFrom==='blank') return { outcome:'fail', reason:"Can't link two blank sockets" };
+                if (newLink.idxTo===null) return { outcome:'fail', reason:"No idxTo" };
 
                 newLink.idxTo = newLink.idxTo + 1;
                 // instead of incrementing index we need to get the last index
@@ -210,14 +210,13 @@ export const useLinksStore = create<LinksState>() (
                 s.links.delete(id);
                 linkIds.delete(id)
 
-                console.log('link deleted');
                 if (link) linkDeleted.emit(id, {...link});
 
                 return { linkIds };
             }),
 
         hydrateFromData: (data:any) => 
-            set(s => {
+            {
                 return {
                     initialLoad: true,
                     links: new Map(data.links),
@@ -225,7 +224,7 @@ export const useLinksStore = create<LinksState>() (
 
                     hydrated: true
                 };
-            }),
+            },
 
         reset: () => {
             set(initialState);

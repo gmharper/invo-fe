@@ -9,7 +9,7 @@ import {
   getWorkflows,
   getItemsData,
   getTables
-} from "./scripts/api/get";
+} from "./scripts/api/get/";
 
 import { populateIndexedDBStore } from "./db/indexedDB";
 
@@ -67,8 +67,6 @@ export async function firstLoadBootstrap(
     const formattedItems = items.map((item:any) => {
       return formatItem(item);
     });
-  
-    console.log(formattedItems)
   
     await populateIndexedDBStore("items", formattedItems);
     hydrateItemsStore(formattedItems);

@@ -112,8 +112,6 @@ export const useDashboardTabsStore = create<TabsState>() (
 
                 next.set(tabId, newTab);
 
-                console.log("panel deleted!")
-
                 // emit signal
 
                 return { tabs:next };

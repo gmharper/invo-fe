@@ -1,5 +1,4 @@
 // IMPORTS
-
 import { createContext, useEffect, useState, type Dispatch, type SetStateAction, useMemo } from 'react';
 import { StateProvider, ThemeProvider } from './providers';
 
@@ -37,8 +36,8 @@ export const AppContext = createContext<AppContext>({} as AppContext);
 // STATE
 import { useUIStore, useMenusStore, useUserStore } from './state';
 
-const { setProperty, setTheme } = useUIStore.getState();
-const { openMenu, closeAll } = useMenusStore.getState();
+const { setProperty } = useUIStore.getState();
+const { closeAll } = useMenusStore.getState();
 
 import '@/state/actions';
 
@@ -51,7 +50,7 @@ import {
   persistItemData, persistTables
 } from "./db";
 // THIS NEEDS TO BE INVOKED IN ORDER TO MAKE CALLS TO SERVER
-import { startServerSync } from "./sync/serverSync";
+//import { startServerSync } from "./sync/serverSync";
 
 import { hydrateStores } from "./state/hydrate/hydrateAllStores";
 import { checkPreloaded, setPreloaded } from "./state/hydrate/preload";
@@ -83,7 +82,6 @@ function App() {
   const [status, setStatus] = useState<{ state:string, msg:string }|null>(null);
 
   const theme = useUIStore(s => s.theme);
-  const holdingSlot = useUIStore<{ _id:string, idx:number }|null|undefined>(s => s.holdingSlot);
 
   const url = useLocation();
   const destination = getPathName(url);
@@ -136,11 +134,7 @@ function App() {
     };
 
     run();
-  }, [])
-
-  // useEffect(() => {
-
-  // }, [url]);
+  }, []);
 
   // UNHANDLED GLOBAL INPUTS
   useEffect(() => {

@@ -22,7 +22,7 @@ type ItemsState = {
     addItem: (id:string, item:StoredItem|null) => void,
     deleteItem: (id:string) => void,
     setItem: (id:string|null, item:any) => void,
-    setItemProp: (id:string|null, key:string, value:any) => void,
+    setItemProp: (id:string|null, key:keyof StoredItem, value:any) => void,
 
     setItemData: (id:string|null, dataId:string, data:{ name:string, type:string, path:string|null }) => void,
 

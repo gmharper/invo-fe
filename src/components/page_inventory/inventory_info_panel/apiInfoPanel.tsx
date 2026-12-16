@@ -48,7 +48,6 @@ function ApiInfoPanel({ inventory, setEndpoints }:Props):React.JSX.Element {
         return (
             <button className='bg-white px-2 text-black text-sm'
                 onClick={() => { 
-                    console.log(endpoints)
                     const endpointsArray = Object.keys(endpoints).map((key) => {
                         endpoints[key].index
                     })

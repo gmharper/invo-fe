@@ -42,7 +42,6 @@ export const useDashboardStore = create<DashboardState>() (
         setProperty: (key, value) =>
             set(s => {
                 if (!key || !s.hasOwnProperty(key)) return s;
-                console.log(key, value);
 
                 if (value !== null && (typeof(value)==='object')) {
                     if (Array.isArray(value)) return { [key]: [...value] }

@@ -1,4 +1,4 @@
-import { memo, useContext, useEffect, useState } from "react";
+import { memo, useContext, useEffect, useReducer, useState } from "react";
 import { useNavigate } from "react-router";
 
 // SCRIPTS
@@ -20,7 +20,16 @@ const PageLogin = memo(function PageLogin({}:{}) {
     const [showPassword, setShowPassword] = useState<boolean>(false);
     const [keepLoggedIn, setKeepLoggedIn] = useState<boolean>(false);
 
-    const [errors, setErrors] = useState({
+    const errorsReducer = (state:any, action:any) => {
+        const newState = { ...state };
+        for (const key in action) {
+            if (key in newState) newState[key] = action[key];
+        };
+
+        return newState;
+    };
+
+    const [errors, setErrors] = useReducer(errorsReducer, {
         nameError: null,
         passwordError: null,
         termsError: null,
@@ -28,6 +37,14 @@ const PageLogin = memo(function PageLogin({}:{}) {
     });
 
     const [filled, setFilled] = useState<boolean>(false);
+
+    const validateName = (input:string|null) => {
+        if (!input || input==="") setErrors({ nameError:"Name field must not be empty." });
+    };
+
+    const validatePassword = (input:string|null) => {
+        if (!input || input==="") setErrors({ passwordError:"Password field must not be empty." });
+    };
 
     const onSubmit = async () => {
         // validate username
@@ -41,7 +58,7 @@ const PageLogin = memo(function PageLogin({}:{}) {
 
         const userExists = await checkUserExists(usernameInput)
         if (!userExists) {
-            console.log("No user with that name exists!")
+
         }
 
         login(usernameInput, passwordInput, setIsLoggedIn, setLoggedInUsername, status, setStatus);
@@ -82,14 +99,19 @@ const PageLogin = memo(function PageLogin({}:{}) {
                                 type={'text'}
                                 placeholder={"enter username or email..."}
                                 value={usernameInput ?? ""}
-                                onChange={(e:any) => { setUsernameInput(e.target.value); }}
+                                onChange={(e:any) => { 
+                                    setUsernameInput(e.target.value); 
+                                    validateName(e.target.value);
+                                }}
                             />
 
                             <div className='flex w-32 cursor-pointer ring-1 rounded-md'
-                                onClick={async () => {
-                                    const userExists = await checkUserExists(usernameInput ?? "")
-
-                                    console.log(userExists)
+                                onClick={() => {
+                                    checkUserExists(usernameInput ?? "")
+                                        .then((response) => {
+                                            if (response) setErrors({ nameExists:true })
+                                            else setErrors({ nameExists:false });
+                                        })
                                 }}
                             >
                                 <p className='text-xs'>Does this user exist?</p>
@@ -104,7 +126,10 @@ const PageLogin = memo(function PageLogin({}:{}) {
                                 type={'password'}
                                 placeholder={"enter password..."}
                                 value={passwordInput ?? ""}
-                                onChange={(e:any) => { setPasswordInput(e.target.value); }}
+                                onChange={(e:any) => { 
+                                    setPasswordInput(e.target.value); 
+                                    validatePassword(e.target.value);
+                                }}
                             />
 
                             <input 
@@ -113,10 +138,11 @@ const PageLogin = memo(function PageLogin({}:{}) {
                                 onChange={() => { setShowPassword(!showPassword) }}
                             />
                             <div className='flex w-32 cursor-pointer ring-1 rounded-md items-center justify-center'
-                                onClick={(async () => {
-                                    const response = await authenticate(usernameInput ?? "", passwordInput ?? "");
+                                onClick={(() => {
+                                    authenticate(usernameInput ?? "", passwordInput ?? "")
+                                        .then(() => {
 
-                                    console.log(response)
+                                        })
                                 })}
                             >
                                 <p className='text-xs'>Validate user</p>
@@ -140,7 +166,6 @@ const PageLogin = memo(function PageLogin({}:{}) {
                         <div className='flex w-full h-10 items-center justify-center'>
                             <div className={'flex w-32 h-full ring-1 rounded-md ' +(filled? 'bg-green-500 cursor-pointer' : 'panel2 ')}
                                 style={{ opacity: filled? "100%" : "40%" }}
-                                disabled={!usernameInput || !passwordInput}
                                 onClick={() => {
                                     onSubmit();
                                 }}

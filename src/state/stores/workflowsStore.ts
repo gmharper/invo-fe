@@ -170,6 +170,7 @@ export const useWorkflowsStore = create<WorkflowsStore>() (
 
             onNodePositionUpdated: (workflowId, nodeId) =>
                 set(s => {
+                    if (!workflowId || !nodeId) return s;
 
                     return s;
                 }), 
@@ -194,11 +195,15 @@ export const useWorkflowsStore = create<WorkflowsStore>() (
 
             onLinkCreated: (workflowId, linkId) =>
                 set(s => {
+                    if (!workflowId || !linkId) return s;
+
                     return s;
                 }),
 
             onLinkDeleted: (workflowId, linkId) =>
                 set(s => {
+                    if (!workflowId || !linkId) return s;
+                    
                     return s;
                 }),
     

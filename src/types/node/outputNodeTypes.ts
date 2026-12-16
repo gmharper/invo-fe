@@ -1,5 +1,4 @@
-import { type NodeTemplate } from ".";
-import { getSocketId } from ".";
+import { type NodeTemplate, getSocketId } from ".";
 
 export type OutputNodeTypes = {
     'outputWorkflow': NodeTemplate,

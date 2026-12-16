@@ -33,8 +33,6 @@ function GridSlot({ inventoryId, itemId, idx, item, loading, error }:{
         };
     };
 
-    console.log(idx, item);
-
     return (
         <>
             <div className={'relative flex min-h-18 h-18 min-w-18 w-18 items-center justify-center rounded-md '}

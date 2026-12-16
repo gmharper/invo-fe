@@ -1,8 +1,8 @@
 import { useNodesStore } from "@/state";
 const { setNode } = useNodesStore.getState();
 
-import type { StoredNode, StoredSocket } from "@/state";
-import type { InputField, OutputField } from "@/schema/workflow/nodeSchema";
+import type { StoredNode } from "@/state";
+import type { InputField } from "@/schema/workflow/nodeSchema";
 
 import { getCompute } from "./compute";
 
@@ -47,13 +47,11 @@ export function evaluateNode(nodeId:string, outputIdx:number):any|Promise<any>|n
         
         // The output result
         result = getCompute(node, outputIdx);
-        console.log("Node is dirty, returning computed result.", node.name, result)
         node.outputs[outputIdx].value = result;
     }
 
     else { 
         result = node.outputs[outputIdx].value
-        console.log("Node is not dirty, returning output.", node.name, result)
     };
 
     setNode(nodeId, { ...node, dirty:false });

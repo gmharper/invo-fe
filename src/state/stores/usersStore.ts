@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { persist, subscribeWithSelector } from 'zustand/middleware';
+import { subscribeWithSelector } from 'zustand/middleware';
 
 import { type StoredUser } from '@/schema/user/userSchema';
 
@@ -54,7 +54,6 @@ export const useUsersStore = create<UsersState>() (
 
             setUser: (id, user) => {
                 set(s => {
-                    console.log(id, user)
                     if (!id || !user) return s;
                     
                     const next = new Map(s.users);
@@ -91,9 +90,8 @@ export const useUsersStore = create<UsersState>() (
 
                     const user = next.get(id);
                     if (!user) return s;
-                    console.log(user);
 
-                    const favourites:Record<string, Set<string>> = { ...user.favourites };
+                    const favourites:any = { ...user.favourites };
                     if (!favourites.hasOwnProperty(type)) return s;
 
                     if (favourites[type].has(value)) favourites[type].delete(value);

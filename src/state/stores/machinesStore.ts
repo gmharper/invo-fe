@@ -1,10 +1,9 @@
-import z from 'zod';
 import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
 
 import { StoredMachineSchema, type StoredMachine } from '@/schema/machine/machineSchema';
 export { StoredMachineSchema, type StoredMachine};
-import { machineCreated, machineUpdated, machineUpdatedDebounced, machineDeleted } from '../signals';
+import { machineCreated, machineUpdatedDebounced, machineDeleted } from '../signals';
 
 type MachinesState = {
     hydrated:boolean,
@@ -77,11 +76,13 @@ export const useMachinesStore = create<MachinesState>() (
 
                     next.set(id, { ...machine, ...value });
 
-                    machineUpdated.emit(id, value);
+                    machineUpdatedDebounced.emit(id, value);
 
                     return { machines:next };
                 })
             },
+
+            getMachines: () => { return get().machines },
 
             hydrateFromData: (data) => set({
                 machines: new Map(data.machines) ?? new Map(),

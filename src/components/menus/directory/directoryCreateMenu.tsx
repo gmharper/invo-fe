@@ -52,8 +52,7 @@ const DirectoryCreateMenu = memo(function DirectoryCreateMenu({ menu }:{ menu:an
                     text={`Create new ${directoryCreateMenu?.props?.type}`} 
                     onClick={(props:any) => { 
                         if (!type) return;
-                        console.log(type)
-
+                        
                         switch (type) {
                             case 'inventory':
                                 openMenu('createInventory', { open:true, el:null });

@@ -164,7 +164,8 @@ export const formatUser = (user:any) => {
     const formattedUser:StoredUser = { ...defaultUser };
 
     for (const key in user) {
-        if (key in formattedUser) {
+        const typedKey = key as keyof StoredUser;
+        if (formattedUser.hasOwnProperty(typedKey)) {
             switch (key) {
                 // transform Maps
                 case "openFiles":
@@ -176,10 +177,10 @@ export const formatUser = (user:any) => {
                     formattedUser[key] = new Set(user[key])
                     break;
                 default:
-                    formattedUser[key] = user[key]
+                    formattedUser[typedKey] = user[typedKey]
             }
         }
-    }
+    };
 
     return formattedUser;
 };

@@ -1,6 +1,6 @@
 import { 
     BookOpenIcon, CameraIcon, FilmIcon, MusicalNoteIcon,
-    CircleStackIcon, CodeBracketIcon, Squares2X2Icon, TableCellsIcon
+    CircleStackIcon, CodeBracketIcon, Squares2X2Icon
 } from "@heroicons/react/24/outline";
 
 export const getIconComponent = (type:string='any', styling:string='icon flex w-7 h-7 items-center'):React.JSX.Element => {
