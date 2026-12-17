@@ -4,13 +4,13 @@ import { memo, useEffect, useState } from "react";
 import { getInventories } from "../../../scripts/api/get/";
 
 // COMPONENTS
-import { BrowseCard, BrowseOptionsBar } from "@/components/page_browse";
+import { BrowseCard } from "@/components/page_browse";
 
 const PageBrowseInventories = memo(function PageBrowseInventories() {
     const [inventories, setInventories] = useState([]);
 
-    const [loading, setLoading] = useState<boolean>(false)
-    const [error, setError] = useState(null);
+    //const [loading, setLoading] = useState<boolean>(false)
+    //const [error, setError] = useState(null);
 
     // to_do: fetch each inventory individually instead of all at the same time
 

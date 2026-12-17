@@ -14,6 +14,7 @@ type UserState = StoredUser & {
     deleteDashboardTab: (id:string) => void,
 
     setFavourites: (type:keyof UserFavourites, value:any) => void,
+    getUser: () => StoredUser,
 
     hydrateFromData: (data:any) => void,
     reset: () => void
@@ -91,7 +92,7 @@ export const useUserStore = create<UserState>() (
                 };
             },
 
-            getFilteredUsers: () => {
+            getUser: () => {
                 const user = { ...get() };
 
                 return user;

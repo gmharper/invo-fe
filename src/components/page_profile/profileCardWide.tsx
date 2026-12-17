@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from "react";
+import { memo, useState } from "react";
 
 import { getIconComponent } from "@/types/directoryTypes";
 
@@ -9,9 +9,8 @@ import { NavLink, useNavigate, type To } from "react-router";
 import { Tooltip } from "react-tooltip";
 
 // STATE
-import { useMenusStore, useUsersStore } from "@/state";
+import { useMenusStore } from "@/state";
 import { GitHub, LinkedIn } from "@mui/icons-material";
-const { setUser } = useUsersStore.getState();
 const { toggleMenu } = useMenusStore.getState();
 
 const linkStyling = 'panel2 flex w-8 h-8 ring-1 rounded-full items-center justify-center overflow-hidden cursor-pointer';
@@ -25,18 +24,13 @@ const ProfileCardWide = memo(function ProfileCardWide({ userId, isLoggedInUser, 
     if (!userId) return <></>
 
     const navigate = useNavigate();
-    
-    const user:any|undefined = useUsersStore(s => s.users.get(userId));
 
-    const hydrated:boolean = useUsersStore(s => s.hydrated);
+    const [loading, _setLoading] = useState<boolean>(true);
+    
+    // to_do: fetch from api
+    const user:any|null|undefined = null;
 
     const iconString = (user && user.country)? `fi fi-${user.country.toLowerCase()}` : ''
-
-    useEffect(() => {
-        if (hydrated) {
-
-        };
-    }, [hydrated]);
 
     const LinkIcon = ({ nav, icon, tooltip=null }:{ nav:any, icon:React.JSX.Element|undefined, tooltip?:string|null }) => {
         if (!nav || !icon) return <></>;
@@ -54,6 +48,7 @@ const ProfileCardWide = memo(function ProfileCardWide({ userId, isLoggedInUser, 
     return (
         <div className='corner-frame flex min-w-200 w-200 min-h-50 h-50 p-3'
             style={{
+                // @ts-ignore
                 "--border": (user && user.color2) ?? '#434343',
             }}
             onClick={() => {
@@ -61,7 +56,7 @@ const ProfileCardWide = memo(function ProfileCardWide({ userId, isLoggedInUser, 
             }}
         >
             {
-                !hydrated?
+                !loading?
                 <div className='flex w-full h-full items-center justify-center'>
                     <CircularProgress />
                 </div>
@@ -75,6 +70,7 @@ const ProfileCardWide = memo(function ProfileCardWide({ userId, isLoggedInUser, 
                     { /* ICON */ }
                     <div className='flex min-w-42 w-42 h-42 ring-2 rounded-full overflow-hidden'
                         style={{
+                            // @ts-ignore
                             "--tw-ring-color": (user && user.color2) ?? '#434343'
                         }}
                     >
@@ -102,8 +98,8 @@ const ProfileCardWide = memo(function ProfileCardWide({ userId, isLoggedInUser, 
                             <input className='input flex text-sm px-2 w-4/6 h-8 ring-1 rounded-md'
                                 readOnly={!editMode}
                                 value={user?.name ?? ''}
-                                onChange={(e:any) => {
-                                    setUser(userId, { name: e.target.value });
+                                onChange={(_e:any) => {
+                                    
                                 }}
                             />
 
@@ -116,8 +112,8 @@ const ProfileCardWide = memo(function ProfileCardWide({ userId, isLoggedInUser, 
                             readOnly={!editMode}
                             value={user?.description ?? ''}
                             placeholder={editMode? "enter a brief description of yourself..." : ''}
-                            onChange={(e:any) => {
-                                setUser(userId, { description: e.target.value });
+                            onChange={(_e:any) => {
+                                
                             }}
                         />
 

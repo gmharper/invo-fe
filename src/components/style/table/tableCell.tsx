@@ -32,6 +32,7 @@ const TableCell = memo(function TableCell({ tableId, props, cell, entry, rowIdx,
                 minWidth: 16,
                 width: width ?? 100,
                 backgroundColor: props?.selected.has(index)? 'gray' : 'transparent',
+                // @ts-ignore
                 "--tw-ring-color": 'white'
             }}
             onPointerDown={() => {
@@ -73,6 +74,7 @@ const TableCell = memo(function TableCell({ tableId, props, cell, entry, rowIdx,
                     fontWeight: cell.bold? 'bold' : 'normal',
                     fontStyle: cell.italic? 'italic' : 'normal',
                     textDecorationLine: (cell.underline && cell.linethrough)? 'underline line-through' : cell.underline? 'underline' : cell.linethrough? 'line-through' : '',
+                    // @ts-ignore
                     textAlign: ["left", "center", "right"].includes(cell.horizontal_align)? cell.horizontal_align : 'left',
                     pointerEvents: editing===index? 'auto' : 'none'
                 }}

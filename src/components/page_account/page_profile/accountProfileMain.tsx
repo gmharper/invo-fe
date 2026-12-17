@@ -10,10 +10,9 @@ import { ArrowDropDown, GitHub, LinkedIn } from "@mui/icons-material";
 import { MinusCircleIcon } from "@heroicons/react/24/outline";
 
 // STATE
-import { useMenusStore, useUsersStore } from "@/state";
-import type { StoredUser } from "@/schema/user/userSchema";
+import { useMenusStore, useUserStore } from "@/state";
 const { toggleMenu } = useMenusStore.getState();
-const { setUser } = useUsersStore.getState();
+const { setProperty } = useUserStore.getState();
 
 const headingStyling = 'flex w-full justify-start px-2 select-none ';
 const inputStyling = 'input flex w-full h-full ring-1 rounded-md text-sm px-2 ';
@@ -33,16 +32,9 @@ const PageAccountProfile = memo(function PageAccountProfile() {
         'url':                  { name: 'External url', icon: <></> }
     };
 
-    const user:StoredUser|null|undefined = useUsersStore(s => { 
-        if (!loggedInUsername || !s.users.has(loggedInUsername)) return null;
-
-        const user = s.users.get(loggedInUsername);
-        if (!user) return null;
-
-        return user;
-    });
-
     if (!loggedInUsername) return <></>;
+
+    const user = useUserStore.getState().getUser();
 
     return (
         <div className='flex flex-col w-full h-full justify-start space-y-2'>
@@ -50,7 +42,7 @@ const PageAccountProfile = memo(function PageAccountProfile() {
             <input type='color' 
                 value={user?.color1 ?? ''}
                 onChange={(e:any) => {
-                    setUser(loggedInUsername, { color:e.target.value });
+                    setProperty('color1', e.target.value);
                 }}
             />
 
@@ -120,7 +112,7 @@ const PageAccountProfile = memo(function PageAccountProfile() {
                                 const newLinks = user.links;
                                 newLinks.splice(idx, 1);
 
-                                setUser(loggedInUsername, { links: newLinks });
+                                setProperty('links', newLinks);
                             }}
                         />
                     </div>

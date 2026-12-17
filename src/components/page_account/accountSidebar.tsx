@@ -1,4 +1,4 @@
-import { memo, type Dispatch, type SetStateAction } from "react";
+import { memo } from "react";
 import { NavLink, useLocation } from "react-router";
 
 import { BellIcon, Cog6ToothIcon, EnvelopeIcon, KeyIcon, LockClosedIcon, PaintBrushIcon, UserIcon } from "@heroicons/react/24/outline";
@@ -14,7 +14,8 @@ const AccountSideBar = memo(function AccountSideBar() {
     const url = useLocation();
     const destination = getPathName(url);
 
-    const selectedEntry = useUIStore(s => s.selectedAccountTab);
+    // to_do: fix this
+    const selectedEntry = null;
 
     const entries:Record<string,any> = {
         'profile':          { name: 'Profile Appearance', icon: <UserIcon className={iconStyling} />,

@@ -9,7 +9,7 @@ import type { StoredCanvas } from "@/state";
 
 // SERVER
 import { enqueueCommand } from "@/sync/commandQueue";
-import { useCanvasStore, useWorkflowsStore } from "@/state";
+import { useWorkflowsStore } from "@/state";
 
 // Debounced writer for high-frequency updates (dragging)
 export function createDebouncedWriter(delay: number) {

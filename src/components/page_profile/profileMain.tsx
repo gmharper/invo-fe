@@ -3,22 +3,14 @@ import { AppContext } from "@/App";
 
 // COMPONENTS
 import { ProfileCardWide, ProfileFeaturedCard } from ".";
-import { useUsersStore } from "@/state";
 import { Group, Panel } from "react-resizable-panels";
 
 const PageProfileMain = memo(function ProfileMain() {
     const { loggedInUsername } = useContext(AppContext);
 
-    const user:any|null|undefined = useUsersStore(s => {
-        if (!loggedInUsername || !s.users.has(loggedInUsername)) return null;
+    // to_do: fetch user from api
 
-        const User = s.users.get(loggedInUsername);
-        if (!User) return null;
-
-        return User;
-    });
-
-    if (!loggedInUsername || !user) return <></>;
+    if (!loggedInUsername) return <></>;
 
     return (
         <div className='flex w-full h-full ring-1 rounded-sm overflow-hidden mr-2'>

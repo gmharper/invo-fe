@@ -1,12 +1,11 @@
 import { memo, useEffect, useState } from "react";
 
 import BrowseCard from "./browseCard";
-import { useUIStore, useUsersStore, useInventoriesStore, useItemsStore, useWorkflowsStore } from "@/state";
+import { useUIStore, useInventoriesStore, useItemsStore, useWorkflowsStore } from "@/state";
 import { ArrowLeft, ArrowRight } from "@mui/icons-material";
 
 const { setProperty } = useUIStore.getState();
 
-const { getFilteredUsers } = useUsersStore.getState();
 const { getFilteredInventories } = useInventoriesStore.getState();
 const { getFilteredItems } = useItemsStore.getState();
 const { getFilteredWorkflows } = useWorkflowsStore.getState();
@@ -20,6 +19,8 @@ const BrowsePanel = memo(function BrowsePanel() {
     const [maxPage, setMaxPage] = useState<number>(1);
 
     const page = props?.page ?? 1;
+
+    // to_do: replace all with api fetches
 
     function filterAll() {
         let itemsToSort:Array<any> = [];
@@ -36,7 +37,7 @@ const BrowsePanel = memo(function BrowsePanel() {
 
         switch (props.type) {
             case 'users':
-                const filteredUsers = getFilteredUsers(searchInput);
+                const filteredUsers:Array<any> = []
                 itemsToSort = filteredUsers;
                 break;
             case 'inventories':

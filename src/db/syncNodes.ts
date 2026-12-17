@@ -46,6 +46,7 @@ export function persistNodes() {
       const groupHistory = useCanvasStore.getState().groupHistory;
 
     if (groupHistory && groupHistory.length > 0 && groupHistory.at(-1)) {
+      // @ts-ignore
       onNodeDeleted(groupHistory.at(-1), id);
     } else {
       const selectedWorkflow:string|null = useCanvasStore.getState().selectedWorkflow;

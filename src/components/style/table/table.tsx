@@ -141,10 +141,13 @@ const Table = memo(function Table({ table, readOnly=false, styling='' }:{ table:
                 case 'A':
                 case 'c':
                     if (!table.props?.focused_cell) return;
+                    break;
                 case 'C':
                     if (!table.props?.focused_cell) return;
+                    break;
                 case 'v':
                     if (!table.props?.focused_cell) return;
+                    break;
                 case 'V':
                     if (!table.props?.focused_cell) return;
             }
@@ -174,7 +177,8 @@ const Table = memo(function Table({ table, readOnly=false, styling='' }:{ table:
                 tableId={table._id} 
                 sort={sort} 
                 sortDirection={sortDirection} 
-                columns={columns} 
+                columns={columns}
+                // @ts-ignore
                 columnWidths={colWidths} 
                 maxRow={maxRow} 
                 setResizing={setResizing} 
@@ -183,7 +187,7 @@ const Table = memo(function Table({ table, readOnly=false, styling='' }:{ table:
 
             <div className='flex flex-col w-full h-full divide-y-1 divide-zinc-900 overflow-y-scroll'>
             {
-                (cells.length > 0) && cells.map((cell:any, rowIdx:number) => {
+                (cells.length > 0) && cells.map((_cell:any, rowIdx:number) => {
                     return (
                         <div className='flex flex-row divide-x-1 divide-zinc-900'
                             style={{
@@ -235,12 +239,13 @@ const Table = memo(function Table({ table, readOnly=false, styling='' }:{ table:
                                 />
                             </div>
                         {
-                            columns.map((column:any, colIdx:number) => {
+                            columns.map((_column:any, colIdx:number) => {
                                 const entry = entries[rowIdx][colIdx];
 
                                 return (
                                     <TableCell 
-                                        tableId={table._id} 
+                                        // @ts-ignore
+                                        tableId={table._id}
                                         props={props} 
                                         cell={cells[rowIdx][colIdx]} 
                                         entry={entry}

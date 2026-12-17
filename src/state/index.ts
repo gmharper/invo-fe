@@ -4,7 +4,7 @@ import { useMenusStore } from './stores/menusStore';
 import {
     useUIStore,
     type StoredUI, type Entry,
-    type Theme, type Dashboard, type SearchProps, type KeyBindings,
+    type Theme, type SearchProps, type KeyBindings,
     type PageBrowseProps, type PageInventoriesProps, type PageItemsProps, type PageWorkflowsProps,
 
     defaultTheme, defaultSearchProps, defaultKeyBindings, defaultSidebarPanel, defaultFilebarPanel,
@@ -14,7 +14,6 @@ import {
     defaultPageBrowseProps, 
 } from "./stores/uiStore";
 
-import { useUsersStore } from './stores/usersStore';
 import { useUserStore, type StoredUser } from './stores/userStore';
 import { useDashboardStore, type StoredDashboard } from './stores/dashboardStore';
 import { useDashboardTabsStore, type StoredDashboardTab } from './stores/dashboardTabsStore';
@@ -35,7 +34,6 @@ import { linkRegistry } from './linkRegistry';
 async function resetAll() {
     useDomStore.getState().reset();
     useMenusStore.getState().reset();
-    useUsersStore.getState().reset();
     useUserStore.getState().reset();
     useUIStore.getState().reset();
     useInventoriesStore.getState().reset();
@@ -59,7 +57,7 @@ export {
     useUIStore, 
     
     type StoredUI, type Entry,
-    type Theme, type Dashboard, type SearchProps, type KeyBindings,
+    type Theme, type SearchProps, type KeyBindings,
     type PageBrowseProps, type PageInventoriesProps, type PageItemsProps, type PageWorkflowsProps,
 
     // UI
@@ -70,7 +68,6 @@ export {
     defaultPageBrowseProps, 
 
     useMenusStore,
-    useUsersStore,
     useUserStore, type StoredUser,
 
     // DASHBOARD

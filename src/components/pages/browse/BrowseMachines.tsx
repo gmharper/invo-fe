@@ -8,8 +8,8 @@ import { CircularProgress } from "@mui/material";
 const PageBrowseMachines = memo(function PageBrowseMachines() {
     const [machines, setMachines] = useState([]);
 
-    const [loading, setLoading] = useState<boolean>(false)
-    const [error, setError] = useState(null);
+    const [loading, _setLoading] = useState<boolean>(false)
+    const [_error, _setError] = useState(null);
 
     // to_do: fetch each inventory individually instead of all at the same time
 

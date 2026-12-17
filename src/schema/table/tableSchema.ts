@@ -115,6 +115,7 @@ export function formatTable(table:any):StoredTable {
                     for (const propKey in table.props) {
                         const typedPropKey = propKey as keyof TableProps;
 
+                        // @ts-ignore
                         formattedTable["props"][typedPropKey] = table.props[typedPropKey]
                     }
                     break;

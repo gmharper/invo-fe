@@ -87,7 +87,7 @@ const Draggable = memo(forwardRef<DraggableHandle, {
             const releaseHolding = (e:PointerEvent, pos:pos|null, el:HTMLElement|null) => {
                 drag.current = null;
 
-                pointerUp(nodeId, pos, e);
+                if (pos) pointerUp(nodeId, pos, e);
 
                 if (el) el.releasePointerCapture(e.pointerId);
                 window.removeEventListener('pointermove', onPointerMove);
@@ -108,7 +108,7 @@ const Draggable = memo(forwardRef<DraggableHandle, {
 
                 startHolding(e, el);
 
-                const { nodePos, offset, pan, zoom, useGridSnap } = getProps(nodeId);
+                const { nodePos, zoom, useGridSnap } = getProps(nodeId);
                 const { x, y } = nodePos;
                 
                 nodePosition.current = nodePos;

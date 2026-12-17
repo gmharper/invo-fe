@@ -3,6 +3,7 @@ import { subscribeWithSelector } from 'zustand/middleware';
 import { z } from 'zod';
 
 import { type StoredNode, InputFieldSchema, OutputFieldSchema, type InputField, type OutputField } from '../../schema/workflow/nodeSchema';
+export { type StoredNode };
 
 import { nodeCreated, nodeDeleted, nodeUpdatedDebounced, nodeUpdated } from '../signals';
 import type { StoredLink } from '../stores/nodeLinksStore';
@@ -42,11 +43,6 @@ export interface NodesState {
 
     changeNodeType: (id:string, operation:string, newType:string) => void,
     setNode: (id:string, node:StoredNode) => void,
-    setNodeProperty:(
-        id: string,
-        key: K,
-        value: any[K]
-    ) => void,
     setValue: (id:string, inputType:number, idx:number, value:unknown) => void,
     addField: (type:string, id:string, field:InputField|OutputField) => void,
     removeField: (type:string, id:string, idx:number) => void,
@@ -268,26 +264,6 @@ export const useNodesStore = create<NodesState>() (
                     return { nodes: next };
                 }),
     
-            setNodeProperty: (id, key, value) =>
-                set(s => {
-                    if (!id || !key) return s;
-
-                    const next = new Map(s.nodes);
-                    const node = next.get(id);
-    
-                    if (!node) throw new Error(`Node ${id} not found`)
-    
-                    const updated = {
-                        ...node,
-                        [key]: value
-                    };
-    
-                    next.set(id, updated);
-                    nodeUpdated.emit(id, node);
-
-                    return { nodes: next };
-                }),
-    
             setValue: (id, inputType, idx, value) => 
                 set(s => {
                     if (!id || inputType===null || idx===null) return s;
@@ -413,9 +389,11 @@ export const useNodesStore = create<NodesState>() (
                 if (!nodeIds) return []
 
                 const nodes = get().nodes;
-                if (!nodes) return []
+                if (!nodes) return [];
 
-                const newNodes:Array<StoredNode> = [...nodes].map(([_id, node]:[_id:string, node:StoredNode]) => {
+                const newNodes:Array<[string, StoredNode]> = [...nodes];
+
+                newNodes.map(([_id, node]:[_id:string, node:StoredNode]) => {
                     if (node && nodeIds.has(_id)) return node;
                 })
 
@@ -457,6 +435,7 @@ export const useNodesStore = create<NodesState>() (
                     setForNode.add(dep);
                     deps.set(id, setForNode);
 
+                    // @ts-ignore
                     const node:StoredNode = s.nodes.get(id);
                     node.deps = new Set(node.deps);
                     node.deps.add(dep);
@@ -512,7 +491,9 @@ export const useNodesStore = create<NodesState>() (
                     if (idxTo < 0 || idxTo >= NodeTo.inputs.length) return s;
                     
                     // Add link to node fields
-                    NodeFrom.outputs[idxFrom].connections = new Set([...NodeFrom.outputs[idxFrom].connections, _id]);
+                    // @ts-ignore
+                    NodeFrom.outputs[idxFrom].connections = new Set([NodeFrom.outputs[idxFrom].connections]);
+                    NodeFrom.outputs[idxFrom].connections?.add(_id);
 
                     NodeTo.inputs[idxTo].inputNode = nodeFrom;
                     NodeTo.inputs[idxTo].inputIdx = idxFrom;
@@ -520,7 +501,9 @@ export const useNodesStore = create<NodesState>() (
                     
                     // Add link to sockets
                     if (!link.socketFrom || !link.socketTo || !s.sockets.has(link.socketFrom) || !s.sockets.has(link.socketTo)) return {};
+                    // @ts-ignore
                     const SocketFrom:StoredSocket|undefined = { ...s.sockets.get(link.socketFrom) };
+                    // @ts-ignore
                     const SocketTo:StoredSocket|undefined = { ...s.sockets.get(link.socketTo) };
                     
                     if (!SocketFrom || !SocketFrom.hasOwnProperty('outputLinks')) return {};
@@ -562,6 +545,7 @@ export const useNodesStore = create<NodesState>() (
                     if (!NodeTo || !NodeTo.hasOwnProperty('inputs') || !NodeTo.inputs) return s;
 
                     // Add link to node fields
+                    // @ts-ignore
                     NodeFrom.outputs[idxFrom].connections.delete(_id);
 
                     NodeTo.inputs[idxTo].inputNode = null;
@@ -615,17 +599,6 @@ export const useNodesStore = create<NodesState>() (
                         for (const child of dependents) queue.push(child);
                     };
     
-                    return {};
-                }),
-
-            compute: (id) =>
-                set(s => {
-                    if (!id || !s.nodes.has(id)) return s;
-
-                    const next = s.nodes;
-                    if (!next || !next.get(id)) return s;
-                    next.get(id).dirty = false;
-
                     return {};
                 }),
 

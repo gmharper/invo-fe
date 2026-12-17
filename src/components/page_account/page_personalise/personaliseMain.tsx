@@ -20,6 +20,7 @@ const PagePersonaliseMain = memo(function PagePersonaliseMain() {
         const ratingColor:string|null = useUIStore(s => { 
             if (!rating || !s.theme || !s.theme.ratings || !s.theme.ratings.hasOwnProperty(rating)) return null;
 
+            // @ts-ignore
             const color = s.theme.ratings[rating];
             if (!color) return null;
 
@@ -34,7 +35,7 @@ const PagePersonaliseMain = memo(function PagePersonaliseMain() {
 
                 <input className='input flex w-32 h-full cursor-pointer'
                     type='color'
-                    value={ratingColor}
+                    value={ratingColor ?? "transparent"}
                     onChange={() => {
 
                     }}

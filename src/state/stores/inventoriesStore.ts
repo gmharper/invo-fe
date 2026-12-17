@@ -32,6 +32,8 @@ type InventoriesState = {
     clearSlot: (id:string, idx:number) => void,
     deleteSlot: (id:string, idx:number) => void,
 
+    getFilteredInventories: (search:string) => Array<[string, any]>,
+
     hydrateFromData: (data:any) => void,
     reset: () => void
 };
@@ -91,7 +93,11 @@ export const useInventoriesStore = create<InventoriesState>() (
                     //const length = Inventory.slots?.length ?? 0;
 
                     if (Inventory.slots===undefined) return s;
+                    // @ts-ignore
                     next.set(id, Inventory);
+
+                    // @ts-ignore
+                    inventoryUpdated.emit(id, Inventory);
 
                     return { inventories:next };
                 })
@@ -128,7 +134,7 @@ export const useInventoriesStore = create<InventoriesState>() (
 
                     next.set(id, newInventory);
 
-                    inventoryUpdated.emit(id, newInventory);
+                    inventoryUpdatedDebounced.emit(id, newInventory);
                     
                     return { inventories: next };
                 }),
@@ -146,6 +152,7 @@ export const useInventoriesStore = create<InventoriesState>() (
                 const inventorySnapshot:any = { id:id };
 
                 keys.map((key:string) => {
+                    // @ts-ignore
                     if (inventory.hasOwnProperty(key)) inventorySnapshot[key] = inventory[key];
                 });
 
@@ -201,7 +208,9 @@ export const useInventoriesStore = create<InventoriesState>() (
                         Inventory.slots.splice(idx, 0, ...slots);
                     };
 
+                    // @ts-ignore
                     next.set(id, Inventory);
+                    // @ts-ignore
                     inventoryUpdated.emit(id, Inventory);
 
                     return { inventories:next };
@@ -231,7 +240,9 @@ export const useInventoriesStore = create<InventoriesState>() (
 
                     Inventory.slots[idx] = { ...Slot, ...slot };
 
+                    // @ts-ignore
                     next.set(id, Inventory);
+                    // @ts-ignore
                     inventoryUpdated.emit(id, Inventory);
 
                     return { inventories:next };
@@ -249,7 +260,9 @@ export const useInventoriesStore = create<InventoriesState>() (
                     Inventory.slots = [ ...Inventory.slots ];
                     Inventory.slots[idx].item = null;
 
+                    // @ts-ignore
                     next.set(id, Inventory);
+                    // @ts-ignore
                     inventoryUpdated.emit(id, Inventory);
 
                     return { inventories:next };
@@ -266,11 +279,21 @@ export const useInventoriesStore = create<InventoriesState>() (
                     Inventory.slots = [ ...Inventory.slots ];
                     Inventory.slots.splice(idx, 1);
 
+                    // @ts-ignore
                     next.set(id, Inventory);
+                    // @ts-ignore
                     inventoryUpdated.emit(id, Inventory);
 
                     return { inventories:next };
                 }),
+
+            getFilteredInventories: (search) => {
+                const inventories = [...get().inventories];
+
+                return inventories.filter(([_key, value]) => {
+                    return value.name?.includes(search);
+                })
+            },
 
             hydrateFromData: (data) => set({
                 inventories: new Map(data.inventories),

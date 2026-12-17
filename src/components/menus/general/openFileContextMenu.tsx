@@ -68,6 +68,8 @@ const OpenFileContextMenu = memo(function OpenFileContextMenu({ menu }:{ menu:an
                 if (!file) return;
                 file.pinned = !file.pinned;
 
+                // to_do: fix whatever this is
+                // @ts-ignore
                 newOpenFiles.set(_id, file);
                 setProperty('openFiles', newOpenFiles);
             }

@@ -1,9 +1,9 @@
 import { memo } from "react";
 
 // STATE
-import { useUsersStore } from "@/state";
+import { useUserStore } from "@/state";
 import type { UserPreferences } from "@/schema/user/userSchema";
-const { setUser } = useUsersStore.getState();
+const { setProperty } = useUserStore.getState();
 
 const AccountProfileSocials = memo(function AccountProfileSocials({ userId, userPreferences }:{ 
     userId:string|null,
@@ -11,11 +11,8 @@ const AccountProfileSocials = memo(function AccountProfileSocials({ userId, user
 }) {
     if (!userId || !userPreferences) return <></>;
 
-    const socials:Record<string,any>|null = useUsersStore(s => { 
-        if (!s.users.has(userId)) return null;
-
-        const user = s.users.get(userId);
-        if (!user) return null;
+    const socials:Record<string,any>|null = useUserStore(s => { 
+        // to_do: sort this out
 
         return {}
     });
@@ -35,7 +32,7 @@ const AccountProfileSocials = memo(function AccountProfileSocials({ userId, user
                         <input className='input flex w-full h-full text-xs ring-1 rounded-md px-2' 
                             value={(socials && socials[key]) ?? ''}
                             onChange={(e:any) => {
-                                setUser(userId, { socials: { ...socials, [key]:e.target.value }});
+                                // to_do: sort this out
                             }}
                         />
                     </div>

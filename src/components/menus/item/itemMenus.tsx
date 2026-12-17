@@ -5,7 +5,6 @@ import { useMenu } from "@/scripts/hooks";
 import { FloatingPortal } from "@floating-ui/react";
 
 import ItemSelectorMenu from "./itemSelectorMenu";
-import ItemTypesMenu from "./itemTypesMenu";
 import ItemOptionsMenu from "./itemOptionsMenu";
 import ItemInfoModal from "./itemInfoModal";
 import ItemByTypeMenu from "./itemByTypeMenu";
@@ -18,7 +17,6 @@ import {
 
 const ItemMenus = memo(function ItemMenus() {
     const itemSelectorMenu = useMenu('bottom-start', 5);
-    const itemTypesMenu = useMenu('bottom-start', 5);
     const itemOptionsMenu = useMenu('bottom-start', 5);
     const itemInfoModal = useMenu('bottom');
     const itemByTypeMenu = useMenu('bottom-start');
@@ -31,10 +29,6 @@ const ItemMenus = memo(function ItemMenus() {
         <>
             <FloatingPortal>
                 <ItemSelectorMenu menu={itemSelectorMenu} />
-            </FloatingPortal>
-
-            <FloatingPortal>
-                <ItemTypesMenu menu={itemTypesMenu} />
             </FloatingPortal>
 
             <FloatingPortal>

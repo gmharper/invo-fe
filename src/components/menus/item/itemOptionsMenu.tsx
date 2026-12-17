@@ -6,10 +6,9 @@ import { Menu, MenuEntry } from '@/components/style';
 import { ContentCopy, ContentPaste } from "@mui/icons-material";
 import { PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
-import { useItemsStore, useUsersStore, useMenusStore, useUIStore } from "@/state";
+import { useMenusStore, useUIStore, useUserStore, useItemsStore } from "@/state";
 import { generateId } from "@/schema/generateId";
 const { openMenu } = useMenusStore.getState();
-const { setUserFavourites } = useUsersStore.getState();
 const { addItem, deleteItem } = useItemsStore.getState();
 const { setProperty } = useUIStore.getState();
 
@@ -30,12 +29,10 @@ function ItemOptionsMenu({ menu }:{ menu:any }):React.JSX.Element {
     //     return item;
     // });
 
-    const isFavourited:boolean|null|undefined = useUsersStore(s => {
-        if (!id || !loggedInUsername || !s.users.has(loggedInUsername)) return null;
+    const isFavourited:boolean|null|undefined = useUserStore(s => {
+        if (!id || !s.favourites) return false;
 
-        const user = s.users.get(loggedInUsername);
-
-        return (user?.favourites?.items?.has(id));
+        return s.favourites?.items?.has(id);
     });
 
     const entries:Record<string,any> = {
@@ -59,7 +56,8 @@ function ItemOptionsMenu({ menu }:{ menu:any }):React.JSX.Element {
         'favourite':            { id:'favourite', name: isFavourited? 'Remove from favourites' : 'Add to favourites', onClick:(_props:any) => {
             if (!loggedInUsername || !id) return;
 
-            setUserFavourites(loggedInUsername, 'items', id);
+            // to_do: fix this
+            //setUserFavourites(loggedInUsername, 'items', id);
         } },
 
         'convert_to_json':      { id:'convert_to_json', name: 'Convert to Json', onClick:(_props:any) => {} },

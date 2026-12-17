@@ -5,9 +5,6 @@ import countries from "@/assets/data/countries";
 // COMPONENTS
 import { Menu, MenuEntry } from "@/components/style";
 
-import { useUsersStore } from "@/state";
-const { setUser } = useUsersStore.getState();
-
 const CountriesMenu = memo(function CountriesMenu({ menu }:{ menu:any }) {
     return (
         <Menu id={'countries'} menu={menu}>
@@ -21,8 +18,8 @@ const CountriesMenu = memo(function CountriesMenu({ menu }:{ menu:any }) {
                             id={'countries'} 
                             text={value} 
                             icon={<span className={iconString}></span>}
-                            onClick={(props:any) => { 
-                                setUser(props.id, { country: key });
+                            onClick={(_props:any) => { 
+                                //setUser(props.id, { country: key });
                             }}
                         />
                     )

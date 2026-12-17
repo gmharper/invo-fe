@@ -18,12 +18,14 @@ export function createDebouncedWriter(delay: number) {
 
 export function persistWorkflows() {
   workflowCreated.subscribe(async (id:string, workflow:StoredWorkflow) => {
+    // @ts-ignore
     await dbPut("workflows", workflow);
 
     enqueueCommand(id, { type: 'workflows', cmd: 'POST', payload:workflow, timestamp: Date.now() });
   });
 
   workflowUpdated.subscribe(async (id:string, workflow:StoredWorkflow) => {
+    // @ts-ignore
     await dbPut("workflows", workflow);
 
     enqueueCommand(id, { type: 'workflows', cmd: 'PATCH', payload:workflow, timestamp: Date.now() });

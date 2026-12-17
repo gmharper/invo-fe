@@ -7,8 +7,8 @@ import { BrowseCard } from "@/components/page_browse";
 const PageBrowseWorkflows = memo(function PageBrowseWorkflows() {
     const [workflows, setWorkflows] = useState([]);
 
-    const [loading, setLoading] = useState<boolean>(false)
-    const [error, setError] = useState(null);
+    //const [loading, setLoading] = useState<boolean>(false)
+    //const [error, setError] = useState(null);
 
     // to_do: fetch each inventory individually instead of all at the same time
 

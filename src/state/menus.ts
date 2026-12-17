@@ -63,7 +63,6 @@ export const menus:Map<string, Menu> = new Map(Object.entries({
     // INVENTORY
     'inventories':          { open:false, el:null },
     'inventorySelector':    { open:false, el:null },
-    'inventoryTypes':       { open:false, el:null },
     'inventoryOptions':     { open:false, el:null },
     'inventorySortBy':      { open:false, el:null },
     'slotOptions':          { open:false, el:null, isEmpty:false },
@@ -71,7 +70,6 @@ export const menus:Map<string, Menu> = new Map(Object.entries({
     
     // ITEM
     'itemSelector':         { open:false, el:null },
-    'itemTypes':            { open:false, el:null },
     'itemOptions':          { open:false, el:null },
     'itemInfo':             { type:'hover', open:false },
     'itemByType':           { open:false, el:null },

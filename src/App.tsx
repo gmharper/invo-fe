@@ -39,8 +39,6 @@ import { useUIStore, useMenusStore, useUserStore } from './state';
 const { setProperty } = useUIStore.getState();
 const { closeAll } = useMenusStore.getState();
 
-import '@/state/actions';
-
 // THESE NEED TO BE INVOKED IN ORDER TO WRITE TO INDEXED DB
 import { 
   persistUi, persistUser, 
@@ -220,6 +218,6 @@ function App() {
       </ThemeProvider>
     </AppContext.Provider>
   )
-}
+};
 
-export default App
+export default App;

@@ -35,7 +35,7 @@ const FileBar = memo(function FileBar({ destination }:{ destination:any|null }) 
             setWidth(newWidth);
         };
 
-        const onPointerUp = (e:any) => {
+        const onPointerUp = (_e:any) => {
             document.body.style.cursor = "";
             setProperty('filebarPanel', { width:newWidth });
             setResizing(false);
@@ -80,7 +80,7 @@ const FileBar = memo(function FileBar({ destination }:{ destination:any|null }) 
                     : destination[1]==='automation'? <FilebarAutomation />
                     : destination[1]==='nodegraph'? <FilebarNodegraph />
                     : destination[1]==='scheduler'? <FilebarScheduler />
-                    : destination[1]==='tools'? <FilebarTools tool={'api_assistant'} />
+                    : destination[1]==='tools'? <FilebarTools />
                     : destination[1]==='browse'? <FilebarBrowse />
                     : destination[1]==='documentation'? <FilebarDocumentation />
                     : destination[1]==='account'? <FilebarAccount destination={destination} />
@@ -107,7 +107,6 @@ const FileBar = memo(function FileBar({ destination }:{ destination:any|null }) 
                     }}
                 />
             </div>
-
         </div>
     )
 });

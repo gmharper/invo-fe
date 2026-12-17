@@ -27,6 +27,7 @@ type ItemsState = {
     setItemData: (id:string|null, dataId:string, data:{ name:string, type:string, path:string|null }) => void,
 
     getItem: (id:string|null) => StoredItem|undefined,
+    // to_do: replace below line with Map instead of Array
     getFilteredItems: (search:string) => Array<[string, any]>,
 
     hydrateFromData: (data:any) => void,

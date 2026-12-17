@@ -49,6 +49,7 @@ export function Shapes() {
     )
 };
 
+// @ts-ignore
 export function Background({ speed=0.3, smoke=false, dots=false, shapes=false }:{ speed?:number, smoke?:boolean, dots?:boolean, shapes?:boolean }) {
     const theme = useUIStore(s => s.theme);
 

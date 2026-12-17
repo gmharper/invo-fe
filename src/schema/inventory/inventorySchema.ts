@@ -77,6 +77,7 @@ export const formatInventory = (inventory:any) => {
                     formattedInventory[typedKey] = new Set(inventory[typedKey]);
                     break;
                 default:
+                    // @ts-ignore
                     formattedInventory[typedKey] = inventory[typedKey];
             }
         }

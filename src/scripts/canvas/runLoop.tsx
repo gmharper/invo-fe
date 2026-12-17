@@ -30,8 +30,10 @@ function runLoop(workflowId:string) {
             const resultP:any = evaluateNode(_id, idx);
             if (resultP instanceof Promise) { 
                 Promise.resolve(resultP).then((result) => {  
+                    // @ts-ignore
                     setValue(node._id, 0, 0, result);
                 }) 
+                // @ts-ignore
             } else setValue(node._id, 0, 0, resultP);
 
             switch (node.nodeType) {

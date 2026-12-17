@@ -8,26 +8,24 @@ import { ArrowRightIcon, StarIcon } from "@heroicons/react/24/outline";
 import { StarIcon as StarIconSolid } from "@heroicons/react/24/solid";
 
 // STATE
-import { useItemsStore, useMenusStore, useUIStore, useUsersStore } from "@/state";
+import { useItemsStore, useMenusStore, useUIStore, useUserStore } from "@/state";
 import type { StoredItem } from "@/schema/item/itemSchema";
 const { toggleMenu } = useMenusStore.getState();
 const { setProperty } = useUIStore.getState();
+const { setFavourites } = useUserStore.getState();
 const { setItem } = useItemsStore.getState();
-const { setUserFavourites } = useUsersStore.getState();
 
 const ItemOptionsBar = memo(function ItemOptionsBar({ itemId, item }:{ itemId:string|null|undefined, item:StoredItem }) {
     const { loggedInUsername } = useContext(AppContext);
 
     const navigate = useNavigate();
 
-    const isFavourited:boolean|null|undefined = useUsersStore(s => {
-        if (!loggedInUsername || !itemId || !s.users.has(loggedInUsername)) return null;
-
-        const user = s.users.get(loggedInUsername);
-        if (!user || !user.favourites || !user.favourites.items) return null;
+    const isFavourited:boolean|null|undefined = useUserStore(s => {
+        if (!itemId) return false;
+        const favourites = s.favourites;
         
-        return user?.favourites.items.has(itemId);
-    })
+        return favourites?.items?.has(itemId);
+    });
 
     function onColorChanged(props:any) {
         if (!itemId || !props || !props.color || !props.color.hex) return;
@@ -67,7 +65,7 @@ const ItemOptionsBar = memo(function ItemOptionsBar({ itemId, item }:{ itemId:st
             <div className='flex min-w-6 w-6 h-6 cursor-pointer'
                 onClick={() => {
                     if (!itemId || !loggedInUsername) return;
-                    setUserFavourites(loggedInUsername, 'items', itemId);
+                    setFavourites('items', itemId);
                 }}
             >
                 { isFavourited? <StarIconSolid/> : <StarIcon /> }
