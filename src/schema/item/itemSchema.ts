@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ObjectIdSchema, type ObjectId } from '../z';
+import { ObjectIdSchema } from '../z';
 
 export const ItemDataRecordSchema = z.object({ 'name':z.string().nullable(), 'type':z.string(), 'path':z.string().nullable() });
 export type ItemDataRecord = z.infer<typeof ItemDataRecordSchema>;
@@ -84,7 +84,7 @@ export const formatItem = (item:any) => {
                     formattedItem[typedKey] = item[typedKey]
             }
         }
-    }
+    };
 
     return formattedItem;
 };

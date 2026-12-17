@@ -11,7 +11,7 @@ import { UserCircleIcon } from "@heroicons/react/24/outline";
 import { AppContext } from "@/App";
 
 const OptionsButton = memo(function OptionsButton() {
-    const { isLoggedIn, loggedInUsername } = useContext(AppContext);
+    const { isLoggedIn } = useContext(AppContext);
     const username:string|undefined = useUserStore(s => s.username);
 
     return (

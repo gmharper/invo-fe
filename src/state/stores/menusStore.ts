@@ -25,6 +25,8 @@ interface MenusState {
     closeAll: () => void,
     isAnyMenuOpen: (state:any) => boolean,
 
+    getMenus: () => Map<string, Menu>,
+
     reset: () => void
 };
 
@@ -139,13 +141,13 @@ export const useMenusStore = create<MenusState>() (
                 const nextMenus = new Map(s.menus);
                 const nextHoverables = new Map(s.hoverableMenus);
 
-                [...nextMenus].forEach(([key, menu]) => {
+                [...nextMenus].forEach(([key, _menu]) => {
                     const Menu = s.menus.get(key);
 
                     nextMenus.set(key, { ...Menu, open:false, el:null });
                 });
 
-                [...s.hoverableMenus].forEach(([key, menu]) => {
+                [...s.hoverableMenus].forEach(([key, _menu]) => {
                     const Menu = s.hoverableMenus.get(key);
 
                     nextMenus.set(key, { ...Menu, open:false, el:null });
@@ -161,9 +163,13 @@ export const useMenusStore = create<MenusState>() (
         },
     
         isAnyMenuOpen: (s) =>
-            [...s.menus].some(([key, menu]) => {
+            [...s.menus].some(([_key, menu]) => {
                 return Boolean(menu.open && (menu.type !== 'hover') && (!menu.keepOpen));
             }),
+        
+        getMenus: () => {
+            return get().menus;
+        },
     
         reset: () => {
             set(initialState);

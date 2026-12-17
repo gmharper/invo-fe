@@ -8,7 +8,7 @@ import type { TableProps, Cell } from "@/schema/table/tableSchema";
 import { useMenusStore, useTablesStore } from "@/state";
 import numberToLetter from "@/scripts/utility/numberToLetter";
 const { toggleMenu } = useMenusStore.getState();
-const { getCell, setProp, setEntry } = useTablesStore.getState();
+const { setProp, setEntry } = useTablesStore.getState();
 
 const TableCell = memo(function TableCell({ tableId, props, cell, entry, rowIdx, colIdx, editing, setEditing, selecting, setSelecting, width='80px' }:{ 
     tableId:string,

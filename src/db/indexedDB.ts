@@ -399,7 +399,7 @@ export async function populateIndexedDB(data:any) {
         [
             "users", "user",
             "dashboard", "dashboard_tabs", "dashboard_panels", 
-            "inventories", "items", "machines", 
+            "inventories", "items", "machines", "insights",
             "canvas", "workflows", "nodes", "sockets", "links",
             "itemData", "tables"
         ],

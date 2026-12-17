@@ -12,7 +12,7 @@ const OpenSidebarButton = memo(function OpenSidebarButton() {
         <div className={navbarStyling +navbarButton}
             onClick={(e:any) => {
                 e.stopPropagation();
-                const open:boolean|undefined = useUIStore.getState().sidebarPanel?.open;
+                const open:boolean|undefined = useUIStore.getState().sidebarPanel?.expanded;
 
                 setProperty('sidebarPanel', { open:!open });
                 setProperty('filebarPanel', { open:!open });

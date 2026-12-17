@@ -2,7 +2,7 @@ function parseCsvToJson(csv:string) {
   const lines = csv.trim().split("\n");
 
   // Split a CSV line into fields, respecting quotes
-  const parseLine = (line) => {
+  const parseLine = (line:string) => {
     const result = [];
     let current = "";
     let inQuotes = false;
@@ -33,7 +33,7 @@ function parseCsvToJson(csv:string) {
 
   return rows.map((line) => {
     const values = parseLine(line);
-    const obj = {};
+    const obj:any = {};
 
     headers.forEach((h, i) => {
       obj[h] = values[i] ?? "";

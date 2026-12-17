@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 
 import { QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
 
-import { navbarStyling, navbarButton } from ".";
+import { navbarButton } from ".";
 
 const DocumentationButton = memo(function DocumentationButton() {
     const navigate = useNavigate();

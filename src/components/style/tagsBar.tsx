@@ -14,7 +14,7 @@ const { setMachine } = useMachinesStore.getState();
 const { setWorkflow } = useWorkflowsStore.getState();
 
 // type: inventory|item|machine|workflow
-function TagsBar({ isEditor, type, _id, tags, setTags }:{ 
+const TagsBar = memo(function TagsBar({ isEditor, type, _id, tags, setTags }:{ 
     isEditor:boolean, 
     type?:string, 
     _id:string|null, 
@@ -128,6 +128,6 @@ function TagsBar({ isEditor, type, _id, tags, setTags }:{
         }
         </div>
     )
-};
+});
 
 export default TagsBar;

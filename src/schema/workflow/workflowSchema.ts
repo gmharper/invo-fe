@@ -1,14 +1,9 @@
 import { z } from 'zod';
 import { ObjectIdSchema } from '../z';
 
-interface pos {
-    x:number,
-    y:number
-};
-
 export const StoredWorkflowSchema = z.object({
     _id: ObjectIdSchema.optional(),
-    name: z.string().optional(),
+    name: z.string().nullable().optional(),
     description: z.string().nullable().optional(),
     icon: z.string().nullable().optional(),
     isGroup: z.boolean().optional(),
@@ -17,7 +12,7 @@ export const StoredWorkflowSchema = z.object({
     selectedNode: z.string().nullable().optional(),
 
     nodes: z.set(z.string()).optional(),
-    nodePositions: z.map(z.string(), z.object({ x:z.number(), y:z.number() })).optional(),
+    nodePositions: z.map(z.string(), z.object({ x:z.number().default(0), y:z.number().default(0) })).optional(),
     nodeDeps: z.map(z.string(), z.set(z.string())).optional(),
     links: z.set(z.string()).optional(),
 

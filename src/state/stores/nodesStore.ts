@@ -360,9 +360,9 @@ export const useNodesStore = create<NodesState>() (
                     if (!node) return s;
                     
                     if (type==='input') {
-                        node.inputs = node.inputs?.filter((value:any, i:number) => i !== idx);
+                        node.inputs = node.inputs?.filter((_value:any, i:number) => i !== idx);
                     } else if (type==='output') {
-                        node.outputs = node.outputs?.filter((value:any, i:number) => i !== idx)
+                        node.outputs = node.outputs?.filter((_value:any, i:number) => i !== idx)
                     };
 
                     next.set(id, node);
@@ -550,7 +550,7 @@ export const useNodesStore = create<NodesState>() (
                     if (!link.nodeFrom || !link.nodeTo) return s;
                     if (link.idxFrom===null || link.idxTo===null) return s;
                     
-                    const { id, nodeFrom, nodeTo, idxFrom, idxTo } = link;
+                    const { _id, nodeFrom, nodeTo, idxFrom, idxTo } = link;
                     
                     if (!n.has(nodeFrom) || !n.get(nodeFrom)) return s;
                     if (!n.get(nodeTo) || !n.get(nodeTo)) return s;
@@ -558,11 +558,11 @@ export const useNodesStore = create<NodesState>() (
                     const NodeFrom:StoredNode|undefined = n.get(nodeFrom);
                     const NodeTo:StoredNode|undefined = n.get(nodeTo);
                     
-                    if (!NodeFrom || !NodeFrom.hasOwnProperty('outputs')) return s;
-                    if (!NodeTo || !NodeTo.hasOwnProperty('inputs')) return s;
+                    if (!NodeFrom || !NodeFrom.hasOwnProperty('outputs') || !NodeFrom.outputs) return s;
+                    if (!NodeTo || !NodeTo.hasOwnProperty('inputs') || !NodeTo.inputs) return s;
 
                     // Add link to node fields
-                    NodeFrom.outputs[idxFrom].connections.delete(id);
+                    NodeFrom.outputs[idxFrom].connections.delete(_id);
 
                     NodeTo.inputs[idxTo].inputNode = null;
                     NodeTo.inputs[idxTo].inputIdx = null;

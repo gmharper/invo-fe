@@ -13,7 +13,7 @@ import { useMenusStore, useUserStore } from "@/state";
 const { toggleMenu } = useMenusStore.getState();
 
 const TopNavbarHome = memo(function TopNavbarHome() {
-    const { isLoggedIn, loggedInUsername } = useContext(AppContext);
+    const { isLoggedIn } = useContext(AppContext);
 
     const Dropdown = ({ text="", handleClick }:{ text?:string, handleClick?:(e:any)=>void }) => {
         return (

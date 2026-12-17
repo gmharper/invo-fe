@@ -5,10 +5,11 @@ import { itemDataCreated, itemDataUpdated, itemDataUpdatedDebounced, itemDataDel
 
 // SERVER
 import { enqueueCommand } from "@/sync/commandQueue";
+import type { ItemJson } from "@/state";
 
 // Debounced writer for high-frequency updates (dragging)
 export function createDebouncedWriter(delay: number) {
-  return debounce(async (id:string, itemData:Object) => {
+  return debounce(async (id:string, itemData:ItemJson) => {
     await dbPut("itemData", itemData)
 
     enqueueCommand(id, { type:'itemData', cmd: 'PATCH', payload:itemData, timestamp: Date.now() });
@@ -17,26 +18,26 @@ export function createDebouncedWriter(delay: number) {
 
 
 export function persistItemData() {
-  itemDataCreated.subscribe(async (id, itemData) => {
+  itemDataCreated.subscribe(async (id:string, itemData:ItemJson) => {
     await dbPut("itemData", itemData);
 
     enqueueCommand(id, { type: 'itemData', cmd: 'POST', payload:itemData, timestamp: Date.now() });
   });
 
-  itemDataUpdated.subscribe(async (id, itemData) => {
+  itemDataUpdated.subscribe(async (id:string, itemData:ItemJson) => {
     await dbPut("itemData", itemData);
 
     enqueueCommand(id, { type: 'itemData', cmd: 'PATCH', payload:itemData, timestamp: Date.now() });
   });
 
-  itemDataUpdatedDebounced.subscribe(async (id, itemData, options) => {
+  itemDataUpdatedDebounced.subscribe(async (id:string, itemData:ItemJson, options) => {
     const saveItemDebounced = createDebouncedWriter(options?.delay ?? 100);
 
     saveItemDebounced(id, itemData);
   });
 
   // Delete
-  itemDataDeleted.subscribe(async (id) => {
+  itemDataDeleted.subscribe(async (id:string) => {
     await dbDelete("itemData", id);
 
     enqueueCommand(id, { type: 'itemData', cmd: 'DELETE', payload:null, timestamp: Date.now() });

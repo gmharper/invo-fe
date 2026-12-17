@@ -1,8 +1,8 @@
 import { evaluateNode } from "@/components/page_nodegraph/nodes/evaluate/evaluate";
 import type { InputField, StoredNode } from "@/schema/workflow/nodeSchema";
-import { useCanvasStore, useNodesStore, useWorkflowsStore } from "@/state";
+import { useNodesStore, useWorkflowsStore } from "@/state";
 
-const { setNode, setValue } = useNodesStore.getState();
+const { setValue } = useNodesStore.getState();
 
 function runLoop(workflowId:string) {
     if (!workflowId) return;

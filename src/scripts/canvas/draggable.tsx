@@ -12,7 +12,7 @@ type DraggableHandle = {
 
 const stop = ['.ignore', '.open_group', '.socket', '.field', '.search_field', '.input_field', '.button_field', '.resizer'];
 
-const Draggable = (forwardRef<DraggableHandle, { 
+const Draggable = memo(forwardRef<DraggableHandle, { 
         nodeId:string, 
         children:React.JSX.Element, 
         styling?:string, 

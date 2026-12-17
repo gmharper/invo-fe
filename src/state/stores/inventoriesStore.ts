@@ -25,7 +25,6 @@ type InventoriesState = {
     getInventorySnapshot: (id:string, keys:Array<string>) => any,
     getSizeSnapshot: (id:string) => [number, number]|null,
     getSlotsSnapshot: (id:string, keys:Array<string>) => Array<any>,
-    getFilteredInventories: (search:string, type?:string) => Array<[string, any]>,
 
     addSlots: (id:string, slots:Array<any>|Array<string>, idx?:number) => void,
     getSlot: (id:string, idx:number|null) => StoredSlot|null|undefined,
@@ -184,16 +183,6 @@ export const useInventoriesStore = create<InventoriesState>() (
                 });
 
                 return toReturn;
-            },
-
-            getFilteredInventories: (search, type) => {
-                const inventories = [...get().inventories];
-
-                return inventories.filter(([key, value]) => {
-                    if (!type) return value.name?.includes(search);
-
-                    return (value.type===type && value.name?.includes(search));
-                })
             },
 
             addSlots: (id, slots, idx) => 

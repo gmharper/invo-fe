@@ -18,6 +18,7 @@ export default async function uploadCsv(): Promise<string | null> {
 
         const text = await file.text();
         const parsed = parseCsvToJson(text);
+        if (!parsed) return;
 
         resolve(parsed);
       } catch (error) {

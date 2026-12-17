@@ -1,4 +1,4 @@
-import { dbPut, dbDelete } from "./crud";
+import { dbPut } from "./crud";
 import { debounce } from "lodash-es";
 
 import { uiUpdated, uiUpdatedDebounced } from '@/state/signals';
@@ -19,7 +19,7 @@ export function createDebouncedWriter(delay: number) {
       await dbPut("ui", { key, value });
     };
 
-    enqueueCommand('', { type: 'ui', cmd: 'set', timestamp: Date.now() });
+    enqueueCommand('', { type: 'ui', cmd: 'set', payload:uiState, timestamp: Date.now() });
   }, delay);
 };
 
@@ -35,7 +35,7 @@ export function persistUi() {
       await dbPut("ui", { key, value });
     };
 
-    enqueueCommand('', { type: 'ui', cmd: 'set', timestamp: Date.now() });
+    enqueueCommand('', { type: 'ui', cmd: 'set', payload:uiState, timestamp: Date.now() });
   });
 
   uiUpdatedDebounced.subscribe((id:string, uiState:StoredUI, options) => {

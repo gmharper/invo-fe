@@ -3,11 +3,9 @@ import { Z } from "@/tools";
 // COMPONENTS
 import { 
   SearchBar,
-  DocumentationButton,
   OptionsButton,
   HomeButton,
   CreateButton,
-  OpenSidebarButton,
   CalendarButton,
   navbarButton,
 } from ".";

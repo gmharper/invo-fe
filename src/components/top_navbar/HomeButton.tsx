@@ -1,9 +1,7 @@
-import { ArrowDropDown } from "@mui/icons-material";
 import { memo } from "react";
 
 // STATE
-import { useMenusStore } from "@/state";
-const { toggleMenu } = useMenusStore.getState();
+// import { useMenusStore } from "@/state";
 
 const HomeButton = memo(function HomeButton() {
     return (

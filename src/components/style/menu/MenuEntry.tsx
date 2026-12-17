@@ -1,9 +1,9 @@
 import { useMenusStore } from '@/state';
-import type { Menu, MenuProps } from '@/state/menus';
+import type { MenuProps } from '@/state/menus';
 import { ArrowRight } from '@mui/icons-material';
 import { memo } from 'react';
 
-const { closeMenu, closeAll } = useMenusStore.getState();
+const { closeAll } = useMenusStore.getState();
 
 const MenuEntry = memo(function MenuEntry({ id, props, hoverable=false, onClick=()=>{}, onHover=()=>{}, text, icon, icon2, hint, isSelected, styling='', textStyling='', keepOpen=false }:{
     id?:string|null,

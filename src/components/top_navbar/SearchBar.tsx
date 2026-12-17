@@ -4,18 +4,16 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 
 // STATE
 import { useMenusStore, useUIStore } from "@/state";
-const { openMenu, closeMenu } = useMenusStore.getState();
+const { openMenu } = useMenusStore.getState();
 const { setProperty } = useUIStore.getState();
-
-import { navbarStyling } from ".";
 
 const SearchBar = memo(function SearchBar() {
     const searchProps = useUIStore(s => s.searchProps);
 
     const [focused, setFocused] = useState<boolean>(false);
 
-    const ref = useRef<HTMLElement|null>(null);
-    const inputRef = useRef<HTMLElement|null>(null);
+    const ref = useRef<HTMLDivElement|null>(null);
+    const inputRef = useRef<HTMLInputElement|null>(null);
 
     useEffect(() => {
         const onPointerDown = () => {
@@ -67,7 +65,7 @@ const SearchBar = memo(function SearchBar() {
                 style={{
                     cursor: focused? 'text' : 'pointer'
                 }}
-                value={searchProps.input ?? ''}
+                value={searchProps?.input ?? ''}
                 placeholder="Search"
                 onChange={(e) => {
                     setProperty('searchProps', { input: e.target.value });

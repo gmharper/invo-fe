@@ -3,8 +3,6 @@ import { useMenusStore } from "@/state";
 
 import { PlusIcon } from "@heroicons/react/24/outline";
 
-import { navbarStyling } from ".";
-
 const { toggleMenu } = useMenusStore.getState();
 
 const CreateButton = memo(function CreateButton() {

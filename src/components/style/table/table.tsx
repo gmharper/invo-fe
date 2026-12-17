@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useState } from "react";
 
 // COMPONENTS
 import { TableSortBar, TableCell } from ".";
@@ -24,9 +24,9 @@ const Table = memo(function Table({ table, readOnly=false, styling='' }:{ table:
     const entries = table.entries;
 
     const maxRow:number = table.entries.length;
-    const maxCol:number = table.columns.length;
+    //const maxCol:number = table.columns.length;
 
-    const [filteredEntries, setFilteredEntries] = useState<Array<any>>([...entries]);
+    //const [filteredEntries, setFilteredEntries] = useState<Array<any>>([...entries]);
 
     const sort:number|null = props.sort
     const sortDirection:string|null = props.sort_direction;
@@ -102,6 +102,7 @@ const Table = memo(function Table({ table, readOnly=false, styling='' }:{ table:
             const { idx, type } = resizing
             setResizing(null);
             if (!idx || isNaN(idx) || idx < 0) return;
+            if (!table || !table._id) return;
 
             if (type==='row') {
                 const newHeight = rowHeights[idx];

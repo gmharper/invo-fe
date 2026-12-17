@@ -9,7 +9,8 @@ import {
     type StoredInventory, type StoredItem, type StoredMachine, type StoredWorkflow,
     type StoredCanvas, type StoredNode, type StoredSocket, type StoredLink,
     type StoredInsight,
-    type StoredTable, 
+    type StoredTable,
+    type ItemJson, 
 } from '@/state';
 
 export const uiUpdated = useEmitter<StoredUI>();
@@ -72,9 +73,9 @@ export const linkUpdatedDebounced = useEmitter<StoredLink>();
 export const linkDeleted = useEmitter<StoredLink>();
 export const createField = useEmitter<StoredLink>();
 
-export const itemDataCreated = useEmitter<Object>();
-export const itemDataUpdated = useEmitter<Object>();
-export const itemDataUpdatedDebounced = useEmitter<Object>();
+export const itemDataCreated = useEmitter<ItemJson>();
+export const itemDataUpdated = useEmitter<ItemJson>();
+export const itemDataUpdatedDebounced = useEmitter<ItemJson>();
 export const itemDataDeleted = useEmitter<null>();
 
 export const tableCreated = useEmitter<StoredTable>();

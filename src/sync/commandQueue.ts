@@ -1,7 +1,7 @@
 interface Command {
   type:'ui'|'user'|
     'dashboard'|'dashboard_panels'|'dashboard_tabs'|
-    'inventories'|'items'|'machines'|
+    'inventories'|'items'|'machines'|'insights'|
     'canvas'|'workflows'|'nodes'|'sockets'|'links'|
     'itemData'|'tables',
   cmd:'set'|'POST'|'PATCH'|'DELETE',

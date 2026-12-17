@@ -1,4 +1,4 @@
-import { memo, useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import { memo, useState, type Dispatch, type SetStateAction } from "react";
 import { type Column } from "@/schema/table/tableSchema";
 
 import numberToLetter from "@/scripts/utility/numberToLetter";
@@ -10,7 +10,7 @@ import { ArrowDropDown, ArrowDropUp } from "@mui/icons-material";
 // STATE
 import { useMenusStore, useTablesStore } from "@/state";
 const { toggleMenu } = useMenusStore.getState();
-const { setProp, setColumn } = useTablesStore.getState();
+const { setProp } = useTablesStore.getState();
 
 
 const TableSortBar = memo(function TableSortBar({ tableId, sort, sortDirection, columns, columnWidths, maxRow, setResizing, setStartMousePos }:{ 
@@ -23,7 +23,7 @@ const TableSortBar = memo(function TableSortBar({ tableId, sort, sortDirection, 
     setResizing:Dispatch<SetStateAction<any>>,
     setStartMousePos:Dispatch<SetStateAction<number>>
 }) {
-    const [selecting, setSelecting] = useState<boolean>(false);
+    const [_selecting, setSelecting] = useState<boolean>(false);
     const [editing, setEditing] = useState<string|null>(null);
     
     function setSort(idx:number) {

@@ -1,4 +1,4 @@
-import { memo, useEffect } from "react";
+import { memo } from "react";
 
 import { splitCell, logClipboard, letterToNumber } from "@/scripts/utility";
 
@@ -24,7 +24,7 @@ const TableOptionsBar = memo(function TableOptionsBar({ table }:{
     const cellSplit = focusedCell? splitCell(focusedCell) : null;
     const cellIndeces = cellSplit? [letterToNumber(cellSplit[0]) -1, cellSplit[1]] : null;
 
-    const cell:Cell|null = cellIndeces? useTablesStore().getCell(table._id, cellIndeces[1], cellIndeces[0]) : null;
+    const cell:Cell|null = (table && table._id && cellIndeces)? useTablesStore().getCell(table._id, cellIndeces[1], cellIndeces[0]) : null;
 
     return (
         <div className='flex flex-row w-full h-6 max-h-6 space-x-2'>
@@ -173,21 +173,30 @@ const TableOptionsBar = memo(function TableOptionsBar({ table }:{
             
             <div className='panel2 flex flex-row h-full rounded-sm items-center space-x-1 px-2'>
                 <div className={buttonStyling +(table.props?.view==='table'? 'selected' : 'panel2 hovered')}
-                    onClick={() => { setProp(table._id, { view:'table' }); }}
+                    onClick={() => { 
+                        if (!table || !table._id) return;
+                        setProp(table._id, { view:'table' }); 
+                    }}
                     data-tooltip-id="table_options_tooltip" data-tooltip-content={"Table view"}
                 >
                     <TableCellsIcon className={iconStyling} />
                 </div>
 
                 <div className={buttonStyling +(table.props?.view==='entries'? 'selected' : 'panel2 hovered')}
-                    onClick={() => { setProp(table._id, { view:'entries'}); }}
+                    onClick={() => { 
+                        if (!table || !table._id) return;
+                        setProp(table._id, { view:'entries'}); 
+                    }}
                     data-tooltip-id="table_options_tooltip" data-tooltip-content={"Entries view"}
                 >
                     <NumberedListIcon className={iconStyling} />
                 </div>
 
                 <div className={buttonStyling +(table.props?.view==='json'? 'selected' : 'panel2 hovered')}
-                    onClick={() => { setProp(table._id, { view:'json'}); }}
+                    onClick={() => { 
+                        if (!table || !table._id) return;
+                        setProp(table._id, { view:'json'}); 
+                    }}
                     data-tooltip-id="table_options_tooltip" data-tooltip-content={"Json view"}
                 >
                     <DataObject className={iconStyling} />

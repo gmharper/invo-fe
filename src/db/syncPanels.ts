@@ -11,7 +11,7 @@ export function createDebouncedWriter(delay: number) {
   return debounce(async (id:string, panel:any) => {
     await dbPut("dashboard_panels", panel);
 
-    enqueueCommand(id, { type: 'dashboard_panels', cmd: 'set', timestamp: Date.now() });
+    enqueueCommand(id, { type: 'dashboard_panels', cmd: 'PATCH', payload:panel, timestamp: Date.now() });
   }, delay)
 };
 
@@ -20,13 +20,13 @@ export function persistInventories() {
   panelCreated.subscribe(async (id, panel) => {
     await dbPut("dashboard_panels", panel);
 
-    enqueueCommand(id, { type: 'dashboard_panels', cmd: 'set', timestamp: Date.now() });
+    enqueueCommand(id, { type: 'dashboard_panels', cmd: 'POST', payload:panel, timestamp: Date.now() });
   });
 
   panelUpdated.subscribe(async (id, panel) => {
     await dbPut("dashboard_panels", panel);
 
-    enqueueCommand(id, { type: 'dashboard_panels', cmd: 'set', timestamp: Date.now() });
+    enqueueCommand(id, { type: 'dashboard_panels', cmd: 'PATCH', payload:panel, timestamp: Date.now() });
   });
 
   panelUpdatedDebounced.subscribe(async (id, panel, options) => {
@@ -39,6 +39,6 @@ export function persistInventories() {
   panelDeleted.subscribe(async (id) => {
     await dbDelete("dashboard_panels", id);
 
-    enqueueCommand(id, { type: 'dashboard_panels', cmd: 'delete', timestamp: Date.now() });
+    enqueueCommand(id, { type: 'dashboard_panels', cmd: 'DELETE', payload:null, timestamp: Date.now() });
   });
 };

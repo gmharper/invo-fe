@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 interface overlay {
@@ -6,7 +6,7 @@ interface overlay {
     top:number,
     width:number,
     height:number
-}
+};
 
 export function useCrispAfterZoom(nodeRef:React.RefObject<HTMLElement|null>, zoom:number, delay = 80) {
   const [overlay, setOverlay] = useState<overlay|null>(null);
@@ -57,4 +57,4 @@ export function useCrispAfterZoom(nodeRef:React.RefObject<HTMLElement|null>, zoo
         document.body
       )
     : null;
-}
+};

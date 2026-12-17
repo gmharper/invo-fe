@@ -6,7 +6,7 @@ const MenuBasic = memo(function MenuBasic({ entries, width='w-40 ', height='' }:
     return (
         <div className={'flex flex-col ' +width +height}>
         {
-            Object.entries(entries).map(([key, value]:[key:string, value:any]) => {
+            Object.entries(entries).map(([_key, value]:[key:string, value:any]) => {
                 if (value.name==='Divider') return <div className='divider flex w-full h-[1px]' />
 
                 return (

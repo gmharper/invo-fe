@@ -1,7 +1,7 @@
 function stringToObject(string:string) {
     const parts = string.split(",");
 
-    const isOdd:boolean = (stringArray.length % 2 === 1);
+    const isOdd:boolean = (parts.length % 2 === 1);
     const obj:any = {};
 
     for (let i = 0; i < parts.length; i += 2) {

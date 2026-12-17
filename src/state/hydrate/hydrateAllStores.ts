@@ -4,11 +4,7 @@ import { type StoredNode, type StoredSocket } from '@/schema/workflow/nodeSchema
 import type { StoredLink } from '../nodeLinksStore';
 
 import { 
-    useUIStore, useUsersStore, useUserStore, 
-    useDashboardStore, useDashboardTabsStore, useDashboardPanelsStore,
-    useInventoriesStore, useItemsStore, useMachinesStore, 
-    useItemsJsonStore, useTablesStore,
-    useCanvasStore, useWorkflowsStore, useNodesStore, useLinksStore,
+    useDashboardPanelsStore, useNodesStore, useLinksStore,
     type DashboardPanel,
 } from '..';
 
@@ -46,7 +42,7 @@ export async function hydrateStores() {
 
     const user = await db.getAll('user');
     const inventories = await db.getAll('inventories');
-    const slots = await db.getAll('slots');
+    //const slots = await db.getAll('slots');
     const items = await db.getAll('items');
     const machines = await db.getAll('machines');
     const insights = await db.getAll('insights');
@@ -66,7 +62,7 @@ export async function hydrateStores() {
 
     /////////////////
     const userEntries:Record<string, any> = {};
-    Object.entries(user).forEach(([idx, entry]:[idx:string, entry:any]) => {
+    Object.entries(user).forEach(([_idx, entry]:[idx:string, entry:any]) => {
         const key:string = entry.key;
         const value:any = entry.value;
         

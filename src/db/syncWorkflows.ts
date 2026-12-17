@@ -4,6 +4,7 @@ import { debounce } from "lodash-es";
 import { workflowCreated, workflowUpdated, workflowUpdatedDebounced, workflowDeleted } from '@/state/signals';
 
 import { enqueueCommand } from "@/sync/commandQueue";
+import type { StoredWorkflow } from "@/state";
 
 // Debounced writer for high-frequency updates (dragging)
 export function createDebouncedWriter(delay: number) {
@@ -16,26 +17,26 @@ export function createDebouncedWriter(delay: number) {
 
 
 export function persistWorkflows() {
-  workflowCreated.subscribe(async (id, workflow) => {
+  workflowCreated.subscribe(async (id:string, workflow:StoredWorkflow) => {
     await dbPut("workflows", workflow);
 
     enqueueCommand(id, { type: 'workflows', cmd: 'POST', payload:workflow, timestamp: Date.now() });
   });
 
-  workflowUpdated.subscribe(async (id, workflow) => {
+  workflowUpdated.subscribe(async (id:string, workflow:StoredWorkflow) => {
     await dbPut("workflows", workflow);
 
     enqueueCommand(id, { type: 'workflows', cmd: 'PATCH', payload:workflow, timestamp: Date.now() });
   });
 
-  workflowUpdatedDebounced.subscribe(async (id, workflow, options) => {
+  workflowUpdatedDebounced.subscribe(async (id:string, workflow:StoredWorkflow, options) => {
     const saveWorkflowDebounced = createDebouncedWriter(options?.delay ?? 100);
 
     await saveWorkflowDebounced(id, workflow);
   });
 
   // Delete
-  workflowDeleted.subscribe(async (id) => {
+  workflowDeleted.subscribe(async (id:string) => {
     await dbDelete("workflows", id);
 
     enqueueCommand(id, { type: 'workflows', cmd: 'DELETE', payload:null, timestamp: Date.now() });

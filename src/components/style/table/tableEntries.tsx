@@ -86,7 +86,7 @@ const TableEntries = memo(function TableEntries({ columns, cells }:{ columns:Arr
                     onPointerDown={(e:any) => {
                         e.stopPropagation();
 
-                        setGrabbing({ type:"cell", idxFrom:idx });
+                        //setGrabbing({ type:"cell", idxFrom:idx });
                     }}
                     onPointerUp={(e:any) => {
                         e.stopPropagation();
@@ -104,7 +104,7 @@ const TableEntries = memo(function TableEntries({ columns, cells }:{ columns:Arr
 
         if (!row) return <></>;
 
-        const isArray:boolean = Array.isArray(row);
+        //const isArray:boolean = Array.isArray(row);
         const type:string = typeof(row);
 
         return (

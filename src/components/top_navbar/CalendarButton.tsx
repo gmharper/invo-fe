@@ -3,7 +3,7 @@ import { memo } from "react";
 import { useNavigate } from "react-router";
 
 // COMPONENTS
-import { navbarButton, navbarStyling } from ".";
+import { navbarButton } from ".";
 import { CalendarDaysIcon } from "@heroicons/react/24/outline";
 
 // STATE

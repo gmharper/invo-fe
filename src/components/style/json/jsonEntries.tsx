@@ -165,7 +165,7 @@ const JsonEntries = memo(function JsonEntries({ dataId, input, styling, isTable=
                         <div className='panel2 flex min-w-20 w-20 h-full items-center ring-1 rounded-md cursor-pointer'
                             onClick={(e:any) => {
                                 e.stopPropagation();
-                                toggleMenu('primitiveTypes', { el:e.currentTarget, readOnly, props:{ id, idx }, fn:onSetEntryType });
+                                toggleMenu('primitiveTypes', { el:e.currentTarget, readOnly, props:{ id, idx }, onClick:onSetEntryType });
                             }}
                         >
                             <p className='text flex w-full h-full text-xs items-center select-none px-2'>

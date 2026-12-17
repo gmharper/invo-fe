@@ -19,7 +19,7 @@ const primitive_types = {
 
 function ItemsList({ items=[], setItems, entryComponent }:ListProps):React.JSX.Element {
     const [selectedIdx, setSelectedIdx] = useState(0);
-    const [hoverIdx, setHoverIdx] = useState(-99);
+    //const [hoverIdx, setHoverIdx] = useState(-99);
 
     function handleAddItem(idx:number) {
         const itemsCopy = [...items]
@@ -74,7 +74,7 @@ function ItemsList({ items=[], setItems, entryComponent }:ListProps):React.JSX.E
     return (
         <>
             <div className='darker flex flex-col w-full h-full rounded-md ring-1 ring-zinc-800'>
-            { items.map((item:any, idx:number) => 
+            { items.map((item:any, _idx:number) => 
                 entryComponent(item)
             )}
             </div>

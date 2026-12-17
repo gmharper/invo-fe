@@ -2,7 +2,7 @@
 import { useState, type Dispatch, type SetStateAction } from "react"
 
 // COMPONENTS
-import { ChevronUpIcon, ChevronDownIcon, PlusIcon, MinusIcon } from "@heroicons/react/24/outline"
+import { ChevronUpIcon, ChevronDownIcon, PlusIcon } from "@heroicons/react/24/outline"
 import { Menu, MenuItem } from "@mui/material"
 
 // TYPES
@@ -21,11 +21,13 @@ const primitive_types = {
 let list_button_styling = 'flex w-4 h-4 p-[1px] bg-white rounded-sm items-center justify-center cursor-pointer'
 
 function CustomPropsList({ listItems=[], setListItems, height='h-32 ' }:ListProps):React.JSX.Element {
-    const [selectedIdx, setSelectedIdx] = useState(0)
-    const [hoverIdx, setHoverIdx] = useState(-99)
+    const [selectedIdx, setSelectedIdx] = useState(0);
+    const [hoverIdx, setHoverIdx] = useState(-99);
 
-    const [typesMenuAnchor, setTypesMenuAnchor] = useState(null)
-    const [typesMenuOpen, setTypesMenuOpen] = useState(false)
+    const [typesMenuAnchor, setTypesMenuAnchor] = useState(null);
+    const [typesMenuOpen, setTypesMenuOpen] = useState(false);
+
+    // to_do: refactor this as itemsList so that it is a reusable component.
 
     function handleAddItem(idx:number) {
         const itemsCopy = [...listItems]

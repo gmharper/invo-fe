@@ -1,7 +1,6 @@
 import { dbPut, dbDelete } from "./crud";
 import { debounce } from "lodash-es";
 
-import type { InputField, OutputField } from "@/schema/workflow/nodeSchema";
 import { defaults } from '@/types/node';
 
 import { linkCreated, linkUpdated, linkUpdatedDebounced, linkDeleted, createField } from '@/state/signals';

@@ -3,7 +3,7 @@ import { debounce } from "lodash-es";
 
 import { nodeCreated, nodeUpdated, nodeUpdatedDebounced, nodeDeleted } from '@/state/signals';
 
-const { onNodeCreated, onNodeDeleted } = useWorkflowsStore.getState()
+const { onNodeDeleted } = useWorkflowsStore.getState()
 
 // SERVER
 import { enqueueCommand } from "@/sync/commandQueue";
@@ -43,7 +43,7 @@ export function persistNodes() {
 
   // NODE DELETED
   nodeDeleted.subscribe(async (id) => {
-      const groupHistory:Array<string> = useCanvasStore.getState().groupHistory;
+      const groupHistory = useCanvasStore.getState().groupHistory;
 
     if (groupHistory && groupHistory.length > 0 && groupHistory.at(-1)) {
       onNodeDeleted(groupHistory.at(-1), id);
