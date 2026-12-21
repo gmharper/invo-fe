@@ -1,5 +1,9 @@
-import { memo, useEffect, useState } from "react";
+import { memo, useContext, useEffect } from "react";
 
+import { AppContext } from "@/App";
+import { generateId } from "@/schema/generateId";
+
+// COMPONENTS
 import { 
     ItemOptionsBar, ItemProperties,
     ItemData,
@@ -12,14 +16,18 @@ import {
 import { Group, Panel } from "react-resizable-panels";
 import { FilebarItem } from "../filebar/index";
 import { Tooltip } from "react-tooltip";
+import { PlusIcon } from "@heroicons/react/24/outline";
+import { ArrowDropDown, ArrowRight } from "@mui/icons-material";
 
 // STATE
 import { useItemsStore, useUIStore } from "@/state";
 import type { StoredItem } from "@/schema/item/itemSchema";
-import { ArrowDropDown, ArrowRight } from "@mui/icons-material";
 const { setProperty } = useUIStore.getState();
+const { createEmptyItem } = useItemsStore.getState();
 
 const PageItemMain = memo(function PageItemMain() {
+    const { loggedInUsername } = useContext(AppContext);
+
     const hydrated = useItemsStore(s => s.hydrated);
 
     const props = useUIStore(s => s.pageItemProps);
@@ -50,14 +58,20 @@ const PageItemMain = memo(function PageItemMain() {
     }, []);
 
     return (
-        <div className={'relative flex w-full h-full ring-1 rounded-xl overflow-hidden mr-2'}>
+        <div className={'panel2 relative flex w-full h-full ring-1 rounded-xl overflow-hidden mr-2'}
+            style={{
+                opacity: "100%"
+            }}
+        >
             <Group>
                 <Panel collapsible defaultSize='250px' minSize='150px' maxSize='400px'>
                     <FilebarItem />
                 </Panel>
 
+            {
+                selectedItem ?
                 <Panel>
-                    <div className='flex flex-col w-full h-full space-y-2 bg-black'>
+                    <div className='panel flex flex-col w-full h-full space-y-2'>
                         <ItemOptionsBar item={item}/>
 
                         <div className='flex w-full px-2'>
@@ -80,7 +94,6 @@ const PageItemMain = memo(function PageItemMain() {
 
                         <ItemTabs 
                             _id={selectedItem ?? null} 
-                            itemType={item?.type} 
                             dataTabs={item?.data ?? new Map([])}
                             selectedData={item?.selectedData ?? null}
                         />
@@ -100,6 +113,29 @@ const PageItemMain = memo(function PageItemMain() {
                         </div>
                     </div>
                 </Panel>
+                :
+                <Panel>
+                    <div className='flex flex-col w-full h-full space-y-4 items-center justify-center'>
+                        <p className='text text-lg font-bold'>Create or select an item to get started.</p>
+
+                        <div className='panel2 flex flex-row w-64 h-10 ring-1 rounded-md space-x-2 items-center justify-center cursor-pointer hover:bg-zinc-900'
+                            onClick={() => {
+                                const newItem = {
+                                    _id: generateId(),
+                                    history: generateId(),
+                                    author: loggedInUsername ?? "guest"
+                                };
+
+                                createEmptyItem({ ...newItem });
+                                setProperty('pageItemProps', { selectedItem:newItem._id });
+                            }}
+                        >
+                            <p className='flex text-sm select-none'>Create empty Item</p>
+                            <PlusIcon className='w-6 h-6' />
+                        </div>
+                    </div>
+                </Panel>
+            }
             </Group>
 
             <Tooltip id='page_item_tooltip' place='bottom' />

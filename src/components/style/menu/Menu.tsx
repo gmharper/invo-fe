@@ -3,14 +3,16 @@ import { Z } from "@/tools";
 
 import { useMenusStore } from "@/state";
 
-const bodyStyling = 'panel2 flex flex-row rounded-sm space-x-1 ring-1 ring-zinc-800 shadow-md shadow-black';
+const bodyStyling = 'panel2 flex flex-row space-x-1 shadow-md shadow-black ';
 
-const Menu = memo(function Menu({ id, menu, children=<></>, hoverable=false, isFloating=false }:{ 
+const Menu = memo(function Menu({ id, menu, children=<></>, hoverable=false, isFloating=false, pointerEvents=true, styling='rounded-sm ring-1 ring-zinc-800' }:{ 
     id: string,
     menu: any,
     children?: React.JSX.Element,
     hoverable?: boolean,
-    isFloating?:boolean
+    isFloating?:boolean,
+    pointerEvents?:boolean
+    styling?:string
 }):React.JSX.Element {
     let menuState;
 
@@ -29,7 +31,7 @@ const Menu = memo(function Menu({ id, menu, children=<></>, hoverable=false, isF
     return (
         <>
         { isFloating?
-            <div className={bodyStyling}
+            <div className={bodyStyling +styling}
                 style={{ 
                     visibility: 'hidden',
                     position: 'fixed',
@@ -37,7 +39,7 @@ const Menu = memo(function Menu({ id, menu, children=<></>, hoverable=false, isF
                     left: '50%',
                     transform: 'translate(-50%, -50%)',
                     zIndex: Z['canvas_menus'],
-                    pointerEvents: hoverable? 'none' : 'auto'
+                    pointerEvents: hoverable? 'none' : pointerEvents? 'auto' : 'none'
                 }}
                 ref={menu.refs.setFloating}
                 { ...menu.getFloatingProps() }
@@ -48,11 +50,11 @@ const Menu = memo(function Menu({ id, menu, children=<></>, hoverable=false, isF
                 { children }
             </div>
             :
-            <div className={bodyStyling}
+            <div className={bodyStyling +styling}
                 style={{
                     visibility: 'hidden',
                     zIndex: Z['menus'],
-                    pointerEvents: hoverable? 'none' : 'auto',
+                    pointerEvents: hoverable? 'none' : pointerEvents? 'auto' : 'none',
                     ...menu.floatingStyles
                 }}
                 ref={menu.refs.setFloating}

@@ -1,21 +1,22 @@
 // IMPORTS
-import React, { memo, useCallback, useContext } from "react";
+import React, { memo, useContext } from "react";
 
 // SCRIPTS
-import createEmptyItem from "@/scripts/create/createEmptyItem";
 import uploadToItem from "@/scripts/utility/upload/uploadToItem" 
 
 // COMPONENTS
 
 
 // STATE
-import { useMenusStore, useInventoriesStore } from "@/state";
+import { useMenusStore, useInventoriesStore, useItemsStore } from "@/state";
 const { openMenu } = useMenusStore.getState();
 const { setSlot } = useInventoriesStore.getState();
+const { createEmptyItem } = useItemsStore.getState();
 
 // TYPES
 import { PlusIcon, ArrowUpTrayIcon, ClipboardIcon, FolderIcon } from "@heroicons/react/24/outline";
 import { AppContext } from "@/App";
+import { generateId } from "@/schema/generateId";
 
 const entryStyling = 'panel2 flex flex-row w-64 h-7 ring-1 rounded-sm items-center cursor-pointer px-2 overflow-hidden';
 const pStyling = 'text flex w-full h-full text-sm items-center justify-center select-none truncate';
@@ -27,12 +28,6 @@ const NewItemPanel = memo(function NewItemPanel({ inventoryId, slotIdx }:{
     slotIdx:number|null|undefined
 }) {
     const { loggedInUsername } = useContext(AppContext);
-
-    const createEmpty = useCallback(() => {
-        if (!inventoryId || slotIdx===null || slotIdx===undefined || slotIdx < 0) return;
-
-        createEmptyItem(inventoryId, slotIdx, loggedInUsername);
-    }, [inventoryId, slotIdx]);
 
     const Uploader = ({ type, text }:{ type:string, text:string }):React.JSX.Element => {
         return (
@@ -61,7 +56,16 @@ const NewItemPanel = memo(function NewItemPanel({ inventoryId, slotIdx }:{
             <div className='flex flex-col w-full h-full items-center space-y-2 p-8'>
                 <div className={entryStyling}
                     onClick={() => { 
-                        createEmpty();
+                        if (!inventoryId || slotIdx===null || slotIdx===undefined) return;
+
+                        const newItem = {
+                            _id: generateId(),
+                            history: generateId(),
+                            author: loggedInUsername
+                        };
+
+                        createEmptyItem(newItem);
+                        setSlot(inventoryId, slotIdx, { item:newItem._id });
                     }}
                 >
                     <p className={pStyling}>{ 'Create new empty item' }</p>

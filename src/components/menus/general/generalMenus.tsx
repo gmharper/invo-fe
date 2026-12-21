@@ -5,6 +5,8 @@ import { useMenu } from "@/scripts/hooks";
 // COMPONENTS
 import { FloatingPortal } from "@floating-ui/react";
 
+import QuickStartModal from "./quickStartModal";
+
 import ConfirmModal from "./confirmModal";
 import RenameModal from "./renameModal";
 
@@ -31,6 +33,7 @@ import PrioritiesMenu from "./prioritiesMenu";
 import CustomViewsModal from "./customViewsModal";
 
 const GeneralMenus = memo(function GeneralMenus() {
+    const quickStartModal = useMenu('bottom');
     const confirmModal = useMenu('bottom');
     const renameModal = useMenu('bottom');
 
@@ -58,6 +61,11 @@ const GeneralMenus = memo(function GeneralMenus() {
 
     return (
         <>
+            {/* FLOATING MODALS */}
+            <FloatingPortal>
+                <QuickStartModal menu={quickStartModal} />
+            </FloatingPortal>
+
             <FloatingPortal>
                 <ConfirmModal menu={confirmModal} />
             </FloatingPortal>

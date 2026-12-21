@@ -82,7 +82,11 @@ const PageHome = memo(function PageHome() {
                     </div>
                 </div>
 
-                <div className='relative flex flex-row items-center justify-start px-2'>
+                <div className='relative flex flex-row items-center justify-start px-2'
+                    onClick={() => {
+                        navigate("/documentation")
+                    }}
+                >
                     <p className={'text flex text-sm font-bold hover:underline cursor-pointer justify-start'}>View the full documentation here</p>
                     <ArrowRight className='icon flex h-full justify-center items-center' />
                 </div>
@@ -100,7 +104,7 @@ const PageHome = memo(function PageHome() {
 
     const SignInButton = () => {
         return (
-            <div className={buttonStyling +'ring-white w-50 bg-green-600 shadow-sm shadow-black'}
+            <div className={buttonStyling +'ring-white w-50 bg-gradient-to-br from-[#42f54e] to-[#7e22ce] shadow-[0_6px_18px_rgba(147,51,234,0.35)]'}
                 onClick={() => { 
                     if (isLoggedIn) navigate("/dashboard")
                     else navigate('/login');
@@ -125,13 +129,15 @@ const PageHome = memo(function PageHome() {
     };
 
     return (
-        <div className='relative flex w-screen min-h-screen h-screen'>
+        <div className='relative flex w-screen min-h-screen h-screen'
+            style={{ pointerEvents:"none" }}
+        >
             <Background speed={1} dots shapes />
 
             <Shapes />
 
             <div className='relative flex flex-col w-full py-8 items-center overflow-y-scroll'>     
-                <div className='relative flex flex-col max-w-320 xl:w-320 w-240 min-h-300 items-center ring-1 rounded-xl overflow-hidden mb-32'
+                <div className='relative flex flex-col max-w-300 xl:w-300 w-200 min-h-300 items-center ring-1 rounded-xl overflow-hidden mb-32'
                     style={{ background: theme?.type==='dark'? 'rgba(5, 5, 5, 1)' : 'rgba(255, 255, 255, 1)' }}
                 >
                     <div className='relative bg-dots flex w-full'>
@@ -170,23 +176,23 @@ const PageHome = memo(function PageHome() {
                         { /* BACKGROUND */ }
                         <div className='absolute inset-0 w-full h-full pointer-events-none' />
                         
-                        <div className='flex flex-row h-8 ring-1 rounded-lg overflow-hidden'>
-                            <div className={'flex w-30 h-full border-r-1 border-zinc-900 items-center justify-center cursor-pointer ' +(selectedTab==='inventories'? 'accent' : 'panel2')}
+                        <div className='flex flex-row h-8 ring-1 rounded-lg overflow-hidden shadow-[0_6px_18px_rgba(147,51,234,0.35)]'>
+                            <div className={'flex w-30 h-full border-r-1 border-zinc-900 items-center justify-center cursor-pointer ' +(selectedTab==='inventories'? 'bg-gradient-to-br from-[#251c4d] to-[#7e22ce]' : 'panel2')}
                                 onClick={() => { setSelectedTab("inventories") }}
                             >
-                                <p className='text select-none'>Inventories</p>
+                                <p className={'select-none '+(selectedTab==='inventories'? 'text-white font-bold' : 'text')}>Inventories</p>
                             </div>
 
-                            <div className={'flex w-30 h-full border-r-1 border-zinc-900 items-center justify-center cursor-pointer ' +(selectedTab==='items'? 'accent' : 'panel2')}
+                            <div className={'flex w-30 h-full border-r-1 border-zinc-900 items-center justify-center cursor-pointer ' +(selectedTab==='items'? 'bg-gradient-to-br from-[#251c4d] to-[#7e22ce]' : 'panel2')}
                                 onClick={() => { setSelectedTab("items") }}
                             >
-                                <p className='text select-none'>Items</p>
+                                <p className={'select-none '+(selectedTab==='items'? 'text-white font-bold' : 'text')}>Items</p>
                             </div>
 
-                            <div className={'flex w-30 h-full items-center justify-center cursor-pointer ' +(selectedTab==='nodes'? 'accent' : 'panel2')}
+                            <div className={'flex w-30 h-full items-center justify-center cursor-pointer ' +(selectedTab==='nodes'? 'bg-gradient-to-br from-[#251c4d] to-[#7e22ce]' : 'panel2')}
                                 onClick={() => { setSelectedTab("nodes") }}
                             >
-                                <p className='text select-none'>Nodes</p>
+                                <p className={'select-none '+(selectedTab==='nodes'? 'text-white font-bold' : 'text')}>Nodes</p>
                             </div>
                         </div>
                     </div>

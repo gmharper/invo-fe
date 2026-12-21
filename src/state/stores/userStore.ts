@@ -83,13 +83,15 @@ export const useUserStore = create<UserState>() (
             },
 
             hydrateFromData: (data) => {
-                const dataParsed = StoredUserSchema.parse(data);
-
-                return { 
-                    ...dataParsed, 
-                    hydrated: true,
-                    startup: true
-                };
+                set(s => {
+                    const dataParsed = StoredUserSchema.parse(data);
+    
+                    return { 
+                        ...dataParsed, 
+                        hydrated: true,
+                        startup: true
+                    };
+                })
             },
 
             getUser: () => {

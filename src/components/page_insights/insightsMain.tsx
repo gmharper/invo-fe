@@ -1,12 +1,21 @@
-import { memo } from "react";
+import { memo, useContext } from "react";
+
+import { AppContext } from "@/App";
 
 import { FilebarInsights } from "../filebar/index";
 import { InsightsOptionsBar, InsightsPanel } from "./";
 import { Group, Panel } from "react-resizable-panels";
+import { PlusIcon } from "@heroicons/react/24/outline";
 
+// STATE
 import { useInsightsStore, useUIStore, type StoredInsight } from "@/state";
+import { generateId } from "@/schema/generateId";
+const { setProperty } = useUIStore.getState();
+const { createEmptyInsight } = useInsightsStore.getState();
 
 const PageInsightsMain = memo(function() {
+    const { loggedInUsername } = useContext(AppContext);
+
     const selected:string|null|undefined = useUIStore(s => s.pageInsightsProps?.selectedInsight);
 
     const insight:StoredInsight|null = useInsightsStore(s => {
@@ -28,6 +37,8 @@ const PageInsightsMain = memo(function() {
                     <FilebarInsights />
                 </Panel>
 
+            {
+                selected ?
                 <Panel>
                     <div className='panel flex flex-col w-full h-210 p-2 space-y-2'>
                         <InsightsOptionsBar props={props} />
@@ -52,6 +63,30 @@ const PageInsightsMain = memo(function() {
                         </div>
                     </div>
                 </Panel>
+                :
+                <Panel>
+                    <div className='flex flex-col w-full h-full space-y-4 items-center justify-center'>
+                        <p className='text text-lg font-bold'>Create or select an insight to get started.</p>
+
+                        <div className='flex flex-row w-64 h-10 ring-1 rounded-md space-x-2 items-center justify-center cursor-pointer hover:bg-zinc-900'
+                            onClick={() => {
+                                const newInsight = {
+                                    _id: generateId(),
+                                    history: generateId(),
+                                    author: loggedInUsername ?? "guest"
+                                };
+
+                                createEmptyInsight({ ...newInsight })
+                                setProperty('pageInsightsProps', { selectedInsight:newInsight._id });
+                            }}
+                        >
+                            <p className='flex text-sm select-none'>Create empty insight</p>
+                            <PlusIcon className='w-6 h-6' />
+                        </div>
+                    </div>
+                </Panel>
+            }
+
             </Group>
         </div>
     )

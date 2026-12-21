@@ -94,7 +94,7 @@ const OpenFilesBar = memo(function OpenFilesBar() {
         };
 
         return (
-            <div className={'flex flex-row min-w-16 max-w-50 h-full ring-1 rounded-sm items-center space-x-1 cursor-pointer hovered px-1 ' +(isSelected()? 'accent' : 'panel2')}
+            <div className={'flex flex-row min-w-16 max-w-50 h-full ring-1 rounded-sm items-center space-x-1 cursor-pointer hovered px-1 ' +(isSelected()? 'bg-gradient-to-br from-[#6258E8] to-[#4338CA] shadow-[0_6px_18px_rgba(79,70,229,0.35)] ' : 'panel2')}
                 onPointerEnter={() => { setHovered(true) }}
                 onPointerLeave={() => { setHovered(false) }}
                 onClick={(e:any) => { 

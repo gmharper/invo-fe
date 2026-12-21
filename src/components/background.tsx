@@ -1,10 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+
+import { useInertia } from "@/scripts/hooks/physics/useInertia";
 
 import GradFlow from "gradflow";
 import { Squares2X2Icon } from "@heroicons/react/24/outline";
 import { Category, Inventory2, DataObject, Memory, QueryStats } from "@mui/icons-material";
 
 import { useUIStore } from "@/state";
+
+interface DragState {
+    pointerId: number;
+    mouseX: number;
+    mouseY: number;
+    elementX: number;
+    elementY: number;
+};
 
 export function Shapes() {
     const theme = useUIStore(s => s.theme);
@@ -16,34 +26,135 @@ export function Shapes() {
         else setShapeColor('#010101')
     }, [theme?.type]);
 
+    const Shape = ({ icon, pos={ left:0, right:null, top:0 }, scale, duration=6, offset=0, rotation=0 }:{
+        icon:React.JSX.Element,
+        pos:{ left:number|null, right:number|null, top:number },
+        scale:number,
+        duration?:number,
+        offset?:number,
+        rotation?:number
+    }) => {
+        const inertia = useInertia({
+            stiffness: 100,
+            damping: 10,
+            bounce: 1.3
+        });
+
+        const shapeRef = useRef<HTMLDivElement | null>(null);
+        const dragRef = useRef<DragState | null>(null);
+
+        const containerStyle: CSSProperties = {
+            position: "absolute",
+            left: pos.left ?? 'auto',
+            right: pos.right ?? 'auto',
+            top: pos.top,
+            width: scale,
+            height: scale,
+            transform: `rotate(${rotation}deg)`,
+            pointerEvents: "auto",
+            touchAction: "none"
+        };
+
+        const animationStyle: CSSProperties = {
+            width: "100%",
+            height: "100%",
+            pointerEvents: "auto",
+            animationDuration: `${duration}s`,
+            animationDelay: `${-offset}s`
+        };
+
+        function handlePointerDown(e:any) {
+            if (e.button !== 0 || dragRef.current) return;
+            console.log("holding shape!")
+
+            const element = shapeRef.current;
+            if (!element) return;
+
+            dragRef.current = {
+                pointerId: e.pointerId,
+                mouseX: e.clientX,
+                mouseY: e.clientY,
+                elementX: element.offsetLeft,
+                elementY: element.offsetTop
+            };
+
+            e.currentTarget.setPointerCapture(e.pointerId);
+        };
+
+        function handlePointerMove(e:any) {
+            const drag = dragRef.current;
+            const element = shapeRef.current;
+
+            if (!drag || !element || drag.pointerId !== e.pointerId) {
+                return;
+            }
+
+            const deltaX = e.clientX - drag.mouseX;
+            const deltaY = e.clientY - drag.mouseY;
+
+            element.style.left = `${drag.elementX + deltaX}px`;
+            element.style.top = `${drag.elementY + deltaY}px`;
+        };
+
+        function handlePointerUp(e:any) {
+            if (dragRef.current?.pointerId !== e.pointerId) return;
+
+            dragRef.current = null;
+
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+            }
+        };
+
+        return (
+            <div className='shape-container' 
+                style={containerStyle}
+                // ref={shapeRef}
+                { ...inertia }
+                // onPointerDown={(e:any) => handlePointerDown(e)}
+                // onPointerMove={(e:any) => handlePointerMove(e)}
+                // onPointerUp={(e:any) => handlePointerUp(e)}
+                // onPointerCancel={handlePointerUp}
+                // onLostPointerCapture={() => {
+                //     dragRef.current = null;
+                // }}
+            >
+                <div className={'animated-shape'} style={animationStyle}>
+                { icon }
+                </div>
+            </div>
+        )
+    };
+
     return (
-        <div className='absolute flex w-full h-[1000px]'
-            style={{ backgroundColor:"transparent" }}
+        <div className='absolute flex w-full h-full'
+            style={{ pointerEvents: "none" }}
         >
-            <div className='flex w-full h-full'>
-                <Squares2X2Icon className='absolute top-0 -left-35 w-[550px] h-[550px] origin-center rotate-12 opacity-100 3xl:opacity-100'
-                    style={{ color:shapeColor }}
+            <div className='relative flex w-full h-full'>
+                <Shape pos={{ left:35, right:null, top:0 }} scale={350.0} duration={20} rotation={12}
+                    icon={<Squares2X2Icon className='flex w-full h-full' style={{color:shapeColor }} />}
                 />
 
-                <Inventory2 className='absolute top-8/15 left-13 min-w-[150px] min-h-[150px] -rotate-7'
-                    style={{ color:shapeColor }}
+                <Shape pos={{ left:35, right:null, top:500 }} scale={150.0} offset={2} duration={13} rotation={-7}
+                    icon={<Inventory2 className='flex min-w-full min-h-full' style={{color:shapeColor }} />}
                 />
 
-                <DataObject className='absolute bottom-0 left-15 min-w-[300px] min-h-[300px] -rotate-14'
-                    style={{ color:shapeColor }}
+                <Shape pos={{ left:95, right:null, top:750 }} scale={150.0} offset={4} duration={16} rotation={-14}
+                    icon={<DataObject className='flex min-w-full min-h-full' style={{color:shapeColor }} />}
                 />
 
-                <Memory className='absolute top-20 -right-0 min-w-[300px] min-h-[300px] rotate-8 opacity-0 md:opacity-100'
-                    style={{ color:shapeColor }}
+                <Shape pos={{ left:null, right:50, top:80 }} scale={230.0} offset={5} duration={18} rotation={8}
+                    icon={<Memory className='flex min-w-full min-h-full' style={{color:shapeColor }} />}
                 />
 
-                <QueryStats className='absolute top-7/19 right-13 min-w-[200px] min-h-[200px]'
-                    style={{ color:shapeColor }}
+                <Shape pos={{ left:null, right:90, top:380 }} scale={150.0} offset={1} duration={16} rotation={8}
+                    icon={<QueryStats className='flex min-w-full min-h-full' style={{color:shapeColor }} />}
                 />
 
-                <Category className='absolute bottom-15 right-8 min-w-100 min-h-100 -rotate-9 opacity-0 md:opacity-100' 
-                    style={{ color:shapeColor }}
+                <Shape pos={{ left:null, right:100, top:560 }} scale={320.0} offset={6} duration={12} rotation={-9}
+                    icon={<Category className='flex min-w-full min-h-full' style={{color:shapeColor }} />}
                 />
+
             </div>
         </div>
     )

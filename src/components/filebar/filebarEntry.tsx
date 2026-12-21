@@ -43,7 +43,7 @@ const FilebarEntry = memo(function FilebarEntry({ id, icon, name, hint, isSelect
     // }, [editing]);
 
     return (
-        <div className={'hovered flex flex-row w-full min-h-5 h-5 items-center rounded-sm cursor-pointer ' +(isSelected && 'selected')}
+        <div className={'hovered flex flex-row w-full min-h-5 h-5 items-center rounded-lg cursor-pointer ' +(isSelected && 'bg-gradient-to-br from-[#6258E8] to-[#4338CA] shadow-[0_6px_18px_rgba(79,70,229,0.35)]')}
             onClick={() => { 
                 if (onSelect) onSelect(id);
             }}
@@ -75,12 +75,12 @@ const FilebarEntry = memo(function FilebarEntry({ id, icon, name, hint, isSelect
                     //onDoubleClick={() => setEditing(!editing)}
                 />
                 :
-                <p className='text text-xs truncate select-none px-2'>{ name }</p>
+                <p className={'text-xs truncate select-none px-2 ' +(isSelected? 'text-white' : 'text')}>{ name }</p>
             }
 
             <div className='flex-1'/>
 
-            <p className='hint text-xs truncate select-none px-2'>{ hint }</p>
+            <p className={'text-xs truncate select-none px-2 ' +(isSelected? 'text-white' : 'hint')}>{ hint }</p>
         </div>
     )
 });

@@ -1,6 +1,9 @@
 import { create } from "zustand";
 import { subscribeWithSelector } from 'zustand/middleware';
 import { z } from 'zod';
+import { insightCreated } from "../signals";
+import { ObjectIdSchema } from "@/schema/z";
+import { generateId } from "@/schema/generateId";
 
 const InsightPanelSchema = z.object({
     selectedItem: z.string().nullable().optional(),
@@ -16,16 +19,24 @@ const defaultInsightPanel = {
 };
 
 const StoredInsightSchema = z.object({
+    _id: ObjectIdSchema.optional(),
     view: z.number().min(0).max(1).optional(),
     panels: z.array(InsightPanelSchema).optional()
 });
 export type StoredInsight = z.infer<typeof StoredInsightSchema>;
+
+export const defaultInsight = {
+    _id: generateId(),
+    view: 0,
+    panels: []
+};
 
 type InsightsState = {
     hydrated: boolean,
     insights: Map<string, StoredInsight>,
     insightsIds: Set<string>,
 
+    createEmptyInsight: (insight?:any) => void,
     addInsight: (id:string, insight:any) => void,
     deleteInsight: (id:string) => void,
     setInsight: (id:string, value:any) => void,
@@ -48,6 +59,26 @@ export const useInsightsStore = create<InsightsState>() (
             ...defaultInsightsState,
             hydrated: false,
 
+            createEmptyInsight: (insight) => {
+                set(s => {
+                    if (!insight.hasOwnProperty("_id") || !insight._id) return s;
+                    const useInsight = insight ?? {};
+
+                    const next = new Map(s.insights);
+                    const insightsIds = new Set(s.insightsIds);
+
+                    const newInsight = { ...defaultInsight, ...useInsight };
+
+                    const _id:string = insight._id;
+                    next.set(_id, newInsight);
+                    insightsIds.add(_id);
+
+                    insightCreated.emit(_id, newInsight);
+
+                    return { workflows:next, insightsIds };
+                })
+            },
+
             addInsight: (id, insight) =>
                 set(s => {
                     if (!id || !insight) return s;
@@ -59,6 +90,8 @@ export const useInsightsStore = create<InsightsState>() (
 
                     next.set(id, parsed);
                     ids.add(id);
+
+                    insightCreated.emit(id, insight);
 
                     return { insights:next, insightsIds:ids };
                 }),

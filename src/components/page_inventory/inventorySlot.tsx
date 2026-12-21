@@ -97,7 +97,7 @@ const Slot = memo(function Slot({
 
     return (
         <div className={'flex rounded-sm place-items-center cursor-pointer select-none '
-                +(isSelected? 'ring-4 selected_outline ' : 'ring-1 hover:ring-2 hover:ring-fuchsia-500 ')
+                +(isSelected? 'ring-4 selected_outline shadow-[0_6px_18px_rgba(79,70,229,0.35)] ' : 'ring-1 hover:ring-2 hover:ring-fuchsia-500 ')
             }
             style={{
                 backgroundColor: hydrated? (item?.color ?? "var(--panel2)") : "var(--panel2)"

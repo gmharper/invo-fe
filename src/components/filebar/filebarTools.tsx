@@ -1,5 +1,7 @@
 import { memo } from "react";
 
+import { useNavigate } from "react-router";
+
 // COMPONENTS
 import FilebarEntry from "./filebarEntry";
 import FilebarSearch from "./filebarSearch";
@@ -10,11 +12,14 @@ import { useUIStore } from "@/state";
 const { setProperty } = useUIStore.getState();
 
 const FilebarTools = memo(function FilebarTools() {
+    const navigate = useNavigate();
+
     const props:Record<string, any>|undefined = useUIStore(s => s.filebarPanel?.toolsProps);
     const selected:string|undefined = useUIStore(s => s.pageToolsProps?.selectedTool);
 
     const entries = {
-        'api_assistant':    { name: 'Api Assistant' }
+        'api_assistant':    { name: 'API Assistant' },
+        'prompt':           { name: 'OpenAI Prompter'}
     };
 
     return (
@@ -40,6 +45,7 @@ const FilebarTools = memo(function FilebarTools() {
                             isSelected={selected===key}
                             onSelect={() => {
                                 setProperty('pageToolsProps', { selectedTool:key });
+                                navigate("/tools/" +key)
                             }}
                         />
                     )

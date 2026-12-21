@@ -54,10 +54,12 @@ const WorkflowOptionsMenu = memo(function WorkflowOptionsMenu({ menu }:{ menu:an
         'delete_workflow':  { id:'delete_workflow', name:'Delete workflow', icon:<XMarkIcon className={iconStyling} />,
             onClick:() => {
                 if (!props || !props.hasOwnProperty("id") || !props.id) return;
-                deleteWorkflow(props.id)
+                deleteWorkflow(props.id);
+                setProperty('selectedWorkflow', null);
             }
         }
-    }
+    };
+    
     return (
         <Menu id={'workflowOptions'} menu={menu}>
             <MenuBasic entries={entries} />

@@ -1,26 +1,22 @@
 import { memo, useContext } from "react";
 
 // COMPONENTS
-import { ItemSelector, ItemTabs } from ".";
 import { ArrowLeftIcon, StarIcon } from "@heroicons/react/24/outline";
 import { StarIcon as StarIconSolid } from "@heroicons/react/24/solid";
-import { ArrowDropDown } from "@mui/icons-material";
 import OpenOptionsButton from "../style/openOptionsButton";
-import { ItemTypeSelector } from "../style/item";
 
 // STATE
 import type { StoredItem } from "@/schema/item/itemSchema";
 import { useItemsStore, useMenusStore, useUIStore, useUserStore } from "@/state";
 const { toggleMenu } = useMenusStore.getState();
-const { setItem, setItemProp } = useItemsStore.getState();
-const { setProperty } = useUIStore.getState();
+const { setItem } = useItemsStore.getState();
 const { setFavourites } = useUserStore.getState();
 
 const ItemOptionsBar = memo(function ItemOptionsBar({ item }:{ item:StoredItem|null|undefined }) {
     const isFavourited:boolean|undefined = useUserStore(s => { 
         if (!s.favourites || !s.favourites.items || !item || !item._id) return false;
 
-        return s.favourites?.items?.includes(item._id);
+        return s.favourites?.items?.has(item._id);
     });
 
     function onColorChanged(props:any) {

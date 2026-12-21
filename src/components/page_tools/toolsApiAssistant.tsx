@@ -1,7 +1,8 @@
 import { memo } from "react";
 
+import { useLocation } from "react-router";
+
 // COMPONENTS
-CircularProgress
 import { BookmarkIcon } from "@heroicons/react/24/outline";
 import { CircularProgress } from "@mui/material";
 import { ArrowDropDown, Refresh } from "@mui/icons-material";
@@ -17,33 +18,17 @@ const buttonStyling = 'panel2 hovered flex w-7 h-7 ring-1 rounded-sm items-cente
 const ToolsApiAssistant = memo(function ToolsApiAssistant() {
     const hydrated = useUserStore(s => s.hydrated);
 
+    const location = useLocation();
+
     const savedUrls = useUserStore(s => s.savedUrls);
     const selected = useUIStore(s => s.pageToolsProps?.api_assistant?.selected);
 
     //const url = savedUrls?.get(selected);
 
-    const urls = new Map([
-        ['1', { url:'', name:"", description:"" }],
-        ['2', { url:'', name:"", description:"" }],
-        ['3', { url:'', name:"", description:"" }],
-        ['4', { url:'', name:"", description:"" }],
-        ['5', { url:'', name:"", description:"" }]
-    ])
-
-    const url = selected? savedUrls?.get(selected) : null
+    const url = selected? savedUrls?.get(selected) : null;
 
     return (
         <div className='flex flex-col w-full h-full space-y-2 p-4'>
-            { /* NAME */ }
-            <div className='flex flex-row h-6 space-x-2'>
-                <input className='input flex w-64 h-full items-center text-sm px-1 ring-1 rounded-sm'
-                    value={url?.name ?? ""}
-                    onChange={(e:any) => { 
-
-                    }}
-                />
-            </div>
-
             { /* URL */ }
             <div className='flex flex-row h-7 space-x-2'>
                 <p className='text flex h-full text-sm items-center select-none'>Url path:</p>
@@ -59,19 +44,6 @@ const ToolsApiAssistant = memo(function ToolsApiAssistant() {
                     onClick={() => {}}
                 >
                     <BookmarkIcon className='icon p-1'/>
-                </div>
-
-                { /* SAVED URLS SELECTOR */ }
-                <div className='panel2 flex w-32 h-full ring-1 rounded-sm items-center px-1 cursor-pointer'
-                    onClick={(e:any) => { toggleMenu('savedUrls', { el:e.currentTarget, 
-                        onClick:(props:any) => { 
-                            
-                        } 
-                    })}}
-                >
-                    <p className='flex w-full h-full items-center text-sm'>Saved urls</p>
-                    <div className='flex-1'/>
-                    <ArrowDropDown />
                 </div>
 
                 <div className={buttonStyling}

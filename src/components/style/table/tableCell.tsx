@@ -31,7 +31,7 @@ const TableCell = memo(function TableCell({ tableId, props, cell, entry, rowIdx,
             style={{
                 minWidth: 16,
                 width: width ?? 100,
-                backgroundColor: props?.selected.has(index)? 'gray' : 'transparent',
+                backgroundColor: 'transparent',
                 // @ts-ignore
                 "--tw-ring-color": 'white'
             }}

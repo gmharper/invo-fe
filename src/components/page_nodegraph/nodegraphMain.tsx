@@ -9,6 +9,7 @@ import {
     NodegraphOptionsBar,
     PropertiesPanel
 } from '.';
+import { PlusIcon } from "@heroicons/react/24/outline";
 
 import { getNodeTemplate } from "@/types/node";
 import { recenterCanvas, getCanvasCenter, getRelativeMousePosition, usePanAndZoom } from "@/scripts/canvas";
@@ -276,39 +277,59 @@ const PageNodegraphMain = memo(function NodegraphMain() {
     const selectedWorkflow:string|null|undefined = useCanvasStore(s => s.selectedWorkflow);
 
     return (
-        <div className={'relative flex w-full h-full ring-1 rounded-xl overflow-hidden mr-2'}>
+        <div className={'panel2 relative flex w-full h-full ring-1 rounded-xl overflow-hidden mr-2'}>
             <Group>
                 <Panel defaultSize='200px' minSize='150px' maxSize='300px'>
                     <FilebarNodegraph />
                 </Panel>
 
+            {
+                selectedWorkflow ? 
+                <>
+                    <Panel>
+                        <CanvasProvider>
+                            { /* CANVAS */ }
+                            <NodegraphCanvas />
+
+                            {/*  NODES */}
+                            <NodegraphNodes selectedWorkflow={selectedWorkflow} />
+
+                            { /* LINKS */ }
+                            <NodegraphLinks selectedWorkflow={selectedWorkflow} />
+
+                            { /* CURRENT LINK */ }
+                            <ActiveLink />
+
+                            { /* OPTIONS BAR */ }
+                            <NodegraphOptionsBar />
+
+                            { /* MENUS */ }
+                            <NodegraphMenus />
+
+                            { /* PROPERTIES PANEL */ }
+                        </CanvasProvider>
+                    </Panel>
+
+                    <Panel defaultSize='200px' minSize='100px' maxSize='300px' collapsible>
+                        <PropertiesPanel />
+                    </Panel>
+                </>
+                :
                 <Panel>
-                    <CanvasProvider>
-                        { /* CANVAS */ }
-                        <NodegraphCanvas />
+                    <div className='flex flex-col w-full h-full space-y-4 items-center justify-center'>
+                        <p className='text text-lg font-bold'>Create or select a workflow to get started.</p>
 
-                        {/*  NODES */}
-                        <NodegraphNodes selectedWorkflow={selectedWorkflow} />
+                        <div className='panel2 flex flex-row w-64 h-10 ring-1 rounded-md space-x-2 items-center justify-center cursor-pointer hover:bg-zinc-900'
+                            onClick={() => {
 
-                        { /* LINKS */ }
-                        <NodegraphLinks selectedWorkflow={selectedWorkflow} />
-
-                        { /* CURRENT LINK */ }
-                        <ActiveLink />
-
-                        { /* OPTIONS BAR */ }
-                        <NodegraphOptionsBar />
-
-                        { /* MENUS */ }
-                        <NodegraphMenus />
-
-                        { /* PROPERTIES PANEL */ }
-                    </CanvasProvider>
+                            }}
+                        >
+                            <p className='flex text-sm select-none'>Create empty workflow</p>
+                            <PlusIcon className='w-6 h-6' />
+                        </div>
+                    </div>
                 </Panel>
-
-                <Panel defaultSize='200px' minSize='100px' maxSize='300px' collapsible>
-                    <PropertiesPanel />
-                </Panel>
+            }
             </Group>
         </div>
     )

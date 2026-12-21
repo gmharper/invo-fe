@@ -10,6 +10,8 @@ import HelpMenu from "./helpMenu";
 
 import MainMenu from "./mainMenu";
 import SearchModal from "./searchModal";
+import SettingsModal from "./settingsModal";
+import LanguagesModal from "./languagesModal";
 import CalendarModal from "./calendarModal";
 import NotificationsModal from "./notificationsModal";
 import OptionsMenu from "./optionsMenu";
@@ -22,6 +24,8 @@ const TopNavbarMenus = memo(function TopNavbarMenus() {
 
     const mainMenu = useMenu('bottom-start', 5);
     const searchModal = useMenu('bottom-start', 5);
+    const settingsModal = useMenu('bottom-start', 5);
+    const languagesModal = useMenu('bottom-start', 5);
     const calendarModal = useMenu('bottom-start', 5);
     const notificationsModal = useMenu('bottom-start', 5);
     const optionsMenu = useMenu('bottom-end', 5);
@@ -51,6 +55,14 @@ const TopNavbarMenus = memo(function TopNavbarMenus() {
             
             <FloatingPortal>
                 <SearchModal menu={searchModal} />
+            </FloatingPortal>
+
+            <FloatingPortal>
+                <SettingsModal menu={settingsModal} />
+            </FloatingPortal>
+
+            <FloatingPortal>
+                <LanguagesModal menu={languagesModal} />
             </FloatingPortal>
 
             <FloatingPortal>

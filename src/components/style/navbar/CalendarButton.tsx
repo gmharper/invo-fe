@@ -3,19 +3,19 @@ import { memo } from "react";
 import { useNavigate } from "react-router";
 
 // COMPONENTS
-import { navbarButton } from ".";
 import { CalendarDaysIcon } from "@heroicons/react/24/outline";
 
 // STATE
 import { useMenusStore, useUIStore } from "@/state";
+import { buttonStyling } from ".";
 const { openMenu, closeMenu } = useMenusStore.getState();
 const { setProperty } = useUIStore.getState();
 
-const CalendarButton = memo(function CalendarButton() {
+const NavbarCalendarButton = memo(function NavbarCalendarButton() {
     const navigate = useNavigate();
 
     return (
-        <div className={navbarButton}
+        <div className={buttonStyling}
             onPointerEnter={(e:any) => {
                 openMenu('calendar', { open:true, el:e.currentTarget });
             }}
@@ -38,4 +38,4 @@ const CalendarButton = memo(function CalendarButton() {
     )
 });
 
-export default CalendarButton
+export default NavbarCalendarButton

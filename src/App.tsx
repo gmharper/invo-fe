@@ -2,7 +2,7 @@
 import { createContext, useEffect, useState, type Dispatch, type SetStateAction, useMemo } from 'react';
 import { StateProvider, ThemeProvider } from './providers';
 
-import { Route, Routes, useLocation } from "react-router";
+import { useLocation } from "react-router";
 import getPathName from "./scripts/utility/getPathName";
 import { login } from './scripts/auth/login.tsx';
 
@@ -16,10 +16,12 @@ import "/node_modules/flag-icons/css/flag-icons.min.css";
 
 // COMPONENTS
 import AppRoutes from "./AppRoutes";
+import { FloatingPortal } from '@floating-ui/react';
+import { Tooltip } from 'react-tooltip';
+import { SparklesIcon } from '@heroicons/react/24/outline';
 
 import { TopNavbar, Menus, SideBar, Background } from "@/components"
 import TopNavbarHome from "./components/top_navbar_home/TopNavbarHome";
-import { PageHome, PageRegister, PageLogin } from "./components/pages";
 import GhostSlot from './components/misc/ghostSlot.tsx';
 
 import OpenFilesBar from "./components/misc/openFilesBar";
@@ -37,7 +39,7 @@ export const AppContext = createContext<AppContext>({} as AppContext);
 import { useUIStore, useMenusStore, useUserStore } from './state';
 
 const { setProperty } = useUIStore.getState();
-const { closeAll } = useMenusStore.getState();
+const { closeAll, toggleMenu } = useMenusStore.getState();
 
 // THESE NEED TO BE INVOKED IN ORDER TO WRITE TO INDEXED DB
 import { 
@@ -179,32 +181,41 @@ function App() {
         <StateProvider>
           <div className='flex flex-col max-w-screen w-screen h-screen items-start justify-start'>
             <Background dots smoke />
+            
             { (destination && (destination[1].length===0 || ['home', 'register', 'login'].includes(destination[1])))? 
               <TopNavbarHome /> : 
+
               <>
                 <TopNavbar /> 
               
-                <div className='relative flex flex-row min-w-full w-full min-h-10 h-10 px-2'>
+                <div className='relative flex flex-row min-w-full w-full min-h-8 h-8 px-2'>
                   <OpenFilesBar />
                   <StatusIndicator />
                 </div>
               </>
             }
 
-            <Routes>
-              <Route path="/" element={<PageHome />} />
-              <Route path="/register" element={<PageRegister />} />
-              <Route path="/login" element={<PageLogin />} />
-            </Routes>
+            <FloatingPortal>
+                <Tooltip id={'top_navbar_tooltip'} place={'bottom'} />
+            </FloatingPortal>
 
             <div className='relative flex flex-row w-full max-h-[90%] h-[90%]'>
-              <SideBar />
-              {/* { 
-                filebarOpen && destination 
-                && ['dashboard', 'inventory', 'item', 'automation', 'nodegraph', 'scheduler', 'tools', 'browse', 'documentation', 'account'].includes(destination[1]) 
-                && <FileBar destination={destination}/> 
-              } */}
-                <AppRoutes />
+              { (destination && (destination[1].length===0 || ['home', 'register', 'login'].includes(destination[1])))? <></> : <SideBar /> }
+              <AppRoutes />
+            </div>
+
+            {/* QUICK START BUTTON */}
+            <div className='menu_button absolute flex flex-row bottom-5 right-5 space-x-4 items-center'
+              style={{ zIndex:9000 }}
+              onClick={(e:any) => { 
+                toggleMenu('quickStart', { el:e.currentTarget });
+                toggleMenu('blurBackdrop', { el:null });
+              }}
+            >
+              <p className='hint text-xs select-none'>demo version</p>
+              <div className='w-8 h-8 bg-zinc-900 ring-1 rounded-full cursor-pointer p-[7px]'>
+                <SparklesIcon />
+              </div>
             </div>
 
             <GhostSlot />

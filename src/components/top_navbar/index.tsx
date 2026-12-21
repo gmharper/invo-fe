@@ -3,7 +3,7 @@ import TopNavbar from "./TopNavbar";
 import OpenSidebarButton from "./OpenSidebarButton";
 import HomeButton from "./HomeButton";
 import CreateButton from "./CreateButton";
-import CalendarButton from "./CalendarButton";
+import CalendarButton from "../style/navbar/CalendarButton";
 import DocumentationButton from "./DocumentationButton";
 import ProfileButton from "./ProfileButton";
 import OptionsButton from "./OptionsButton";

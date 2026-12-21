@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { StoredSlotSchema } from './inventorySlotSchema';
 import { ObjectIdSchema } from '../z';
+import { generateId } from '../generateId';
 
 export const validTypes:Array<string> = [
     'any', 'text', 'imageset', 'calendar',
@@ -24,7 +25,7 @@ export const StoredInventorySchema = z.object({
     color: z.string().optional(),
 
     columns: z.number().min(3).max(16).default(6).optional(),
-    slots: z.array(StoredSlotSchema).default(Array(16).fill({ item:null })),
+    slots: z.array(StoredSlotSchema).default(Array.from({ length: 16 }, () => ({ item:null }))),
     
     linkedFrom: z.string().nullable().optional(),
     clonedFrom: z.string().nullable().optional(),
@@ -43,21 +44,21 @@ export const StoredInventorySchema = z.object({
 export type StoredInventory = z.infer<typeof StoredInventorySchema>;
 
 export const defaultInventory = {
-    _id: "",
-    name: "",
+    _id: generateId(),
+    name: "New Inventory",
     description: "",
     icon: null,
     color: "transparent",
     columns: 6,
-    slots: [],
+    slots: Array.from({ length: 24 }, () => ({ item:null })),
     linkedFrom: null,
     clonedFrom: null,
     permissions: 0,
     collaborators: new Set([]),
     tags: new Set([]),
-    author: "",
+    author: "guest",
     comments: new Set([]),
-    history: "",
+    history: generateId(),
     createdAt: new Date(),
     updatedAt: new Date()
 };

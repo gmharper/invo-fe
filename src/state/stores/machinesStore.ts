@@ -1,8 +1,8 @@
 import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
 
-import { StoredMachineSchema, type StoredMachine } from '@/schema/machine/machineSchema';
-export { StoredMachineSchema, type StoredMachine};
+import { defaultMachine, StoredMachineSchema, type StoredMachine } from '@/schema/machine/machineSchema';
+export { StoredMachineSchema, type StoredMachine };
 import { machineCreated, machineUpdatedDebounced, machineDeleted } from '../signals';
 
 type MachinesState = {
@@ -11,6 +11,7 @@ type MachinesState = {
     machines:Map<string, any>,
     machineIds:Set<string>,
 
+    createEmptyMachine: (machine?:any) => void,
     addMachine: (id:string, machine:any|null) => void,
     deleteMachine: (id:string) => void,
     setMachine: (id:string, value:any) => void,
@@ -29,6 +30,26 @@ export const useMachinesStore = create<MachinesState>() (
         (set, get) => ({
             ...initialState,
             hydrated: false,
+
+            createEmptyMachine: (machine) => {
+                set(s => {
+                    if (!machine.hasOwnProperty("_id") || !machine._id) return s;
+                    if (!machine.hasOwnProperty("author") || !machine.author) return s;
+
+                    const next = new Map(s.machines);
+                    const machineIds = new Set(s.machineIds);
+
+                    const newMachine = { ...defaultMachine, ...machine}
+
+                    const _id:string = machine._id;
+                    next.set(_id, newMachine);
+                    machineIds.add(_id);
+
+                    machineCreated.emit(_id, newMachine);
+
+                    return { machines:next, machineIds };
+                })
+            },
 
             addMachine: (id, machine) => { 
                 set(s => {

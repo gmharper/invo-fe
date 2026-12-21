@@ -51,7 +51,7 @@ function InventoryPanel ({ inventoryId }:{
     });
 
     return (
-        <div className='relative flex flex-col w-full h-full items-center justify-center overflow-hidden'
+        <div className='panel relative flex flex-col w-full h-full items-center justify-center overflow-hidden'
             onDragOver={(e:any) => { e.preventDefault() }}
         >
         { !hydrated? <CircularProgress />
@@ -72,7 +72,7 @@ function InventoryPanel ({ inventoryId }:{
                         { selectedTab==='items'?
                         <div className='flex w-full h-full overflow-x-hidden items-start justify-center py-2 px-1'>
                         { inventory && inventory.slots && inventory.slots.length > 0 &&
-                            <div className={`grid ` +(gridType==='entry'? 'grid-cols-2 gap-x-3 gap-y-3 w-full' : gridType==='row'? 'grid-cols-1 w-full' : `gap-x-2 gap-y-2 ${tw_cols[inventory?.columns ?? 3]}`) } >
+                            <div className={`grid ` +(gridType==='entry'? 'grid-cols-2 gap-x-3 gap-y-3 w-full' : gridType==='row'? 'grid-cols-1 w-full gap-2 ' : `gap-x-2 gap-y-2 ${tw_cols[inventory?.columns ?? 3]}`) } >
                             { inventory.slots.map((_slot, i) => 
                                 <Slot
                                     inventoryId={inventoryId ?? null}
@@ -80,7 +80,7 @@ function InventoryPanel ({ inventoryId }:{
                                     displayType={gridType ?? "grid"}
                                 />
                             ) }
-                                <div className='max-w-16 max-h-16 w-16 h-16 bg-white rounded-xl place-items-center overflow-hidden cursor-pointer focus:bg-blue hover:border-yellow ' 
+                                <div className='panel2 relative flex min-h-18 h-18 min-w-18 w-18 items-center justify-center ring-1 rounded-md cursor-pointer ' 
                                     onClick={() => { 
                                         if (!inventoryId || !inventory || !inventory.slots) return;
 
@@ -97,7 +97,7 @@ function InventoryPanel ({ inventoryId }:{
                                     }}
                                     data-tooltip-id='inventory_panel_tooltip' data-tooltip-content='Add Slot'
                                 >
-                                    <PlusIcon className='text-zinc-500'/>
+                                    <PlusIcon className='w-8 h-8 text-zinc-500'/>
                                 </div>
                             </div>
                         }

@@ -147,6 +147,7 @@ export const formatUser = (user:any) => {
 
     for (const key in user) {
         const typedKey = key as keyof StoredUser;
+        
         if (formattedUser.hasOwnProperty(typedKey)) {
             switch (key) {
                 case "favourites":

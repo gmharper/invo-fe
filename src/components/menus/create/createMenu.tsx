@@ -9,7 +9,7 @@ import { CpuChipIcon, Squares2X2Icon } from "@heroicons/react/24/outline";
 import { useMenusStore, useUIStore, useInventoriesStore } from "@/state";
 const { openMenu } = useMenusStore.getState();
 const { setProperty } = useUIStore.getState();
-const { addInventory } = useInventoriesStore.getState();
+const { createEmptyInventory } = useInventoriesStore.getState();
 
 import { useContext } from "react";
 import { AppContext } from "@/App";
@@ -26,19 +26,16 @@ function CreateMenu({ menu }:{ menu:any }):React.JSX.Element {
     const entries = {
         'create_empty_inventory':   { name: 'New empty Inventory', icon:<Squares2X2Icon className={iconStyling} />, 
             onClick:() => { 
-                if (!loggedInUsername) return
+                if (!loggedInUsername) return;
 
-                const newId = generateId()
                 const newInventory = {
-                    _id: newId,
-                    name: "New Inventory",
-                    columns: 6,
-                    slots: Array(24).fill({ item:null }),
+                    _id: generateId(),
+                    history: generateId(),
                     author: loggedInUsername
                 };
 
-                addInventory(newId, newInventory);
-                setProperty('pageInventoryProps', { selectedInventory:newId });
+                createEmptyInventory(newInventory);
+                setProperty('pageInventoryProps', { selectedInventory:newInventory._id });
                 navigate("/inventory");
             } 
         },
@@ -68,7 +65,7 @@ function CreateMenu({ menu }:{ menu:any }):React.JSX.Element {
 
     return (
         <Menu id={'create'} menu={menu}>
-            <MenuBasic entries={entries} width={'w-50 '} />
+            <MenuBasic entries={entries} width={'w-40 '} />
         </Menu>
     )
 };

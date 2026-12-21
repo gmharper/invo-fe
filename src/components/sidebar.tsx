@@ -3,22 +3,24 @@ import { AppContext } from "@/App";
 import { getPathName } from "@/scripts/utility";
 
 // COMPONENTS
-import { NavLink, useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { Tooltip } from "react-tooltip";
 import { FloatingPortal } from "@floating-ui/react";
 import { 
-    ArrowDropDown, ArrowRight, FirstPage, LastPage,
+    FirstPage, LastPage,
     BookOutlined, Category, DashboardOutlined, LocalMallOutlined, MemoryOutlined, PolylineOutlined, QueryStats 
 } from "@mui/icons-material";
-import { CalendarDaysIcon, MagnifyingGlassIcon, Squares2X2Icon, StarIcon, WrenchIcon } from "@heroicons/react/24/outline";
+import { BookOpenIcon, CalendarDaysIcon, MagnifyingGlassIcon, Squares2X2Icon, StarIcon, WrenchIcon } from "@heroicons/react/24/outline";
+import { PlusIcon } from "@heroicons/react/24/solid";
 
 // STATE
-import { useUIStore } from "@/state";
-import type { SidebarPanel } from "@/state/uiStore";
+import { useUIStore, useMenusStore } from "@/state";
+import type { SidebarPanel } from "@/state/stores/uiStore";
+import { NavbarDocsButton } from "./style/navbar";
 const { setPanel, setProperty } = useUIStore.getState();
+const { toggleMenu } = useMenusStore.getState();
 
-const navlinkStyling = 'flex flex-row white items-center';
-const buttonStyling = 'flex w-9 h-9 rounded-sm ring-1 ring-zinc-600 items-center justify-center p-1 ';
+
 const iconStyling = 'flex min-w-5 max-w-5 max-h-5 h-full items-center ';
 
 const selectedStyling = (selected:string|null, tab:string):string => {
@@ -111,7 +113,7 @@ function SideBar():React.JSX.Element {
             name: 'Divider' 
         },
         'directory':    { 
-            name: 'Directory', goto:"/directory", icon: <BookOutlined className={iconStyling} style={{ color: getIconColor("dashboard") }} />
+            name: 'Directories', goto:"/directory", icon: <BookOutlined className={iconStyling} style={{ color: getIconColor("dashboard") }} />
         },
         // 'directories':  { name: 'Directories' },
         'favourites':   { 
@@ -130,10 +132,6 @@ function SideBar():React.JSX.Element {
         }
     };
 
-    const tools:Record<string, any> = {
-        'api_assistant':    { name:'Api assistant', goto: "tools/api_assistant" }
-    };
-
     const directories:Record<string, any> = {
         'collections':  { name: 'Collections', goto: `/${loggedInUsername}/collections` },
         'inventories':  { name: 'Inventories', goto: `/${loggedInUsername}/inventories` },
@@ -144,77 +142,42 @@ function SideBar():React.JSX.Element {
     };
 
     return (
-        <div className='relative flex flex-col py-4 px-1 space-y-1'>
-            <div className='flex w-6 h-6 items-center justify-center ring-1 rounded-sm cursor-pointer'
+        <div className='relative flex flex-col py-4 px-2 space-y-2 '>
+            <div className='flex w-6 h-6 items-center justify-center ring-1 rounded-full cursor-pointer'
                 onClick={() => {
-                    setProperty('sidebarPanel', { expanded:!sidebarPanel.expanded});
+                    setProperty('sidebarPanel', { expanded:!sidebarPanel?.expanded});
                 }}
             >
                 {
-                    sidebarPanel.expanded? <FirstPage className='icon flex max-w-4 max-h-4' />
+                    sidebarPanel?.expanded? <FirstPage className='icon flex max-w-4 max-h-4' />
                     : <LastPage className='icon flex max-w-4 max-h-4' />
                 }
             </div>
 
-            <div className={'flex flex-col h-full items-center py-2 rounded-r-md overflow-hidden space-y-1 ' +(sidebarPanel.expanded? 'min-w-40 w-40' : 'min-w-10 w-10')}
-                style={{ backgroundColor: "rgb(0, 0, 0, 0.8"}}
-            >
+            <div className={'bar flex flex-col h-full items-center py-2 ring-2 rounded-2xl overflow-hidden space-y-1 ' +(sidebarPanel?.expanded? 'min-w-40 w-40' : 'min-w-10 w-10')}>
+                {/* CREATE BUTTON */}
+                <div className='flex w-full px-2 py-1'>
+                    <div className={'flex flex-row w-full h-7 rounded-lg ring-1 items-center justify-center mb-2 bg-gradient-to-br from-[#332866] to-[#7e22ce] shadow-[0_6px_18px_rgba(147,51,234,0.35)] hover:bg-zinc-800 cursor-pointer '
+                        +(sidebarPanel?.expanded? 'px-6' : 'w-full')
+                    }
+                        style={{ "--tw-ring-color": '#c083cf' }}
+                        onClick={(e:any) => {
+                            toggleMenu('create', { el:e.currentTarget });
+                        }}
+                    >
+                        <PlusIcon className={iconStyling} />
+                        { sidebarPanel?.expanded && <p className='flex w-full justify-center text-white font-bold select-none'>Create</p> }
+                    </div>
+                </div>
+
                 { 
                     Object.entries(entries).map(([key, value]:[key:string, value:any]) => {
                         if (value.name==='Divider') return <div className='divider flex w-full my-2 '/>
 
                         switch (key) {
-                            // case 'tools_list':
-                            //     if (toolsOpen) return (
-                            //         <div className='flex flex-col w-full px-1'
-                            //             style={{
-                            //                 visibility: (sidebarPanel?.expanded && toolsOpen)? 'visible' : 'hidden'
-                            //             }}
-                            //         >
-                            //         {
-                            //             Object.entries(tools).map(([key, value]:[key:string, value:any]) =>
-                            //                 <div className={'flex w-full h-6 cursor-pointer ml-2'}
-                            //                     onClick={() => { 
-                            //                         _on_tab_selected("tools", value);
-                            //                     }}
-                            //                 >
-                            //                     <div className={'flex flex-row w-full h-full items-center rounded-sm px-2 ' +(
-                            //                         (destination && destination[1]==='tools' && destination[2]===key)? 'selected ' : 'hovered ')}
-                            //                     >
-                            //                         { showLabels && <p className='text flex w-full h-full text-xs px-2 truncate items-center'>{ value.name }</p> }
-                            //                     </div>
-                            //                 </div>
-                            //             )
-                            //         }
-                            //         </div>
-                            //     )
-                            //     break;
-                            // case 'directories':
-                            //     if (directoryOpen) return (
-                            //         <div className='flex flex-col w-full px-1'
-                            //             style={{
-                            //                 visibility: (sidebarPanel?.expanded && directoryOpen)? 'visible' : 'hidden'
-                            //             }}
-                            //         >
-                            //         { 
-                            //             Object.entries(directories).map(([key, value]:[key:string, value:any]) => 
-                            //                 <NavLink className={'flex w-full h-6 cursor-pointer ml-2'} to={value.goto}
-                            //                     onClick={() => {}}
-                            //                 >
-                            //                     <div className={'flex flex-row w-full h-full items-center rounded-sm px-2 ' +(
-                            //                         (destination[1]===loggedInUsername && destination[2]===key)? 'selected ' : 'hovered ')}
-                            //                     >
-                            //                         { showLabels && <p className='text flex w-full h-full text-xs px-2 truncate items-center'>{ value.name }</p> }
-                            //                     </div>
-                            //                 </NavLink>
-                            //             )
-                            //         }
-                            //         </div>
-                            //     )
-                            //     break;
                             default:
                                 return (
-                                    <div className={'flex w-full h-7 px-1 cursor-pointer ' } 
+                                    <div className={'flex w-full h-7 cursor-pointer px-1 ' } 
                                         onClick={() => {
                                             _on_tab_selected(key, value);
                                         }}
@@ -223,21 +186,29 @@ function SideBar():React.JSX.Element {
                                             if (holdingSlot) _on_tab_selected(key, value);
                                         }}
                                     >
-                                        <div className={'flex flex-row w-full h-full items-center rounded-sm px-1 hovered ' +(
-                                            (destination && destination[1]===key && destination[1] !== 'tools')? 'selected ' : '')}
+                                        <div className={'flex flex-row w-full h-full items-center rounded-lg px-1 hovered ' +(
+                                            (destination && destination[1]===key)? 'rounded-lg bg-gradient-to-br from-[#6258E8] to-[#4338CA] shadow-[0_6px_18px_rgba(79,70,229,0.35)] ' : '')}
                                             data-tooltip-id='sidebar_button_tooltip' data-tooltip-content={value.name}
                                         >
                                             { value.icon ?? <div className='flex min-w-6 w-6 '/> }
                                             
-                                            { sidebarPanel.expanded && <p className={'text flex w-full h-full text-xs px-2 mt-[1px] truncate items-center leading-none select-none '}>{ value.name }</p> }
+                                            { sidebarPanel?.expanded && 
+                                                <p className={'flex w-full h-full text-xs px-2 mt-[1px] truncate items-center leading-none select-none ' +((destination && destination[1]===key) ? 'text-white' : 'text')}>
+                                                    { value.name }
+                                                </p> 
+                                            }
 
                                             <div className='flex-1' />
 
-                                            { sidebarPanel.expanded && <p className={'hint flex h-full text-xs px-1 mt-[1px] truncate items-center justify-end leading-none select-none '}>{ value.hint ?? '' }</p> }
+                                            { sidebarPanel?.expanded && 
+                                                <p className={'hint flex h-full text-xs px-1 mt-[1px] truncate items-center justify-end leading-none select-none '}>
+                                                    { value.hint ?? '' }
+                                                </p> 
+                                            }
 
                                             { value.alt_icon ?? <></> }
 
-                                            { (destination && destination[1]===key && destination[1] !== 'tools') && <div className='flex w-2 h-2 bg-indigo-300 rounded-full '/> }
+                                            { (destination && destination[1]===key) && <div className='flex w-2 h-2 bg-indigo-300 rounded-full '/> }
                                         </div>
                                     </div>
                                 )
@@ -245,6 +216,10 @@ function SideBar():React.JSX.Element {
                     })
                 }
                 <div className='divider flex w-full my-3 '/>
+
+                <div className='flex-1' />
+
+                { sidebarPanel?.expanded ? <NavbarDocsButton /> : <NavbarDocsButton type={"small"}/> }
             </div> 
 
             {/* <PanelResizer setPanel={panelResize}/> */}

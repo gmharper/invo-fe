@@ -23,6 +23,7 @@ export type CustomView = z.infer<typeof CustomViewSchema>;
 // THEME
 const ThemeSchema = z.object({
     type: z.string().optional(),
+    country: z.string().optional(),
     ratings: z.object({
         very_high: z.string(),
         high: z.string(),
@@ -34,6 +35,7 @@ export type Theme = z.infer<typeof ThemeSchema>;
 
 export const defaultTheme = {
     type: 'dark',
+    country: 'GB',
     ratings: {
         very_high: '#5596ff',
         high: '#b9f9ff',

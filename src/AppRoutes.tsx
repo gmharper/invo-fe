@@ -5,6 +5,7 @@ import { Routes, Route } from "react-router";
 import { 
     PageDocumentation, 
     
+    PageHome, PageRegister, PageLogin,
     PageDashboard, PageInventory, PageItem, PageNodegraph, PageAutomation, PageInsights, PageScheduler, 
     PageTools,
     PageDirectories, 
@@ -16,6 +17,10 @@ import {
 function AppRoutes() {
     return (
         <Routes>
+            <Route path="/" element={<PageHome />} />
+            <Route path="/register" element={<PageRegister />} />
+            <Route path="/login" element={<PageLogin />} />
+
             <Route path="/dashboard" element={<PageDashboard />} />
             <Route path="/inventory" element={<PageInventory />} />
             <Route path="/item" element={<PageItem />} />
@@ -25,6 +30,8 @@ function AppRoutes() {
             <Route path="/scheduler" element={<PageScheduler />} />
 
             <Route path="/tools" element={<PageTools />} />
+            <Route path="/tools/api_assistant" element={<PageTools />} />
+            <Route path="/tools/prompt" element={<PageTools />} />
 
             <Route path="/browse" element={<PageBrowse directory={'inventories'} />} />
             <Route path="/browse/users" element={<PageBrowse directory={'users'} />} />

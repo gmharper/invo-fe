@@ -2,9 +2,10 @@ import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
 import { z } from 'zod';
 
-import { StoredItemSchema, type StoredItem } from '@/schema/item/itemSchema';
+import { defaultItem, StoredItemSchema, type StoredItem } from '@/schema/item/itemSchema';
 export { StoredItemSchema, type StoredItem };
 import { itemCreated, itemDeleted, itemUpdated, itemUpdatedDebounced } from '../signals';
+import { generateId } from '@/schema/generateId';
 
 const CustomPropSchema = z.object({
     'name': z.string().optional(),
@@ -19,6 +20,7 @@ type ItemsState = {
     items: Map<string, StoredItem>,
     itemIds: Set<string>,
 
+    createEmptyItem: (item?:any) => void,
     addItem: (id:string, item:StoredItem|null) => void,
     deleteItem: (id:string) => void,
     setItem: (id:string|null, item:any) => void,
@@ -46,6 +48,25 @@ export const useItemsStore = create<ItemsState>() (
         (set, get) => ({
             ...initialState,
             hydrated: false,
+
+            createEmptyItem: (item) =>
+                set(s => {
+                    if (!item.hasOwnProperty("_id") || !item._id) return s;
+                    if (!item.hasOwnProperty("author") || !item.author) return s;
+
+                    const next = new Map(s.items);
+                    const itemIds = new Set(s.itemIds);
+
+                    const newItem = { ...defaultItem, ...item };
+
+                    const _id = newItem._id
+                    next.set(_id, newItem);
+                    itemIds.add(_id);
+
+                    itemCreated.emit(_id, newItem);
+
+                    return { items:next, itemIds };
+                }),
 
             addItem: (id, item) => 
                 set(s => {

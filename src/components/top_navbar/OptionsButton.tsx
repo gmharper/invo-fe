@@ -12,7 +12,10 @@ import { AppContext } from "@/App";
 
 const OptionsButton = memo(function OptionsButton() {
     const { isLoggedIn } = useContext(AppContext);
+
+    const hydrated = useUserStore(s => s.hydrated);
     const username:string|undefined = useUserStore(s => s.username);
+    const user = useUserStore.getState();
 
     return (
         <div className='panel2 menu_button flex flex-row h-7 rounded-md ring-1 items-center px-2 cursor-pointer'

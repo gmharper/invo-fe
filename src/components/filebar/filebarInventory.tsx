@@ -15,6 +15,7 @@ const FilebarInventory = memo(function FilebarInventory({}:{}) {
     const props = useUIStore(s => s.filebarPanel?.inventoryProps);
 
     const inventories:Map<string, StoredInventory>|undefined = useInventoriesStore(s => s.inventories);
+    console.log(inventories)
     
     const selected = useUIStore(s => s.pageInventoryProps?.selectedInventory);
     const sort:string|null|undefined = props?.sort ?? "name";

@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
 import { z } from 'zod';
 import { workflowCreated, workflowDeleted, workflowUpdated } from "../signals";
+import { defaultWorkflow } from "@/schema/workflow/workflowSchema";
 
 const StoredWorkflowSchema = z.object({
     id: z.string().optional(),
@@ -34,6 +35,7 @@ type WorkflowsStore = {
     workflows: Map<string, StoredWorkflow>, // contains sets: (nodes), maps: (nodePositions)
     workflowIds: Set<string>,
 
+    createEmptyWorkflow: (workflow?:any) => void,
     addWorkflow: (id:string, workflow:StoredWorkflow|null) => void,
     setWorkflow: (id:string, workflow:any) => void,
     deleteWorkflow: (id:string) => void,
@@ -64,6 +66,26 @@ export const useWorkflowsStore = create<WorkflowsStore>() (
         (set, get) => ({
             ...initialState,
             hydrated: false,
+
+            createEmptyWorkflow: (workflow) => {
+                set(s => {
+                    if (!workflow.hasOwnProperty("_id") || !workflow._id) return s;
+                    if (!workflow.hasOwnProperty("author") || !workflow.author) return s;
+
+                    const next = new Map(s.workflows);
+                    const workflowIds = new Set(s.workflowIds);
+
+                    const newWorkflow = { ...defaultWorkflow, ...workflow };
+
+                    const _id:string = workflow._id;
+                    next.set(_id, newWorkflow);
+                    workflowIds.add(_id);
+
+                    workflowCreated.emit(_id, newWorkflow);
+
+                    return { workflows:next, workflowIds };
+                })
+            },
     
             addWorkflow: (id, workflow) =>
                 set(s => {

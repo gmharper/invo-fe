@@ -2,7 +2,7 @@ import { create } from "zustand";
 
 import { dashboardTabCreated, dashboardTabUpdated, dashboardTabDeleted } from "../signals";
 
-import type { StoredDashboardTab } from "@/schema/dashboardTab/dashboardTabSchema";
+import { type StoredDashboardTab, defaultDashboardTab } from "@/schema/dashboardTab/dashboardTabSchema";
 export { type StoredDashboardTab };
 
 interface TabsState {
@@ -11,6 +11,7 @@ interface TabsState {
     tabs:Map<string, StoredDashboardTab>,
     tabIds:Set<string>,
 
+    createEmptyTab: (tab:any) => void,
     addTab: (id:string, tab:any) => void,
     deleteTab: (id:string) => void,
     setTab: (id:string, tab:any) => void,
@@ -29,6 +30,26 @@ export const useDashboardTabsStore = create<TabsState>() (
     (set, get) => ({
         hydrated: false,
         ...initialState,
+
+        createEmptyTab: (tab) => {
+            set(s => {
+                if (!tab.hasOwnProperty("_id") || !tab._id) return s;
+                if (!tab.hasOwnProperty("author") || !tab.author) return s;
+
+                const next = new Map(s.tabs);
+                const tabIds = new Set(s.tabIds);
+
+                const newTab = { ...defaultDashboardTab, ...tab };
+                
+                const _id = newTab._id
+                next.set(_id, newTab);
+                tabIds.add(_id);
+
+                dashboardTabCreated.emit(_id, newTab);
+
+                return { tabs:next, tabIds };
+            })
+        },
 
         addTab: (id, tab) => {
             set(s => {

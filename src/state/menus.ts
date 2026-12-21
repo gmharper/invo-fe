@@ -37,8 +37,10 @@ export const menus:Map<string, Menu> = new Map(Object.entries({
     'topNavbarView':        { open:false, el:null },
     'topNavbarGo':          { open:false, el:null },
     
+    'quickStart':           { open:false, el:null },
     'main':                 { open:false, el:null },
     'search':               { open:false, el:null },
+    'navbarSettings':       { open:false, el:null },
     'notifications':        { open:false, el:null },
     'options':              { open:false, el:null },
     'confirm':              { open:false, el:null },
@@ -96,6 +98,7 @@ export const menus:Map<string, Menu> = new Map(Object.entries({
     
     // GENERAL USE
     'primitiveTypes':       { open:false, el:null },
+    'languages':            { open:false, el:null },
     'countries':            { open:false, el:null },
     'months':               { open:false, el:null },
     'colorPicker':          { open:false, el:null },
@@ -162,5 +165,8 @@ export const menus:Map<string, Menu> = new Map(Object.entries({
     'columnContext':        { open:false, el:null },
     'rowContext':           { open:false, el:null },
     'cellContext':          { open:false, el:null },
-    'cellComment':          { open:false, el:null }
+    'cellComment':          { open:false, el:null },
+
+    // BACKDROPS
+    'blurBackdrop':         { open:false, el:null }
 }));

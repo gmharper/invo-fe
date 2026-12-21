@@ -229,10 +229,6 @@ export function getDB() {
                     store.put({ key: "itemClipboard", value: null });
                 }
 
-                if (!db.objectStoreNames.contains("users")) {
-                    db.createObjectStore("users", { keyPath: "_id" });
-                }
-
                 if (!db.objectStoreNames.contains("user")) {
                     const store = db.createObjectStore("user", { keyPath: "key" });
 

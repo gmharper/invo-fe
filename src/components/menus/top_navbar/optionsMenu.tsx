@@ -62,7 +62,7 @@ function OptionsMenu({ menu }:{ menu:any }):React.JSX.Element {
 
     return (
         <Menu id={'options'} menu={menu}>
-            <div className={colStyling +'w-60'}>
+            <div className={colStyling +'w-40'}>
             { Object.entries(entries).map(([_key, value]:[key:string, value:any]) => {
                 if (value.name==='Divider') return <div className='divider my-[1px]' />;
 

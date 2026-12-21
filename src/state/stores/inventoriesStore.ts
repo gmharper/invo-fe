@@ -3,8 +3,9 @@ import { subscribeWithSelector } from 'zustand/middleware';
 
 import { inventoryCreated, inventoryDeleted, inventoryUpdated, inventoryUpdatedDebounced } from '../signals';
 
-import { StoredInventorySchema, type StoredInventory } from '@/schema/inventory/inventorySchema';
+import { defaultInventory, StoredInventorySchema, type StoredInventory } from '@/schema/inventory/inventorySchema';
 import { type StoredSlot } from '@/schema/inventory/inventorySlotSchema';
+import { generateId } from '@/schema/generateId';
 export { type StoredInventory };
 
 type InventoriesState = {
@@ -16,6 +17,7 @@ type InventoriesState = {
 
     slots: Map<string, StoredSlot|null>, 
 
+    createEmptyInventory: (inventory?:any) => void,
     addInventory: (id:string, inventory:StoredInventory|null) => void,
     clearInventory: (id:string) => void,
     deleteInventory: (id:string) => void,
@@ -42,7 +44,7 @@ const initialState:any = {
     initialLoad: false,
     
     inventories: new Map(),
-    inventoryIds: new Set<string>(),
+    inventoryIds: new Set<string>([]),
     hotbar: null,
 
     slots: new Map(),
@@ -53,6 +55,25 @@ export const useInventoriesStore = create<InventoriesState>() (
         (set, get) => ({
             ...initialState,
             hydrated: false,
+
+            createEmptyInventory: (inventory) =>
+                set(s => {
+                    if (!inventory.hasOwnProperty("_id") || !inventory._id) return s;
+                    if (!inventory.hasOwnProperty("author") || !inventory.author) return s;
+
+                    const next = new Map(s.inventories);
+                    const inventoryIds = new Set(s.inventoryIds);
+
+                    const newInventory = { ...defaultInventory, ...inventory };
+                    
+                    const _id = newInventory._id
+                    next.set(_id, newInventory);
+                    inventoryIds.add(_id);
+
+                    inventoryCreated.emit(_id, newInventory);
+
+                    return { inventories:next, inventoryIds };
+                }),
             
             addInventory: (id, inventory) => 
                 set(s => {

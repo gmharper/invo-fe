@@ -22,6 +22,8 @@ import JsonMenus from "./menus/json/jsonMenus";
 import TableMenus from "./menus/table/tableMenus";
 
 import ToolsMenus from "./menus/tools/toolsMenus";
+import { useMenu } from "@/scripts/hooks";
+import { Menu } from "./style";
 
 const AppMenus = memo(function AppMenus():React.JSX.Element {
     const isAnyMenuOpen:boolean = useMenusStore(s => s.isAnyMenuOpen(s));
@@ -47,35 +49,53 @@ const AppMenus = memo(function AppMenus():React.JSX.Element {
         });
     }, [isAnyMenuOpen]);
 
+    const blurBackdrop = useMenu('bottom');
+
     return (
-        <div
-            id='main_menus'
-            style={{
-                position: 'absolute',
-                backgroundColor: 'transparent',
-                pointerEvents: 'none',
-                zIndex: Z['menus_layer']
-            }}
-        >
-            { /* MENUS */ }
-            <GeneralMenus />
+        <>
+            <div id='backdrops_layer'
+                style={{
+                    position: 'absolute',
+                    pointerEvents: 'none',
+                    zIndex: Z['menus_backdrop']
+                }}
+            >
+                <Menu id={'blurBackdrop'} menu={blurBackdrop} pointerEvents={false}>
+                    <div className='absolute flex w-screen h-screen backdrop-blur-xs'>
 
-            <TopNavbarMenus />
-            <CreateMenus />
+                    </div>
+                </Menu>
+            </div>
 
-            <DashboardMenus />
-            <DirectoryMenus />
+            <div
+                id='main_menus'
+                style={{
+                    position: 'absolute',
+                    backgroundColor: 'transparent',
+                    pointerEvents: 'none',
+                    zIndex: Z['menus_layer']
+                }}
+            >
+                { /* MENUS */ }
+                <GeneralMenus />
 
-            <InventoryMenus />
-            <ItemMenus />
-            <MachineMenus />
-            <WorkflowMenus />
+                <TopNavbarMenus />
+                <CreateMenus />
 
-            <JsonMenus />
-            <TableMenus />
+                <DashboardMenus />
+                <DirectoryMenus />
 
-            <ToolsMenus />
-        </div>
+                <InventoryMenus />
+                <ItemMenus />
+                <MachineMenus />
+                <WorkflowMenus />
+
+                <JsonMenus />
+                <TableMenus />
+
+                <ToolsMenus />
+            </div>
+        </>
     )
 });
 

@@ -84,7 +84,7 @@ const SearchModal = memo(function SearchModal({ menu }:{ menu:any }) {
 
     const SearchEntry = ({ type, id, value }:{ type:string, id:string, value:any }) => {
         return (
-            <NavLink className='flex flex-row text-white w-full min-h-6 h-6 rounded-md items-center px-2 cursor-pointer hovered' 
+            <NavLink className='flex flex-row text-white w-200 min-h-6 h-6 rounded-md items-center px-2 cursor-pointer hovered' 
                 to={type==='inventory'? "/inventory" : type==='workflow'? "/nodegraph" : ''}
                 onClick={() => {
                     switch (type) {

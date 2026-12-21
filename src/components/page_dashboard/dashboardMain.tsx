@@ -1,4 +1,4 @@
-import { memo, createContext, useEffect, useRef, useState, type RefObject } from "react";
+import { memo, createContext, useEffect, useRef, useState, type RefObject, useContext } from "react";
 
 import { getRelativeMousePosition, usePanAndZoom } from "@/scripts/canvas";
 
@@ -6,12 +6,14 @@ import { getRelativeMousePosition, usePanAndZoom } from "@/scripts/canvas";
 import { FilebarDashboard } from "../filebar/index";
 import { DashboardCanvas, DashboardPanels, DashboardOptionsBar, DashboardMenus } from ".";
 import { Group, Panel } from "react-resizable-panels";
+import { PlusIcon } from "@heroicons/react/24/outline";
 
 // STATE
 import { useDashboardStore, useDashboardPanelsStore, useDashboardTabsStore } from "@/state";
 import { generateId } from "@/schema/generateId";
+import { AppContext } from "@/App";
 const { setProperty } = useDashboardStore.getState();
-const { setTab, onPanelCreated } = useDashboardTabsStore.getState();
+const { createEmptyTab, setTab, onPanelCreated } = useDashboardTabsStore.getState();
 const { addPanel } = useDashboardPanelsStore.getState();
 
 // TYPES
@@ -172,32 +174,54 @@ function CanvasProvider({ children }:{ children:Array<React.JSX.Element> }) {
 };
 
 const PageDashboardMain = memo(function PageDashboardMain() {
+    const { loggedInUsername } = useContext(AppContext);
     const selectedTab:string|null = useDashboardStore(s => s.selectedTab);
 
     return (
-        <div className='relative flex flex-col w-full max-h-full ring-1 rounded-xl overflow-hidden mr-2'>
+        <div className='panel2 relative flex flex-col w-full max-h-full ring-1 rounded-xl overflow-hidden mr-2'>
             <Group>
                 <Panel defaultSize={'200px'} minSize={'150px'} maxSize={'400px'}>
-                    <FilebarDashboard selectedTab={selectedTab} />
+                    <FilebarDashboard />
                 </Panel>
 
-                <Panel>
-                    <div className='relative flex w-full h-full overflow-hidden'>
-                        <CanvasProvider>
-                            <DashboardCanvas />
+                {
+                    selectedTab?
+                    <Panel>
+                        <div className='relative flex w-full h-full overflow-hidden'>
+                            <CanvasProvider>
+                                <DashboardCanvas />
 
-                            <DashboardPanels selectedTab={selectedTab} />
+                                <DashboardPanels selectedTab={selectedTab} />
 
-                            <DashboardOptionsBar />
+                                <DashboardOptionsBar />
 
-                            <DashboardMenus />
-                        </CanvasProvider>
-                    </div>
-                </Panel>
+                                <DashboardMenus />
+                            </CanvasProvider>
+                        </div>
+                    </Panel>
+                    :
+                    <Panel>
+                        <div className='flex flex-col w-full h-full space-y-4 items-center justify-center'>
+                            <p className='text text-lg font-bold'>Create or select a dashboard tab to get started.</p>
 
-                {/* <Panel defaultSize={'200px'} minSize={'150px'} maxSize={'400px'}>
-                    <DashboardPropertiesPanel />
-                </Panel> */}
+                            <div className='flex flex-row w-64 h-10 ring-1 rounded-md space-x-2 items-center justify-center cursor-pointer hover:bg-zinc-900'
+                                onClick={() => {
+                                    const _id = generateId();
+                                    const newTab = {
+                                        _id,
+                                        author: loggedInUsername ?? "guest"
+                                    };
+
+                                    createEmptyTab(newTab);
+                                    setProperty('selectedTab', _id);
+                                }}  
+                            >
+                                <p className='flex text-sm select-none'>Create Dashboard Tab</p>
+                                <PlusIcon className='w-6 h-6' />
+                            </div>
+                        </div>
+                    </Panel>
+                }
             </Group>
         </div>
     )

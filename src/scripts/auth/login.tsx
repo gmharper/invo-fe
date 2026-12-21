@@ -30,6 +30,7 @@ export async function login(
 
     setLoggedInUsername(user._id);
     const formattedUser = formatUser(user);
+    console.log(formattedUser);
 
     // 2. Hydrate Zustand stores
     await hydrateUserStore(formattedUser); // Need to be in regular object form { name:"", description:""... }

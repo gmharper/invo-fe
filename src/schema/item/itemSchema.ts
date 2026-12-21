@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ObjectIdSchema } from '../z';
+import { generateId } from '../generateId';
 
 export const ItemDataRecordSchema = z.object({ 'name':z.string().nullable(), 'type':z.string(), 'path':z.string().nullable() });
 export type ItemDataRecord = z.infer<typeof ItemDataRecordSchema>;
@@ -12,7 +13,6 @@ export const StoredItemSchema = z.object({
     color: z.string().nullable().optional(),
     path: z.string().nullable().optional(),
     tags: z.set(z.string()).optional(),
-    type: z.string().optional(),
 
     rating: z.number().optional(),
     
@@ -37,14 +37,13 @@ export const StoredItemSchema = z.object({
 export type StoredItem = z.infer<typeof StoredItemSchema>;
 
 export const defaultItem = {
-    _id: "",
-    name: "",
+    _id: generateId(),
+    name: "New Item",
     description: "",
     icon: "",
     color: "transparent",
     path: "",
     tags: new Set([]),
-    type: "any",
     rating: 0,
     assignees: new Set([]),
     progress: 0,
@@ -54,9 +53,9 @@ export const defaultItem = {
     data: new Map(),
     selectedData: null,
     customProps: new Set([]),
-    author: "",
+    author: "guest",
     comments: new Set([]),
-    history: "",
+    history: generateId(),
     createdAt: new Date(),
     updatedAt: new Date()
 };
